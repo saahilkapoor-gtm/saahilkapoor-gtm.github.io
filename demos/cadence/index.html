@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Cadence online demo. Single file, no build step, no keys. The negotiation scenario is left out because its persona was cut off in the source provided. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence demo: practice cold calls</title>
+<meta name="description" content="Practice a sales call against a scripted prospect, then read your scorecard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14110e;--s1:#1d1915;--s2:#2b251f;--line:#3d352d;--hot:#ff5b33;--paper:#f7f0e4;--mute:#b5a898;--rust:#a8300f;--pline:#d9cdb9;--pmute:#665a4c;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--paper);font:400 16px/1.55 "Instrument Sans",system-ui,sans-serif;min-height:100dvh;display:flex;flex-direction:column}
+h1,h2,h3,.num{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+
+h1{font-size:clamp(2.3rem,6.4vw,4.4rem);font-weight:800}h2{font-size:1.5rem;font-weight:700}h3{font-size:1.12rem;font-weight:700;letter-spacing:-.01em}
+h1:focus{outline:none}
+a{color:inherit;text-underline-offset:3px}ul{list-style:none;padding:0}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+.banner{background:var(--s2);font-size:.82rem;line-height:1.4;padding:8px 20px;text-align:center;color:#e4d9c9}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+nav{display:flex;align-items:center;gap:22px;padding-top:18px;padding-bottom:18px}
+nav a{text-decoration:none;padding:6px 0}nav a:hover{color:var(--hot)}
+.logo{font:800 1.35rem "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin-right:auto;display:flex;align-items:center;gap:9px}
+.logo span{display:flex;align-items:center;gap:3px}.logo i{width:4px;border-radius:2px;background:var(--hot)}
+main{flex:1}
+footer{border-top:1px solid var(--line);margin-top:72px;color:var(--mute);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;padding-top:20px;padding-bottom:24px}
+.link{text-decoration:underline;text-underline-offset:3px;padding:4px 0}.link:hover{color:var(--hot)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:10px;background:var(--hot);color:var(--ink);font-weight:600;text-decoration:none;white-space:nowrap;transition:background .15s}
+
+.btn:hover{background:#ff7a59}.btn.ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.btn.ghost:hover{background:#ffffff14}
+.muted{color:var(--mute)}
+/* home */
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:end;padding:44px 0 56px}
+.hero p{max-width:46ch;margin-top:18px;font-size:1.1rem;color:#ddd1c0}
+.week{background:var(--s1);border-radius:16px;padding:22px}
+.week .num{font-size:3rem;font-weight:800}.week .num small{font-size:1.05rem;font-weight:500;letter-spacing:0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:16px;text-align:center;font-size:.8rem;color:var(--mute)}
+.days b{display:block;height:34px;border-radius:6px;background:var(--s2);margin-bottom:5px}.days .on b{background:var(--hot)}
+.resume{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:var(--s2);border-radius:14px;padding:16px 20px;margin-bottom:32px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 10px}
+.pill{min-height:42px;padding:6px 16px;border-radius:99px;background:var(--s1);color:#ddd1c0}
+.pill:hover{background:var(--s2)}.pill[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:600}
+select{min-height:42px;border-radius:99px;background:var(--s1);border:1px solid var(--line);padding:6px 14px;margin-left:auto}
+.row{display:grid;grid-template-columns:56px 1.5fr 1.1fr 130px 24px;gap:20px;align-items:center;padding:20px 12px;border-top:1px solid var(--line);text-decoration:none;transition:background .15s}
+.row:hover{background:var(--s1)}.row:hover .face{background:var(--hot);color:var(--ink)}.row:hover .go{color:var(--hot);transform:translateX(4px)}
+
+.go{font-size:1.3rem;transition:transform .15s}
+.face{width:52px;height:52px;border-radius:14px;background:var(--s2);display:grid;place-items:center;font:700 1.1rem "Bricolage Grotesque",sans-serif;transition:background .15s;flex:none}
+.lvl{display:flex;align-items:flex-end;gap:3px;font-size:.9rem;color:var(--mute)}.lvl i{width:5px;border-radius:2px;background:var(--line)}.lvl i.on{background:var(--hot)}.lvl span{margin-left:7px;line-height:1}
+.empty{border-top:1px solid var(--line);padding:32px 12px;color:var(--mute)}
+/* intro */
+.intro{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;padding:36px 0}
+.intro h1{font-size:clamp(2.1rem,5vw,3.4rem);margin:22px 0 18px}
+.who{display:flex;gap:14px;align-items:center}.who strong{display:block}
+.goals li{padding:13px 0 13px 30px;border-top:1px solid var(--line);position:relative}
+.goals li::before{content:"";position:absolute;left:2px;top:20px;width:12px;height:12px;border:2px solid var(--hot);border-radius:50%}
+.avoid{margin-top:28px;background:var(--s1);border-radius:14px;padding:18px 20px}.avoid li{margin-top:8px;color:#ddd1c0}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.switch{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.switch input{width:20px;height:20px;accent-color:var(--hot)}
+/* call */
+body.live{height:100dvh;overflow:hidden}body.live nav,body.live footer{display:none}body.live main{min-height:0;display:flex}
+.call{display:grid;grid-template-columns:1fr 300px;gap:32px;padding-top:16px;padding-bottom:16px;min-height:0}
+
+.stage{display:flex;flex-direction:column;min-height:0;min-width:0}
+.callbar{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.callbar .who{margin-right:auto;min-width:0}.callbar h1{font-size:1.2rem;font-weight:700}.callbar .muted{font-size:.88rem;line-height:1.3}
+#clock{font-variant-numeric:tabular-nums;font-size:1.15rem}
+#log{flex:1;overflow-y:auto;padding:20px 4px 20px 0;display:flex;flex-direction:column;gap:14px;min-height:0}
+.turn{max-width:80%;overflow-wrap:anywhere}.turn small{display:block;color:var(--mute);margin-bottom:3px;font-size:.84rem}
+.turn p{background:var(--s2);padding:11px 15px;border-radius:4px 14px 14px 14px}
+.turn.me{align-self:flex-end}.turn.me small{text-align:right}.turn.me p{background:var(--paper);color:var(--ink);border-radius:14px 4px 14px 14px}
+.dots i{display:inline-block;width:6px;height:6px;margin-right:4px;border-radius:50%;background:var(--mute);animation:bob 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.sugs{display:flex;gap:8px;padding-bottom:12px}
+.sugs button{flex:1;text-align:left;font-size:.92rem;line-height:1.35;padding:10px 13px;border-radius:10px;border:1px solid var(--line);color:#e4d9c9}.sugs button:hover{border-color:var(--hot)}.sugs button:disabled{opacity:.45;cursor:default}
+.say{display:flex;gap:10px}.say input{flex:1;min-width:0;min-height:50px;background:var(--s1);border:1px solid var(--line);border-radius:10px;padding:0 16px}.say input::placeholder{color:var(--mute)}
+.done{display:flex;gap:16px;align-items:center;justify-content:space-between;background:var(--s2);padding:16px 18px;border-radius:12px}
+aside{overflow-y:auto;display:flex;flex-direction:column;gap:22px;font-size:.95rem}
+/* tape: your lines rise, theirs fall, length is word count */
+
+.tape{display:flex;gap:4px;height:72px;align-items:center;overflow:hidden}
+.tape span{height:100%;flex:0 1 9px;min-width:3px;display:flex;flex-direction:column}
+.tape b{height:50%;display:flex;align-items:flex-end}.tape b+b{align-items:flex-start;border-top:1px solid #8887}
+.tape i{width:100%;border-radius:3px;background:#8f8272}.tape .good{background:var(--hot)}
+/* scorecard */
+.sheet{background:var(--paper);color:var(--ink);border-radius:18px;padding:clamp(22px,5vw,56px);margin-top:12px}
+.sheet .muted{color:var(--pmute)}.sheet :focus-visible{outline-color:var(--rust)}
+.top{display:grid;grid-template-columns:auto 1fr;gap:20px 48px;align-items:center;padding-bottom:32px;border-bottom:2px solid var(--ink)}
+.big{font-size:clamp(5rem,14vw,9rem);font-weight:800;line-height:.85;letter-spacing:-.05em}.big small{font-size:1.2rem;letter-spacing:0;font-weight:500}
+.top h1{font-size:clamp(1.6rem,3.6vw,2.4rem);margin-bottom:10px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px}
+.sec{padding-top:36px}.sec>h2{margin-bottom:18px}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:24px 48px}
+.skill div{display:flex;justify-content:space-between;font-weight:600}.skill .muted{font-size:.9rem}
+.bar{display:block!important;height:12px;background:var(--pline);border-radius:3px;margin:6px 0;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hot);animation:grow .7s ease-out}@keyframes grow{from{width:0}}
+
+.tip{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px 28px;padding:20px 0;border-top:1px solid var(--pline);overflow-wrap:anywhere}
+.tip>div>small{display:block;color:var(--pmute);font-size:.86rem}.tip .try{font-weight:600}.tip .link{color:var(--rust);font-size:.9rem}
+.frames{display:grid;grid-template-columns:1fr 1fr;gap:28px 48px}.frames li{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--pline)}.frames h3{margin-bottom:10px}
+.ann{display:grid;grid-template-columns:120px 1fr 240px;gap:6px 24px;padding:14px 10px;border-top:1px solid var(--pline);overflow-wrap:anywhere;scroll-margin:40px}
+.ann.me{background:#efe5d3}.ann.flash{box-shadow:inset 0 0 0 2px var(--rust)}
+.mark{font-size:.9rem}.mark b{color:var(--rust)}.mark.weak b{color:var(--ink)}
+.hist{grid-template-columns:70px 1.4fr 1fr 24px}.hist .num{font-size:2rem;font-weight:800}.hist .tape{height:48px}
+.page{padding:28px 0}.page h1{font-size:clamp(2.1rem,5vw,3.2rem)}.page>.muted{margin:12px 0 28px}
+@media(max-width:820px){
+ .hero,.intro{grid-template-columns:1fr;gap:32px;padding:24px 0 40px}select{margin-left:0}
+ .row{grid-template-columns:52px 1fr auto;gap:4px 14px;padding:18px 0}.row .face{grid-row:span 3}.row>*:nth-child(3),.row>*:nth-child(4){grid-column:2}.row .go{grid-column:3;grid-row:1}
+ .hist>*:nth-child(1){grid-row:span 2}
+ .call{grid-template-columns:1fr;padding-top:10px}.call aside{display:none}.turn{max-width:88%}
+ .callbar .face{display:none}.callbar{gap:12px}.callbar .btn{padding:8px 14px;min-height:44px}
+ .sugs{overflow-x:auto;margin-right:-20px;padding-right:20px}.sugs button{flex:0 0 235px}
+ .top,.skills,.frames,.tip,.ann{grid-template-columns:1fr}.done{flex-direction:column;align-items:stretch}
+
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="banner">Demo by Saahil Kapoor. Scripted prospect and rule-based scoring, no AI calls. Saved only in your browser. <a href="https://github.com/saahilkapoorr/cadence-mock-caller">View the code</a></div>
+<nav class="wrap" aria-label="Main"><a class="logo" href="#/"><span aria-hidden="true"><i style="height:9px"></i><i style="height:20px"></i><i style="height:13px"></i></span>Cadence</a><a href="#/">Scenarios</a><a href="#/history">Past calls</a></nav>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap"><span>All people and companies here are made up.</span><button class="link" data-act="reset">Reset demo</button></div></footer>
+<script>
+const TYPES={cold_call:'Cold call',discovery:'Discovery',objection:'Objection',demo:'Demo'},LEVELS=['beginner','intermediate','advanced'];
+// Suggested lines run in order. The second is a deliberately weak pitch, and the last asks for a next step.
+// A reply that starts with "Name|" is spoken by someone other than the main persona.
+const SCENARIOS=[
+{slug:'cold-call-saas-vp',title:'Cold Call: SaaS VP of Sales',type:'cold_call',level:'intermediate',name:'Marcus Chen',role:'VP of Sales',company:'TechFlow Inc',
+ setup:"You're calling Marcus cold. He wasn't expecting your call and is in the middle of a busy quarter-end push. You sell a sales enablement platform.",
+
+ bio:"12 years in sales leadership. He's heard every pitch, but he respects people who do their homework.",
+ goals:['Get Marcus to agree to a 30-minute discovery call','Uncover at least one pain point about his current process','Avoid getting hung up on in the first 30 seconds'],
+ avoid:["Don't open with \"How are you?\"","Don't pitch immediately. Ask for permission first","He'll say \"I'm not interested\", so have a response ready"],
+ lines:['Hi Marcus, this is a cold call. Can I take 30 seconds to say why I picked you?',"We're an all-in-one enablement platform that helps sales teams win more.",'How do new reps get ready for live calls today?','What does it cost you when a rep takes an extra month to ramp?','That makes sense. What have you already tried?','Who else would weigh in on a decision like this?','Could we do 30 minutes on Tuesday to look at it properly?'],
+ r:{pickup:'This is Marcus.',first:"It's quarter end and I've got about a minute. What is this about?",
+  pain:["Honestly? Ramp takes five months and I need it to be three. We hand people a deck and hope.","We bought a tool for this two years ago. Reps logged in twice.","Call reviews. My managers are supposed to do them, and at quarter end nobody does."],
+  impact:["Hard to put an exact number on it. Call it one missed deal per new rep, and I'm hiring six."],price:["Price isn't my first problem. Tell me why this is worth changing what we do now."],
+  decide:["Me, and whoever runs enablement. Finance only shows up if it's a big number."],closed:["Sometimes. Why do you ask?","Depends on the rep. What are you getting at?"],
+  pitch:["I'm not interested. I hear that pitch three times a week.","I used to give that speech myself. What makes you think it applies to my team?"],
+  early:["A meeting about what? You haven't asked me a single thing about how we work.","Still no. Ask me something first."],won:"Alright, you asked the right things. Send an invite for Tuesday and keep it to 30 minutes."}},
+{slug:'discovery-cfo-cost-pressure',title:'Discovery: CFO Under Cost Pressure',type:'discovery',level:'advanced',name:'Priya Sharma',role:'CFO',company:'Meridian Logistics',
+ setup:"Priya agreed to a discovery call after a warm intro from her VP of Ops. She's evaluating your spend management platform but is budget-conscious and hard to impress.",
+ bio:"A numbers person. She wants time, money and payback period, and she's been burned by software that overpromised.",
+ goals:["Quantify Meridian's current spend management pain",'Identify her decision criteria and process','Uncover the economic impact of their current problem','Earn agreement to include the finance team in the next call'],
+ avoid:["Don't say \"our platform saves you time\". She'll ask how much exactly","Don't skip MEDDIC. She is the economic buyer","Don't pitch until you fully understand her pain"],
+ lines:['Hi Priya, thanks for making the time. What would make this call useful for you?','Our platform saves finance teams a huge amount of time.','How does spend get approved and tracked today, start to finish?','What do late or duplicate payments cost you in a typical quarter?','I hear you. What went wrong with the last tool you bought?','What criteria matter to you here, and who else is in the decision?','Could we book 30 minutes next week with your finance team on the call?'],
+
+ r:{pickup:'Priya Sharma. Go ahead.',first:"I have 25 minutes and very little patience for vague ROI slides. What do you need to know?",
+  pain:["Approvals happen in email. Three depots, three habits, and I see the total after the month has closed.","The last vendor promised a six-month payback. We were at eighteen when I cancelled it.","Carrier invoices. Nobody can tell me which ones were checked and which were just paid."],
+  impact:["Last year we found $180,000 in duplicate freight invoices. Finance also spends about 60 hours a month on matching."],price:["We'll get to price. First give me a payback period I can check myself."],
+  decide:["Payback under a year, and a clean audit trail. I sign, but my controller has to believe the numbers."],closed:["Yes. And the follow-up question is?","In some depots. Be more specific."],
+  pitch:["How much, exactly? I can't put \"a lot\" in a budget.","That's a claim. What's it based on?"],
+  early:["You want more of my team's time and you haven't asked how we operate. No.","Not yet. I still don't know what you've understood."],won:"Fine. Thursday, 30 minutes. I'll bring my controller, and you bring the math."}},
+{slug:'objection-price-competition',title:'Objection: Too Expensive vs Competitor',type:'objection',level:'intermediate',name:'Jake Morrison',role:'Director of IT',company:'Cascade Manufacturing',
+ setup:'Jake was ready to sign but just came back from a meeting saying your competitor offered the same thing for 40% less. You need to defend your value.',
+ bio:"He's on your side, but his CEO saw the other quote and told him to explain the difference. He needs ammunition.",
+ goals:['Acknowledge the objection without being defensive','Uncover what features the competitor is actually offering','Reframe value in terms of TCO, not sticker price',"Maintain the deal. Don't discount more than 10%"],
+ avoid:["Don't bash the competitor directly","Don't immediately offer a discount","Don't get defensive about price"],
+ lines:['Hi Jake, this is the call we set up before signing. How are things looking on your side?','We can knock the price down if that helps.',"That's fair. What exactly is included in their quote?","What would it cost your team if setup and support weren't included?",'I hear you. How did the last rollout like this go?','What does your CEO need to see to sign off on the difference?','Could we take 20 minutes on Thursday to build that comparison together?'],
+ r:{pickup:"Jake here. Good timing, actually.",first:"I'll be straight with you. I just left a meeting where a competitor offered the same thing for 40% less.",
+  pain:["Licenses and a help desk. Now that you ask, I didn't see onboarding or the plant-floor integrations on it.","The last cheap rollout took nine months. My team did the migration on weekends.","My CEO saw one number on one page. Nobody has shown him what sits behind it."],
+  impact:["Two of my people for most of a quarter. Call it 500 hours we don't have."],price:["If you just drop the number, my CEO will ask why it was higher last week. Help me explain the difference."],
+  decide:["A one-page comparison over three years. If I can defend it in five minutes, he'll sign."],closed:["I think so, but I'd have to check the quote.","Probably. Why does that matter here?"],
+
+  pitch:["I believe you, but \"we're better\" won't survive a meeting with my CEO.","Okay, but they say the same thing. What's actually different?"],
+  early:["To talk about what? I still have a 40% gap to explain and you haven't asked about it.","I need something to work with before I put more time in."],won:"Yes, that's what I need. Thursday, 20 minutes. I'll bring their quote so we can go line by line."}},
+{slug:'demo-skeptical-champion',title:'Demo: Skeptical Internal Champion',type:'demo',level:'advanced',name:'Sarah Okafor',role:'Head of Revenue Operations',company:'Pulse Analytics',
+ setup:"Sarah is your internal champion but her CRO wants to see a live demo before the deal can proceed. She's coaching you live during the call while the CRO listens.",
+ bio:"Her CRO, David, is on the line. He's evaluating 3 vendors, hates generic demos, and cares about pipeline coverage and forecast accuracy.",
+ goals:['Lead with their specific use case, not a generic demo','Handle 3+ probing questions from the CRO','Get the CRO to verbalize a specific pain point','End with a clear next step toward contract'],
+ avoid:["Don't do a feature tour. Start with their world","Address David directly, not just Sarah","Don't lose control of the demo flow"],
+ lines:['Hi Sarah, hi David. What would make this demo worth it for you both?','Let me show you every feature, starting with the dashboard.','David, how do you build your forecast today, and where does it break?','What happens if the forecast misses again next quarter?','Makes sense. What have you tried so far to fix it?','David, what matters most when you compare the three vendors?','Could we schedule 30 minutes on Wednesday to go through terms?'],
+ r:{pickup:"Hi, it's Sarah. I've got David, our CRO, on the line with me.",first:"David|I'm looking at three vendors this week. Skip the feature tour. What can you tell me about my pipeline?",
+  pain:["David|Spreadsheets and gut feel. We missed last quarter by 14% and I found out in week eleven.","I built a coverage report. It's out of date by the time David opens it.","David|Every rep defines \"commit\" differently. I can't add up numbers that mean different things."],
+  impact:["David|I lose two hires and a lot of goodwill with the board. That's what a miss costs me."],price:["Let's hold pricing for a minute. David needs to see that this fixes the forecast first."],
+  decide:["David|Forecast accuracy, then pipeline coverage. Sarah scores the vendors and I sign."],closed:["David|Yes. Where are you going with this?","Sort of. Ask David how he uses it day to day."],
+  pitch:["David|The last vendor showed me that same screen. What does it do for my forecast?","Quick nudge from me: tie that back to coverage, or you'll lose him."],
+  early:["David|Next step toward what? You haven't asked how we forecast.","Too soon. Ask David about his number first."],won:"David|Wednesday works. Load it with our data, not sample accounts. Sarah will send the invite."}},
+{slug:'cold-call-gatekeeper',title:'Cold Call: Getting Past the Gatekeeper',type:'cold_call',level:'beginner',name:'Linda Park',role:'Executive Assistant to the CEO',company:'Novus Capital',
+ setup:"You're trying to reach the CEO of Novus Capital. Linda, the CEO's EA, answered the phone. You need to get through or at least get a direct email.",
+
+ bio:"She's been blocking salespeople for 8 years and has heard every trick. Treat her with respect and she'll often help.",
+ goals:['Build rapport with Linda in the first 30 seconds',"Get the CEO's direct email or schedule a call","Don't lie about the nature of the call"],
+ avoid:["Don't say \"It's a personal matter\". She hates that","Don't be aggressive or condescending","Don't try to trick her"],
+ lines:["Hi Linda, this is a sales call and I'd rather say so up front. Can I ask your advice?","I need to speak with the CEO. It's urgent.","What's the best way to get something short in front of the CEO?",'How many hours a week do you lose to calls like this one?','Totally understand. What do most callers get wrong?','Who else should look at this before a decision gets made?','Could I send you a short note, and book 10 minutes next week if it fits?'],
+ r:{pickup:"Novus Capital, CEO's office. This is Linda.",first:"The CEO isn't available right now. What is this regarding?",
+  pain:["Email, if it's three sentences. Anything with an attachment gets deleted.","They tell me it's a personal matter. It never is, and then I remember the name.","People talk past me. I decide what gets seen before lunch, so that's a mistake."],
+  impact:["Four or five hours, easily. Nobody has ever asked me that before."],price:["I don't handle pricing, and the CEO won't either on a first call. What's the reason for calling?"],
+  decide:["Operations, usually. If they like it, it comes back to me with a note on it."],closed:["Possibly. It depends on what it's about.","I can't share that. What are you hoping to do?"],
+  pitch:["Everyone who calls here says something like that. You can leave a message.","I'm sure it's very good. That still doesn't tell me why the CEO needs it."],
+  early:["The calendar is closed to people I don't know. You haven't asked me anything yet.","I've said no to that already. Try talking to me first."],won:"You've been decent about this. Send me the note and I'll put it in front of the CEO, with ten minutes held for next Tuesday."}}];
+
+// Rules ported from demo.ts
+const RE={next:/\b(monday|tuesday|wednesday|thursday|friday|next week|calendar|invite|schedule|book|meeting|20 minutes|30 minutes)\b/i,open:/\b(how|what|why|walk me|tell me|help me understand)\b[^.?!]*\?/i,
+ ack:/\b(makes sense|fair|i understand|i hear you|totally|got it|good point|that's tough)\b/i,impact:/\b(cost|costs|hours|revenue|quarter|impact|happens if|lose|losing|budget)\b/i,
+ price:/\b(price|pricing|discount|per seat|per month)\b|\$\d/i,hello:/\b(hi|hey|hello|this is|my name)\b/i,decide:/\b(who else|sign off|decision|decide|criteria|matters? most)\b/i};
+const SPENT={pain:"You've got the picture by now. What are you suggesting?",impact:"I gave you the best number I have. What would you do with it?",decide:"Same as I said before. That part hasn't changed.",price:"We've been around price already. Show me the reason first."};
+
+const straight=s=>s.replace(/[\u2018\u2019]/g,"'");
+
+function scriptedReply(c,s){
+  const mine=c.turns.filter(t=>t.role==='user'),last=straight(mine[mine.length-1].content),q=last.includes('?');
+  const pick=k=>{const n=c.k[k]||0;c.k[k]=n+1;return s.r[k][n]||SPENT[k]||s.r[k][n%s.r[k].length]};
+  if(RE.next.test(last)){if(mine.some(t=>RE.open.test(straight(t.content)))){c.ended=true;c.won=true;return s.r.won}return pick('early')}
+  if(mine.length===1)return s.r.first;
+  if(RE.price.test(last))return pick('price');
+  if(q&&RE.impact.test(last))return pick('impact');
+  if(q&&RE.decide.test(last))return pick('decide');
+  if(RE.open.test(last))return pick('pain');
+  return pick(q?'closed':'pitch');
+}
+function annotate(text,first){
+  text=straight(text);
+  if(RE.next.test(text))return{strong:true,reason:'Asks for a next step.'};
+
+  if(RE.open.test(text))return{strong:true,reason:'Open question. Moves the call forward.'};
+  if(first&&RE.hello.test(text))return{strong:true,reason:'Opens with a greeting.'};
+  return{strong:false,reason:'No open question or next step. End on an open question.'};
+}
+function scoreTranscript(turns){
+  const mine=turns.map((t,i)=>({text:straight(t.content),raw:t.content,role:t.role,n:i})).filter(t=>t.role==='user');
+  const count=re=>mine.filter(t=>re.test(t.text)).length,clamp=n=>Math.max(1,Math.min(10,n));
+  const open=count(RE.open),ack=count(RE.ack),impact=count(RE.impact),next=count(RE.next);
+  const why=(l,n)=>`${l}: ${n} of your lines matched this rule.`;
+  const skills=[['Rapport',clamp(4+ack*2+(RE.hello.test(mine[0].text)?2:0)),why('Acknowledged the buyer',ack)],['Discovery',clamp(3+open*2),why('Open questions',open)],
+   ['Value',clamp(3+impact*2),why('Talked about cost or impact',impact)],['Objection handling',clamp(4+ack*2),why('Acknowledged before answering',ack)],
+   ['Pain',clamp(2+open+impact*2),why('Dug into impact',impact)],['Next steps',clamp(next?8:2),why('Asked for a time',next)]];
+  const at=i=>mine[Math.min(i,mine.length-1)];
+  const tips=[[1,0,'How are you handling this today, and where does it break?','Open questions get the buyer describing the problem in their own words.'],[4,1,'What does that cost you in a normal quarter?','A problem with a number attached is easier to prioritize.'],
+   [3,1,"That makes sense. Can I ask what you've already tried?",'Acknowledging first keeps the buyer talking.'],[5,mine.length-1,'Could we do 20 minutes on Tuesday to walk through it?','A specific time is easier to accept than a vague follow-up.'],
+   [2,2,'Teams like yours use this to cut the hours spent on that each week.','Value lands when it is tied to their problem.']]
+
+   .map(([k,i,tryIt,because])=>({category:skills[k][0],score:skills[k][1],said:at(i).raw,turn:at(i).n,tryIt,because})).filter(t=>t.score<10).sort((a,b)=>a.score-b.score).slice(0,3);
+  return{overall:Math.round(skills.reduce((a,s)=>a+s[1],0)/6*10)/10,skills,tips,
+   verdict:`You asked ${open} open question${open===1?'':'s'} ${next?'and went for a next step.':'but never asked for a next step.'}`,
+   meddic:[['Metrics',impact>0],['Economic buyer',count(/\b(who else|sign off|decision|budget)\b/i)>0],['Decision criteria',count(/\b(criteria|matters most|looking for)\b/i)>0],['Decision process',count(/\b(process|timeline|who else)\b/i)>0],['Identify pain',open>0],['Champion',false]],
+   spin:[['Situation',count(/\b(today|currently|right now)\b[^?]*\?/i)],['Problem',count(/\b(break|struggl|problem|hard|frustrat)[^?]*\?/i)],['Implication',count(/\b(cost|happens|impact|affect)[^?]*\?/i)],['Need-payoff',count(/\b(would it help|if you could|how valuable)[^?]*\?/i)]]};
+}
+
+// State
+const KEY='cadence-demo-v1',fresh=()=>({calls:[],active:null,speak:false,type:'all',level:'all'});
+let S=fresh(),pending=null,booted=false;
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.calls))S={...S,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=q=>document.querySelector(q),app=$('#app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const find=slug=>SCENARIOS.find(s=>s.slug===slug),initials=n=>n.split(' ').map(w=>w[0]).join('');
+const mmss=n=>`${Math.floor(n/60)}:${String(n%60).padStart(2,'0')}`,cap=s=>s[0].toUpperCase()+s.slice(1);
+
+const go=h=>{if(location.hash===h)render();else location.hash=h};
+const dayKey=d=>`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`,ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const calledOn=()=>new Set(S.calls.map(c=>dayKey(new Date(c.at))));
+function streak(){const days=calledOn();let i=days.has(dayKey(ago(0)))?0:1,n=0;while(days.has(dayKey(ago(i)))){n++;i++}return n}
+function hush(){if('speechSynthesis' in window)speechSynthesis.cancel()}
+function speak(t){if(S.speak&&'speechSynthesis' in window){hush();speechSynthesis.speak(new SpeechSynthesisUtterance(t))}}
+
+// Shared pieces
+const face=s=>`<span class="face" aria-hidden="true">${initials(s.name)}</span>`;
+const level=l=>`<span class="lvl">${[8,13,18].map((h,i)=>`<i class="${i<=LEVELS.indexOf(l)?'on':''}" style="height:${h}px"></i>`).join('')}<span>${cap(l)}</span></span>`;
+const voice=()=>'speechSynthesis' in window?`<label class="switch"><input type="checkbox" data-voice ${S.speak?'checked':''}>Read replies aloud</label>`:'';
+function tape(turns){
+  const first=turns.findIndex(t=>t.role==='user');
+  return `<div class="tape" role="img" aria-label="Shape of the call. Your lines rise, the prospect's fall.">${turns.map((t,i)=>{
+    const h=Math.min(100,18+t.content.split(/\s+/).length*4),me=t.role==='user',bar=`<i class="${me&&annotate(t.content,i===first).strong?'good':''}" style="height:${h}%"></i>`;
+    return `<span><b>${me?bar:''}</b><b>${me?'':bar}</b></span>`}).join('')}</div>`;
+
+}
+
+// Views
+function rows(){
+  const list=SCENARIOS.filter(s=>(S.type==='all'||s.type===S.type)&&(S.level==='all'||s.level===S.level));
+  return list.map(s=>`<a class="row" href="#/intro/${s.slug}">${face(s)}<h3>${esc(s.title)}</h3><span class="muted">${esc(s.name)}, ${esc(s.role)}<br>${esc(s.company)}</span>${level(s.level)}<span class="go" aria-hidden="true">&rarr;</span></a>`).join('')
+   ||'<p class="empty">No scenario matches both filters. <button class="link" data-act="clear">Clear filters</button></p>';
+}
+function home(){
+  const n=streak(),days=calledOn(),a=S.active&&find(S.active.slug);
+  app.innerHTML=`<section class="hero"><div><h1 tabindex="-1">Practice the call before it counts.</h1><p>Pick a prospect, make the call, and see which of your lines moved it forward.</p></div>
+   <div class="week"><div class="num">${n} <small>day streak</small></div><div class="days">${[6,5,4,3,2,1,0].map(i=>{const d=ago(i),on=days.has(dayKey(d));return `<span class="${on?'on':''}" title="${on?'Called':'No call'}"><b></b>${d.toLocaleDateString('en-US',{weekday:'short'})}</span>`}).join('')}</div></div></section>
+   ${a?`<div class="resume"><span>Your call with <strong>${esc(a.name)}</strong> is still open.</span><a class="btn" href="#/call">Return to call</a></div>`:''}
+   <h2>Who are you calling?</h2><div class="filters">${[['all','All calls'],...Object.entries(TYPES)].map(([k,v])=>`<button class="pill" data-type="${k}" aria-pressed="${S.type===k}">${v}</button>`).join('')}
+   <select id="level" aria-label="Difficulty"><option value="all">Any difficulty</option>${LEVELS.map(l=>`<option value="${l}" ${S.level===l?'selected':''}>${cap(l)}</option>`).join('')}</select></div><div id="rows">${rows()}</div>`;
+}
+
+function intro(s){
+  app.innerHTML=`<section class="intro"><div><div class="who">${face(s)}<div><strong>${esc(s.name)}</strong><span class="muted">${esc(s.role)}, ${esc(s.company)}</span></div></div>
+   <h1 tabindex="-1">${esc(s.title)}</h1><p style="font-size:1.1rem">${esc(s.setup)}</p><p class="muted" style="margin-top:14px">${esc(s.bio)}</p>
+   <div class="acts"><button class="btn" data-act="start" data-slug="${s.slug}">Call ${esc(s.name.split(' ')[0])}</button>${voice()}</div></div>
+   <div><h2 style="margin-bottom:14px">Your goals</h2><ul class="goals">${s.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul><div class="avoid"><h3>Watch out</h3><ul>${s.avoid.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div></div></section>`;
+}
+function call(){
+  const c=S.active,s=find(c.slug);
+  app.innerHTML=`<div class="stage"><div class="callbar"><div class="who">${face(s)}<div><h1 tabindex="-1">${esc(s.name)}</h1><span class="muted">${esc(s.role)}, ${esc(s.company)}</span></div></div><span id="clock">${mmss(c.secs)}</span><button class="btn ghost" data-act="end">End call</button></div>
+   <div id="log" role="log" aria-label="Call transcript" tabindex="0"></div><div id="sugs"></div><div id="foot"></div></div>
+   <aside><div><h3 style="margin-bottom:10px">Shape of the call</h3><div id="tape"></div><p class="muted" style="margin-top:8px">Your lines rise, theirs fall. Orange lines moved the call forward.</p></div>
+   <div><h3 style="margin-bottom:10px">Goals</h3><ul class="goals">${s.goals.map(g=>`<li>${esc(g)}</li>`).join('')}</ul></div>${voice()}</aside>`;
+  $('#foot').innerHTML='<form class="say" id="say"><input id="line" aria-label="Your line" placeholder="Type your line" maxlength="400" autocomplete="off"><button class="btn">Say it</button></form>';
+  update();
+  if(c.turns[c.turns.length-1].role==='user'&&!c.ended&&!pending)queueReply();
+}
+
+function update(){
+  const c=S.active,s=find(c.slug),log=$('#log');if(!log)return;
+  log.innerHTML=c.turns.map(t=>`<div class="turn ${t.role==='user'?'me':''}"><small>${t.role==='user'?'You':esc(t.who)}</small><p>${esc(t.content)}</p></div>`).join('')+(pending?'<div class="turn"><p class="dots" aria-label="Prospect is replying"><i></i><i></i><i></i></p></div>':'');
+  log.scrollTop=log.scrollHeight;$('#tape').innerHTML=tape(c.turns);
+  if(c.ended){$('#sugs').innerHTML='';$('#foot').innerHTML=`<div class="done"><span><strong>${esc(s.name.split(' ')[0])} hung up.</strong> You got the next step.</span><button class="btn" data-act="end">See your scorecard</button></div>`;return}
+  const used=c.turns.filter(t=>t.role==='user').map(t=>t.content),close=s.lines[s.lines.length-1];
+  const picks=s.lines.filter(l=>l===close||!used.includes(l)).slice(0,3);
+  if(used.length>=3&&!picks.includes(close))picks[picks.length-1]=close;
+  $('#sugs').innerHTML=`<div class="sugs" role="group" aria-label="Suggested lines">${picks.map(l=>`<button data-line="${esc(l)}" ${pending?'disabled':''}>${esc(l)}</button>`).join('')}</div>`;
+}
+function sayLine(text){
+  text=text.trim();const c=S.active;if(!text||!c||c.ended||pending)return false;
+  c.turns.push({role:'user',content:text});queueReply();save();update();return true;
+}
+function queueReply(){
+  const c=S.active;
+
+  pending=setTimeout(()=>{
+    pending=null;if(S.active!==c)return;
+    const s=find(c.slug),raw=scriptedReply(c,s),cut=raw.indexOf('|'),who=cut>0?raw.slice(0,cut):s.name.split(' ')[0],content=raw.slice(cut+1);
+    c.turns.push({role:'assistant',who,content});save();
+    if(location.hash==='#/call'){speak(content);update()}
+  },900);
+}
+function endCall(){
+  const c=S.active;clearTimeout(pending);pending=null;hush();if(!c)return go('#/');
+  S.active=null;
+  if(!c.turns.some(t=>t.role==='user')){save();return go('#/intro/'+c.slug)}
+  const id=Date.now().toString(36);
+  S.calls.unshift({id,slug:c.slug,at:Date.now(),secs:c.secs,turns:c.turns,won:!!c.won});S.calls=S.calls.slice(0,50);save();go('#/score/'+id);
+}
+function scorecard(c){
+  const s=find(c.slug),r=scoreTranscript(c.turns),words=f=>c.turns.filter(f).reduce((n,t)=>n+t.content.split(/\s+/).length,0),first=c.turns.findIndex(t=>t.role==='user');
+
+  const share=Math.round(words(t=>t.role==='user')/words(()=>true)*100);
+  app.innerHTML=`<article class="sheet"><header class="top"><div class="num big" aria-label="Overall score ${r.overall} out of 10">${r.overall}<small> /10</small></div><div><h1 tabindex="-1">${esc(r.verdict)}</h1><p class="muted">${esc(s.title)} with ${esc(s.name)}, ${esc(s.company)}</p>
+   <div class="facts"><span>${mmss(c.secs)} long</span><span>You did ${share}% of the talking</span><span>${c.won?'Next step agreed':'No next step agreed'}</span></div></div></header>
+   <section class="sec"><h2>Shape of the call</h2>${tape(c.turns)}<p class="muted" style="margin-top:8px">Your lines rise, theirs fall. Taller means more words, and orange lines moved the call forward.</p></section>
+   <section class="sec"><h2>Skills</h2><div class="skills">${r.skills.map(([n,v,w])=>`<div class="skill"><div><span>${n}</span><span>${v}/10</span></div><div class="bar"><i style="width:${v*10}%"></i></div><p class="muted">${w}</p></div>`).join('')}</div></section>
+   <section class="sec"><h2>What to try next time</h2>${r.tips.map(t=>`<div class="tip"><h3>${t.category}</h3><div><small>You said</small><p>${esc(t.said)}</p><button class="link" data-jump="${t.turn}">Find it in the call</button></div><div><small>Try instead</small><p class="try">${esc(t.tryIt)}</p><p class="muted">${esc(t.because)}</p></div></div>`).join('')||'<p>Every coached skill hit 10. Try a harder scenario.</p>'}</section>
+   <section class="sec frames"><div><h3>MEDDIC coverage</h3><ul>${r.meddic.map(([k,v])=>`<li><span>${k}</span><span class="${v?'':'muted'}">${v?'Covered':'Not covered'}</span></li>`).join('')}</ul></div><div><h3>SPIN questions asked</h3><ul>${r.spin.map(([k,v])=>`<li><span>${k}</span><span>${v}</span></li>`).join('')}</ul></div></section>
+   <section class="sec"><h2>Annotated transcript</h2>${c.turns.map((t,i)=>{const me=t.role==='user',a=me&&annotate(t.content,i===first);return `<div class="ann ${me?'me':''}" id="t${i}"><strong>${me?'You':esc(t.who)}</strong><p>${esc(t.content)}</p>${me?`<p class="mark ${a.strong?'':'weak'}"><b>${a.strong?'Strong.':'Weak.'}</b> ${a.reason}</p>`:''}</div>`}).join('')}</section>
+   <p class="muted" style="margin-top:24px">This score comes from simple demo rules. The full app uses AI coaching with your own API keys.</p></article>
+   <div class="acts"><a class="btn" href="#/intro/${s.slug}">Call ${esc(s.name.split(' ')[0])} again</a><a class="btn ghost" href="#/">Pick another scenario</a></div>`;
+}
+function history(){
+  const n=streak();
+  app.innerHTML=`<section class="page"><h1 tabindex="-1">Past calls</h1><p class="muted">${S.calls.length?`${S.calls.length} call${S.calls.length===1?'':'s'} saved. ${n?`Your streak is ${n} day${n===1?'':'s'}.`:'Make a call today to start a new streak.'}`:'Your scorecards will collect here.'}</p>
+   ${S.calls.map(c=>{const s=find(c.slug);return s?`<a class="row hist" href="#/score/${c.id}"><span class="num">${scoreTranscript(c.turns).overall}</span><span><h3>${esc(s.title)}</h3><span class="muted">${new Date(c.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}, ${mmss(c.secs)}${c.won?', next step agreed':''}</span></span>${tape(c.turns)}<span class="go" aria-hidden="true">&rarr;</span></a>`:''}).join('')||'<a class="btn" href="#/">Make your first call</a>'}</section>`;
+}
+
+function render(){
+  const [,view,arg]=location.hash.split('/'),live=view==='call'&&S.active&&find(S.active.slug),past=view==='score'&&S.calls.find(c=>c.id===arg);
+  document.body.classList.toggle('live',!!live);app.className='wrap'+(live?' call':'');if(!live)hush();
+  if(live)call();else if(view==='intro'&&find(arg))intro(find(arg));else if(past&&find(past.slug))scorecard(past);else if(view==='history')history();else home();
+  window.scrollTo(0,0);
+  if(live&&!S.active.ended&&matchMedia('(pointer:fine)').matches)$('#line').focus();
+  else if(booted)$('h1')?.focus({preventScroll:true});
+  booted=true;
+}
+
+// Events
+function refilter(){save();document.querySelectorAll('[data-type]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.type===S.type));$('#level').value=S.level;$('#rows').innerHTML=rows()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.type){S.type=d.type;refilter()}
+  else if(d.line)sayLine(d.line);
+
+  else if(d.jump){const t=$('#t'+d.jump);document.querySelectorAll('.flash').forEach(x=>x.classList.remove('flash'));t.classList.add('flash');t.scrollIntoView({block:'center'})}
+  else if(d.act==='clear'){S.type=S.level='all';refilter()}
+  else if(d.act==='start'){
+    const s=find(d.slug);clearTimeout(pending);pending=null;
+    S.active={slug:s.slug,secs:0,k:{},ended:false,won:false,turns:[{role:'assistant',who:s.name.split(' ')[0],content:s.r.pickup}]};save();speak(s.r.pickup);go('#/call');
+  }
+  else if(d.act==='end')endCall();
+  else if(d.act==='reset'&&confirm('Delete your saved calls and streak from this browser?')){clearTimeout(pending);pending=null;S=fresh();try{localStorage.removeItem(KEY)}catch(e){}go('#/')}
+});
+document.addEventListener('submit',e=>{e.preventDefault();const i=$('#line');if(i&&sayLine(i.value))i.value=''});
+document.addEventListener('change',e=>{
+  if(e.target.id==='level'){S.level=e.target.value;refilter()}
+  if(e.target.matches('[data-voice]')){S.speak=e.target.checked;if(!S.speak)hush();save()}
+});
+setInterval(()=>{const c=S.active,k=$('#clock');if(c&&k&&!c.ended){k.textContent=mmss(++c.secs);if(c.secs%5===0)save()}},1000);
+addEventListener('hashchange',render);addEventListener('pagehide',()=>{if(S.active)save();hush()});
+
+render();
+</script>
+</body>
+</html>
