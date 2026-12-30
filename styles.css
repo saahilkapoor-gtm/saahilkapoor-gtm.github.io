@@ -479,3 +479,5 @@ h3 {
     column-gap: 4%;
   }
 }
+/* hero intro */
+.story .lead { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 2.4vw, 1.9rem); line-height: 1.25; }
