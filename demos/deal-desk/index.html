@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Deal Desk demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Zilla+Slab:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f8e8da;--sheet:#fff7f0;--ink:#241814;--soft:#6a5145;--rule:#dcc3b0;--acc:#0a5a42;--acc-d:#07432f;--on:#fff7f0;--slab:"Zilla Slab",Rockwell,Georgia,serif;--sans:"Libre Franklin","Franklin Gothic Book",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+h1,h2,h3,p,ul,ol,dl,dd,blockquote{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}h1:focus{outline:none}
+
+.banner{background:var(--ink);color:var(--on);font-size:14px;padding:9px 20px;text-align:center}
+.banner a{font-weight:600;white-space:nowrap}
+.mast{max-width:1160px;margin:0 auto;padding:22px 28px 0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.logo{font:700 34px/1 var(--slab);letter-spacing:-.02em;text-decoration:none;padding-bottom:14px}
+.nav{display:flex;gap:26px}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--soft);padding:8px 0 14px;border-bottom:5px solid transparent}
+.nav a:hover{color:var(--ink)}.nav a[aria-current]{color:var(--ink);border-color:var(--acc)}
+.line{border-top:3px solid var(--ink);max-width:1104px;margin:0 auto}
+main{max-width:1160px;margin:0 auto;padding:36px 28px 60px;min-height:60vh}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+h1{font:700 clamp(38px,6vw,64px)/.98 var(--slab);letter-spacing:-.03em;text-wrap:balance}
+.sub{color:var(--soft);margin-top:10px;max-width:60ch}
+h2{font:700 25px/1.15 var(--slab);letter-spacing:-.01em;margin-bottom:12px}
+h3{font:700 20px/1.2 var(--slab)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:600 15px/1.2 var(--sans);min-height:44px;padding:11px 18px;border:2px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+
+.btn:hover{background:var(--ink);color:var(--on)}
+.btn.go{background:var(--acc);border-color:var(--acc);color:var(--on)}.btn.go:hover{background:var(--acc-d);border-color:var(--acc-d)}
+.btn:disabled{opacity:.5;cursor:default;background:transparent;color:var(--ink)}
+.link{font:600 14px var(--sans);background:none;border:0;padding:8px 0;color:var(--acc);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ink);margin-bottom:42px}
+.stats div{padding:18px 20px}.stats div+div{border-left:1px solid var(--rule)}.stats div:first-child{padding-left:0}
+.stats b{display:block;font:700 50px/1 var(--slab);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats span{color:var(--soft);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}.wide{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px}
+.two>*,.wide>*{min-width:0}section+section{margin-top:40px}
+.rows{border-top:1px solid var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+a.row:hover strong,.tile:hover h3{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.row small,.small{display:block;color:var(--soft);font-size:14px}.row>div{min-width:0}
+.tag{flex:none;font-size:13px;font-weight:600;padding:3px 9px;border-radius:3px;border:1.5px solid var(--rule);color:var(--soft);white-space:nowrap}
+.tag.on,.tag.hot{background:var(--acc);border-color:var(--acc);color:var(--on)}.tag.warm{border-color:var(--acc);color:var(--acc)}.tag.cool{border-color:var(--soft)}.tag.cold{border-style:dashed}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.tile{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:18px 20px;text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.tile .foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:14px}
+.empty{border:1.5px dashed var(--soft);padding:28px 20px;color:var(--soft)}.empty .btn{margin-top:14px}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:5px;font:400 16px/1.4 var(--sans);color:var(--ink);background:var(--sheet);border:1.5px solid var(--soft);border-radius:4px;padding:10px 12px;min-height:44px}
+textarea{resize:vertical}::placeholder{color:#8a7263}.search{max-width:380px;margin-bottom:22px}
+dialog{border:0;border-top:6px solid var(--acc);background:var(--paper);color:var(--ink);padding:26px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:rgba(36,24,20,.6)}dialog h2{font-size:30px}dialog .sub{margin:0 0 18px}
+.obj{border-top:1px solid var(--ink);padding:20px 0}
+.obj blockquote{font:italic 500 25px/1.25 var(--slab);margin-bottom:12px}
+.obj p{border-left:4px solid var(--acc);padding-left:14px}.obj small{display:block;color:var(--soft);font-size:14px;margin-top:10px}
+.list li{padding:10px 0;border-bottom:1px solid var(--rule)}.list{border-top:1px solid var(--ink)}
+.live{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start}
+.cue{background:var(--acc);color:var(--on);padding:26px 28px 28px}
+.cue .why{font-weight:600;font-size:15px}.cue .say{font:500 clamp(25px,3.2vw,36px)/1.18 var(--slab);margin:12px 0 16px;text-wrap:pretty}
+
+.cue .tip{font-size:15px;border-top:1px solid rgba(255,247,240,.4);padding-top:12px}
+.past li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.clock{font:700 26px/1 var(--slab);font-variant-numeric:tabular-nums;align-self:center}
+.who{display:flex;gap:18px;border:0;padding:0;margin:0 0 8px}.who label{display:flex;align-items:center;gap:7px;margin:0;min-height:36px}
+.who input{width:18px;min-height:0;height:18px;margin:0;padding:0;accent-color:var(--acc)}
+.log{margin-top:20px;max-height:380px;overflow:auto;border-top:1px solid var(--ink)}
+.log li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}.log b{font-weight:600}.log .you{color:var(--soft)}
+.verdict{font:500 clamp(25px,3.4vw,36px)/1.2 var(--slab);margin:12px 0 18px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;border-top:1px solid var(--ink)}.grid2 div{padding:12px 0;border-bottom:1px solid var(--rule)}
+dt{font-weight:600;font-size:14px}dd{font-size:15px}.none{color:var(--soft)}
+footer{max-width:1104px;margin:0 auto;border-top:1px solid var(--rule);padding:16px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:var(--soft)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--on);padding:11px 18px;border-radius:4px;font-size:15px;max-width:90vw}#toast:empty{display:none}
+@media(max-width:820px){
+.mast{padding:16px 18px 0}.logo{font-size:28px;padding-bottom:10px}.line,footer{margin-inline:18px}
+main{padding:24px 18px 36px}.two,.wide,.live{grid-template-columns:minmax(0,1fr);gap:32px}
+.stats{grid-template-columns:1fr 1fr}.stats div,.stats div:first-child{padding:14px 12px 14px 0}.stats div:nth-child(even){padding-left:16px}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--rule)}.stats b{font-size:40px}
+
+.nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--sheet);border-top:2px solid var(--ink);gap:0;padding-bottom:env(safe-area-inset-bottom)}
+.nav a{flex:1;text-align:center;font-size:12.5px;padding:13px 1px 15px;border-bottom:0;border-top:4px solid transparent;white-space:nowrap}.nav a[aria-current]{color:var(--acc)}
+footer{padding-bottom:96px}#toast{bottom:84px;width:max-content}.cue{margin-inline:-18px;padding:22px 18px 24px}.log{max-height:none}}
+@media(max-width:460px){.grid2{grid-template-columns:1fr}.banner{text-align:left;padding-inline:18px}}
+</style>
+</head>
+<body>
+<div class="banner">Demo by Saahil Kapoor. Made-up data, template output, saved only in your browser. <a href="https://github.com/saahilkapoorr/deal-desk">View the code</a></div>
+<header class="mast"><a class="logo" href="#/">Deal Desk</a>
+<nav class="nav" aria-label="Main"><a href="#/">Dashboard</a><a href="#/prospects">Prospects</a><a href="#/products">Product</a><a href="#/cards">Battle cards</a><a href="#/calls">Calls</a></nav></header>
+<div class="line"></div>
+<main id="app"></main>
+<footer><span>Every person, company and product here is fictional.</span><button class="link" data-act="ask-reset">Reset demo</button></footer>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+'use strict';
+
+// Every ${value} inside h`...` is escaped unless it is itself an h`...` result.
+class Safe{constructor(s){this.s=s}toString(){return this.s}}
+const esc=s=>String(s).replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');
+const val=v=>v==null||v===false?'':Array.isArray(v)?v.map(val).join(''):v instanceof Safe?v.s:esc(v);
+const h=(s,...v)=>new Safe(s.reduce((a,x,i)=>a+x+(i<v.length?val(v[i]):''),''));
+const $=q=>document.querySelector(q);
+const DAY=864e5,KEY='dealdesk-demo-v1';
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const when=t=>t?new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'No date';
+const day=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const ago=t=>{const d=Math.floor((Date.now()-t)/DAY);return d<1?'today':d===1?'yesterday':d+' days ago'};
+const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+
+/* ---------- Templates: this is the whole "AI" in the demo ---------- */
+const CUES={
+
+champion:{label:'They like something',re:/\b(love|like that|helpful|great|useful|exactly|makes sense|excited)\b/i,say:'Glad that landed. Who else at {co} would want to see it?',tip:'Interest is the moment to find a champion. Ask before you move on.'},
+pain:{label:'They named a problem',re:/\b(lost|lose|loses|losing|problem|issue|frustrat\w*|missed|mistakes?|rework|slow|errors?|struggl\w*|pain)\b/i,say:'How often does that happen, and who ends up fixing it?',tip:'Stay here. Get specifics before you pitch anything.'},
+metrics:{label:'They gave you a measure',re:/\d+ ?%|\b(\d+ (hours?|minutes?|days?|people|sites?|shifts?)|hours|every (day|week|month|shift))\b/i,say:'Let me check I have that right. Could we use it as the thing to improve?',tip:'Repeat it back in their words and write it down.'},
+next:{label:'A next step is on the table',re:/\b(next step|follow[- ]up|calendar|send me|send over|schedule|monday|tuesday|wednesday|thursday|friday)\b/i,say:'Let’s pick the time now. Who else should be on the invite?',tip:'Agree the date before you hang up.'},
+price:{obj:1,label:'Price came up',short:'price',re:/\b(pric(e|es|ing)|costs?|expensive|budget|discount|cheaper|afford)\b/i,hear:'This looks expensive for what we need.',say:'Fair. How much time does {co} lose to {pain}? Let’s see if the price makes sense next to that.',tip:'Don’t discount yet. Get the cost of the problem first.',act:'Send a plain pricing breakdown'},
+timing:{obj:1,label:'They want to wait',short:'timing',re:/\b(next quarter|next year|not now|busy|too soon|later|wait)\b/i,hear:'We’re heading into a busy stretch. Can this wait until next quarter?',say:'Understood. What needs to be true by then, and what happens if {pain} carries on until you get there?',tip:'Find out if this is about timing or about priority.',act:'Suggest a start date that avoids the busy stretch'},
+switching:{obj:1,label:'Worried about switching',short:'the effort of switching',re:/\b(switch\w*|migrat\w*|roll ?out|training|integrat\w*|set ?up)\b/i,hear:'I can’t ask the team to switch tools and go through training again.',say:'What if one team tried it first? Start with {s1}, leave everything else alone, and decide from there.',tip:'Make the first step smaller, not the promise bigger.',act:'Outline a one-team trial'},
+authority:{obj:1,label:'Someone else decides',short:'sign-off',re:/\b(boss|cfo|ceo|finance|sign[- ]off|approv\w+|committee|procurement|my manager)\b/i,hear:'It looks good to me, but my boss has to sign off.',say:'Makes sense. What will they want to see, and could the three of us talk together?',tip:'Ask for the meeting. Don’t let {first} carry the pitch alone.',act:'Write a one-page summary for the person who signs off'},
+security:{obj:1,label:'Security question',short:'the security review',re:/\b(security|who has access|permissions|privacy|our data|it team)\b/i,hear:'Our security team will ask who has access to this.',say:'Good question, and I won’t guess. Who reviews it, and what do they usually ask? I’ll get them written answers.',tip:'Never improvise a security answer. Take the question away.',act:'Collect the security questions and answer them in writing'},
+statusquo:{obj:1,label:'Happy with what they have',short:'the current setup',re:/\b(spreadsheets?|already (use|have)|current tool|competitor|other vendor|alternative|works fine)\b/i,hear:'What we already have works fine.',say:'Then keep what works. Where do you feel the limits of {alt}?',tip:'Don’t attack the current setup. {first} may have built it.',act:'Compare {prod} with the current setup, side by side'}};
+const TYPES={
+discovery:{label:'Discovery',ask:'a demo',open:'Thanks for making time, {first}. How does {co} handle this today?',
+goals:['Hear the problem in {first}’s own words','Learn who else is involved in a decision','Leave with a date for a demo'],
+points:['Keep the pitch to one line: “{line}”','Spend most of the call on {pain}. Hold the product back until they describe it.','If they ask what is different, name one thing: {s1}.','Say early that you will tell them if {prod} is a poor fit.'],
+qs:['How does {co} handle this today?','Where does that go wrong most often?','What happens when it goes wrong?','If you could fix one part first, what would it change?','Who else would need to agree to a change?'],
+script:[['You','Thanks for making time, {first}. How does {co} handle this today?'],['Them','Mostly with {alt}. We already have a routine around it.'],['You','Where does that routine go wrong?'],['Them','The real problem is {pain}. It comes up every week.'],['You','What happens when it does?'],['Them','Somebody stops what they’re doing and sorts it out by hand.'],['You','That is the job {prod} was built for. What would worry you about trying it?']]},
+
+demo:{label:'Demo',ask:'a pricing conversation',open:'Last time you mentioned {pain}. I’ll start there and skip the rest.',
+goals:['Show only what solves {pain}','Get {first} to describe using it','Surface the biggest worry before the call ends'],
+points:['Open on the problem, not the menu: {pain}.','Show {s1} first. Stop and let {first} react.','Bring in {s2} only if they ask what comes next.','Leave out anything {first} has not asked about.'],
+qs:['How would your team use this?','What would go wrong if you started tomorrow?','What would need to look different before you’d use it for real?','Who should see this next?','If you could change one thing here, what would it be?'],
+script:[['You','Last time you mentioned {pain}. I’ll start there and skip the rest. Sound right?'],['Them','Yes, that is the problem I want to see solved.'],['You','Here is {s1}. How would your team use this?'],['Them','That would be useful. Right now it takes hours.'],['You','What would need to look different before you’d use it for real?']]},
+negotiation:{label:'Negotiation',ask:'a final review of the terms',open:'You’ve had time with the proposal. Which part needs work?',
+goals:['Find every open point before trading on any of them','Trade, never just give','Agree who signs and when'],
+points:['List all the open points first, then deal with them together.','Tie any change in price to a change in scope or timing.','Bring it back to why they started: {pain}.','If they push hard on price, ask which part they would drop. Protect {s1}.'],
+qs:['Which part of the proposal needs work?','If we settle that, is anything else in the way?','What happens if this isn’t agreed this month?','Who has to approve the final version?','What would make this easy to say yes to?'],
+script:[['You','You’ve had time with the proposal. Which part needs work?'],['Them','Mostly the budget. The scope is about right.'],['You','If the scope stays as it is, what else is in the way?']]},
+close:{label:'Closing',ask:'a kickoff',open:'We agreed the problem is {pain}. Is anything still open on your side?',
+goals:['Confirm nothing is still open','Get a clear yes or a clear no','Book the kickoff on the call'],
+points:['Recap in one breath: the problem, the plan, the date.','Ask for the decision, then stop talking.','Name the first thing they will get: {s1}.','If it is a no, ask what would have changed it.'],
+qs:['Is anything still open on your side?','What would stop this from going ahead?','Who needs to be at the kickoff?','What happens if we start a week later?','Are you ready to go ahead?'],
+script:[['You','We agreed the problem is {pain}. Is anything still open on your side?'],['Them','The plan makes sense and the team is on board. One thing, though.'],['You','Go ahead. What is it?']]},
+renewal:{label:'Renewal',ask:'a renewal review',open:'Before we talk renewal, how has the team found {prod}?',
+
+goals:['Hear what worked and what did not','Fix one frustration before talking terms','Agree the renewal date and who signs'],
+points:['Ask how it has gone before you mention the contract.','Find out whether {pain} still happens.','Point to {s2} if they have not used it yet.','Be straight about anything you promised and did not deliver.'],
+qs:['How has the team found {prod}?','Where has it been frustrating?','What happens if you stop using it?','If we fixed one thing first, what would it change?','Who decides on the renewal?'],
+script:[['You','Before we talk renewal, how has the team found {prod}?'],['Them','Mostly useful. People rely on {s1} every day.'],['You','And where has it been frustrating?'],['Them','We still run into {pain} now and then. That’s an issue.'],['You','I’ll look at that first. What else would hold back a renewal?']]}};
+const TAIL=[['Them','Fair enough. Our finance lead will have to approve it too.'],['You','What will they want to see first?'],['Them','A one-page summary of what would change for the team.'],['You','I’ll write it. Can we put {ask} on the calendar?'],['Them','Thursday works. Send me the details and I’ll bring them along.']];
+const OBJ=Object.keys(CUES).filter(k=>CUES[k].obj);
+const ctx=(p,x,t)=>{const s=(x.strengths||[]).map(v=>v.replace(/\.+$/,''));return{first:p.fullName.split(' ')[0],co:p.company||'your team',prod:x.productName,line:x.oneLiner||x.productName,pain:x.pain||'the problem you described',alt:x.alt||'the current setup',s1:s[0]||'the part you asked about',s2:s[1]||s[0]||'the features they have not tried',ask:TYPES[t].ask}};
+const fill=(s,c)=>s.replace(/\{(\w+)\}/g,(_,k)=>c[k]);
+const turn=(a,n,by)=>a.map((_,i)=>a[(i+by)%a.length]).slice(0,n);
+function generate(p,x,type,goals,variant){
+  const c=ctx(p,x,type),T=TYPES[type],f=s=>fill(s,c),own=p.concern?[p.concern]:[];
+  const keys=own.concat(turn(OBJ.filter(k=>k!==p.concern),3-own.length,variant*2));
+  return{goals:goals.length?goals:T.goals.map(f),
+    objections:keys.map(k=>({q:CUES[k].hear,a:f(CUES[k].say),src:k===p.concern?'Based on the concern saved for '+c.first:'From the standard objection templates'})),
+    talkingPoints:turn(T.points,3,variant).map(f),questions:turn(T.qs,4,variant).map(f),
+    positioning:{summary:f('{co} is probably weighing {prod} against {alt}, or against changing nothing.'),items:[
+
+      {name:cap(c.alt),text:f('It is familiar, so give it credit. Then show {s1}, and ask how they manage that today.')},
+      {name:'Doing nothing',text:f('Ask what another few months of {pain} would mean for the team. Let {first} answer.')}]},
+    generatedAt:Date.now()};
+}
+function sample(p,x,type){
+  const c=ctx(p,x,type),o=CUES[p.concern||'switching'];
+  return TYPES[type].script.concat([['Them',o.hear],['You',o.say]],TAIL).map(([w,t])=>[w,fill(t,c)]);
+}
+function coach(lines){ // newest cue last
+  const m=new Map();let run=0;
+  for(const [who,text] of lines){
+    for(const k in CUES)if((who==='Them'||k==='next')&&CUES[k].re.test(text)){m.delete(k);m.set(k,CUES[k])}
+    run=who==='You'&&!text.includes('?')?run+1:0;
+    if(run>=3){m.delete('talk');m.set('talk',{label:'You’ve been talking for a while',say:'I’ve said a lot. What stands out to you so far?',tip:'Three points in a row without a question. Hand it back.'})}
+  }
+  return[...m.values()];
+
+}
+function summarize(call,p,x){
+  const c=ctx(p,x,call.callType),L=call.lines,end=call.endedAt,quote=k=>(L.find(l=>l[0]==='Them'&&CUES[k].re.test(l[1]))||[])[1];
+  const open=OBJ.filter(quote),good=['pain','metrics','champion','next'].filter(quote),booked=!!quote('next');
+  const score=good.length*2-open.length,mood=score>=5?'hot':score>=3?'warm':score>=1?'cool':'cold';
+  const lead={hot:'{first} is engaged and the problem is clear.',warm:'{first} is interested, with a few things left to settle.',cool:'There is something here, but {first} is not convinced yet.',cold:'Not enough came up to call this a deal yet.'}[mood];
+  const shorts=open.map(k=>CUES[k].short),said=k=>quote(k)&&'“'+quote(k)+'”';
+  const asked={situation:[],problem:[],implication:[],needPayoff:[]};
+  L.filter(l=>l[0]==='You'&&l[1].includes('?')).forEach(([,t])=>asked[/if (you|we) (could|fixed)|would it change|easy to say yes/i.test(t)?'needPayoff':/what happens|how much time|carries on/i.test(t)?'implication':/wrong|problem|frustrat|limits|worry|in the way|hold back|stop this/i.test(t)?'problem':'situation'].push(t));
+  return{sentiment:mood,verdict:fill(lead,c)+(booked?' Next up is '+c.ask+'.':' No next step was agreed.'),
+    nextSteps:(booked?'Confirm '+c.ask+' with '+c.first+' in writing.':'Get back to '+c.first+' and suggest a date for '+c.ask+'.')+(shorts.length?' Before then, deal with: '+shorts.join(', ')+'.':''),
+    meddic:{Metrics:said('metrics'),'Economic buyer':said('authority'),'Decision criteria':said('security')||said('switching')||said('price'),'Decision process':said('next'),'Identify pain':said('pain'),Champion:quote('champion')&&'Possibly '+c.first+': '+said('champion')},
+    spin:Object.fromEntries(Object.entries({Situation:asked.situation,Problem:asked.problem,Implication:asked.implication,'Need-payoff':asked.needPayoff}).map(([k,a])=>[k,a.length?plural(a.length,'question')+'. “'+a[0]+'”':''])),
+    actions:[...open.slice(0,3).map((k,i)=>({who:'You',what:fill(CUES[k].act,c),due:day(end+(i+1)*DAY)})),{who:booked?c.first:'You',what:booked?'Bring the right people to '+c.ask:'Offer two dates for '+c.ask,due:day(end+5*DAY)}],
+    risks:[!booked&&'No next step was agreed on the call.',!quote('authority')&&'You don’t know who signs off.',!quote('metrics')&&'Nobody put a measure on the problem.',quote('price')&&'Price is still open.',quote('statusquo')&&'They could stay with what they have.',quote('timing')&&'The timing could slip.'].filter(Boolean)};
+}
+
+
+/* ---------- State ---------- */
+function seed(){
+  const at=(d,hr)=>{const t=new Date(Date.now()+d*DAY);t.setHours(hr,0,0,0);return t.getTime()};
+  const x={id:1,productName:'Lanternshift',oneLiner:'A shared handoff log for teams that work in shifts',pain:'handoff notes getting lost between shifts',strengths:['a single running log for each shift','tasks that carry over until someone closes them','a morning recap for supervisors'],alt:'paper logs and a shared spreadsheet',technicalDocs:'Runs in a browser. Priced per site. Fictional product, written for this demo.',updatedAt:at(-6,9)};
+  const P=[
+    {id:1,fullName:'Marisol Quennevick',title:'Head of Operations',company:'Pellgrove Cold Storage',companyDomain:'pellgrove.example',concern:'price',profile:'Runs two warehouses with three shifts each. Prefers short calls and plain answers.'},
+    {id:2,fullName:'Dev Astrander',title:'Fulfillment Manager',company:'Bramblewick Parcel',companyDomain:'bramblewick.example',concern:'switching',profile:'His team changed tools recently and did not enjoy it.'},
+    {id:3,fullName:'Ingrid Thornquay',title:'Director of Plant Systems',company:'Ollerby Tinworks',companyDomain:'ollerby.example',concern:'security',profile:'Careful buyer. Wants to see the product before talking about terms.'}];
+  const card=(id,p,t,active,g)=>({id,prospectId:p.id,productId:1,callType:t,userGoals:[],variant:0,isActive:active,...generate(p,x,t,[],0),generatedAt:g});
+  const done={id:1,prospectId:1,productId:1,cardId:1,callType:'discovery',status:'completed',startedAt:at(-2,11),endedAt:at(-2,11)+1440e3,durationSec:1440,lines:sample(P[0],x,'discovery'),step:99};
+  done.summary=summarize(done,P[0],x);
+  const later=(id,p,t,s)=>({id,prospectId:p,productId:1,callType:t,status:'scheduled',scheduledAt:s,lines:[],step:0});
+  return{seq:10,products:[x],prospects:P,cards:[card(1,P[0],'discovery',false,at(-3,15)),card(2,P[2],'demo',true,at(-1,16))],calls:[done,later(2,3,'demo',at(1,10)),later(3,2,'discovery',at(2,14))]};
+}
+let S,warned=false;
+
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!['products','prospects','cards','calls'].every(k=>Array.isArray(S[k])))S=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned){warned=true;toast('Your browser blocked saving. Changes last until you close this page.')}}}
+let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3500)}
+const get=(k,id)=>S[k].find(r=>r.id===Number(id));
+const who=c=>get('prospects',c.prospectId),what=c=>get('products',c.productId)||S.products[0];
+const label=t=>TYPES[t].label;
+const cardFor=c=>{const m=S.cards.filter(k=>k.prospectId===c.prospectId&&k.callType===c.callType);return m.find(k=>k.isActive)||m[m.length-1]};
+const go=u=>location.hash===u?render():location.hash=u;
+
+/* ---------- Views ---------- */
+const head=(t,sub,btns)=>h`<div class="head"><div><h1 tabindex="-1">${t}</h1><p class="sub">${sub}</p></div><div class="btns">${btns}</div></div>`;
+const list=(a,f)=>h`<ul class="list">${a.map(v=>h`<li>${f?f(v):v}</li>`)}</ul>`;
+const mood=s=>h`<span class="tag ${s}">${cap(s)}</span>`;
+const callTag=c=>c.status==='live'?h`<span class="tag on">Live now</span>`:c.summary?mood(c.summary.sentiment):h`<span class="tag">${cap(c.status)}</span>`;
+const callRow=c=>h`<a class="row" href="#/calls/${c.id}"><div><strong>${who(c).fullName}, ${label(c.callType).toLowerCase()}</strong><small>${when(c.startedAt||c.scheduledAt)}${c.durationSec!=null?', lasted '+clock(c.durationSec):''}</small></div>${callTag(c)}</a>`;
+
+const byDate=(a,b)=>(b.startedAt||b.scheduledAt)-(a.startedAt||a.scheduledAt);
+const missing=(t,u)=>head(t+' not found','It may have been cleared when the demo was reset.',h`<a class="btn" href="${u}">Back to the list</a>`);
+let filter=null;
+const searchable=(ph,f)=>{filter=f;return h`<input class="search" type="search" data-search placeholder="${ph}" aria-label="${ph}"><div id="list">${f('')}</div>`};
+const has=(q,...f)=>f.join(' ').toLowerCase().includes(q.toLowerCase());
+
+function dashboard(){
+  const done=S.calls.filter(c=>c.status==='completed').sort(byDate),up=S.calls.filter(c=>c.status==='scheduled').sort((a,b)=>a.scheduledAt-b.scheduledAt),live=S.calls.find(c=>c.status==='live');
+  const latest={};done.forEach(c=>{if(c.summary&&!latest[c.prospectId])latest[c.prospectId]=c.summary.sentiment});
+  const ready=up.find(cardFor),avg=done.length?done.reduce((a,c)=>a+c.durationSec,0)/done.length:0;
+  const btn=live?h`<a class="btn go" href="#/calls/${live.id}">Return to live call</a>`:ready?h`<button class="btn go" data-act="start" data-id="${cardFor(ready).id}">Start call with ${who(ready).fullName.split(' ')[0]}</button>`:h`<button class="btn go" data-act="new-card">New battle card</button>`;
+  return h`${head('Dashboard',live?'You have a call open with '+who(live).fullName+'.':up.length?'Next on the phone: '+who(up[0]).fullName+', '+when(up[0].scheduledAt)+'.':'Nothing scheduled. Pick a prospect and prepare a call.',btn)}
+  <div class="stats"><div><b>${S.prospects.length}</b><span>Total prospects</span></div><div><b>${S.calls.filter(c=>c.startedAt>Date.now()-7*DAY).length}</b><span>Calls in the last 7 days</span></div><div><b>${Object.values(latest).filter(s=>s==='hot').length}</b><span>Hot deals</span></div><div><b>${clock(avg)}</b><span>Average call length</span></div></div>
+  <div class="two"><section><h2>Upcoming calls</h2>${up.length?h`<div class="rows">${up.map(c=>{const k=cardFor(c);return h`<div class="row"><div><strong>${who(c).fullName}</strong><small>${label(c.callType)}, ${when(c.scheduledAt)}</small></div>${k?h`<a class="btn" href="#/cards/${k.id}">Open card</a>`:h`<button class="btn" data-act="new-card" data-p="${c.prospectId}" data-t="${c.callType}">Prepare</button>`}</div>`})}</div>`:h`<p class="empty">No upcoming calls.</p>`}</section>
+  <section><h2>Recent outcomes</h2>${done.length?h`<div class="rows">${done.slice(0,5).map(c=>h`<a class="row" href="#/calls/${c.id}"><div><strong>${who(c).fullName}</strong><small>${c.summary?c.summary.verdict:'No notes, so no summary.'}</small></div>${callTag(c)}</a>`)}</div>`:h`<p class="empty">Finished calls show up here.</p>`}</section></div>`;
+}
+
+const prospects=()=>h`${head('Prospects','The people you’re selling to, and what you know about them.',h`<button class="btn go" data-act="new-prospect">Add prospect</button>`)}
+${searchable('Search prospects',q=>{const r=S.prospects.filter(p=>has(q,p.fullName,p.company,p.title));return r.length?h`<div class="tiles">${r.map(p=>{const cs=S.calls.filter(c=>c.prospectId===p.id&&c.startedAt).sort(byDate);return h`<a class="tile" href="#/prospects/${p.id}"><h3>${p.fullName}</h3><div>${p.title||'No title yet'}<span class="small">${p.company||'No company yet'}</span></div><div class="foot"><span>${plural(cs.length,'call')}</span>${cs[0]?h`<span>Last spoke ${ago(cs[0].startedAt)}</span>`:''}</div></a>`})}</div>`:h`<p class="empty">No prospects match that search.</p>`})}`;
+function prospect(id){
+  const p=get('prospects',id);if(!p)return missing('Prospect','#/prospects');
+  const cs=S.calls.filter(c=>c.prospectId===p.id).sort(byDate),ks=S.cards.filter(k=>k.prospectId===p.id),k=ks.find(k=>k.isActive)||ks[ks.length-1];
+  return h`${head(p.fullName,[p.title,p.company,p.companyDomain].filter(Boolean).join(', ')||'No details yet',k?h`<button class="btn go" data-act="start" data-id="${k.id}">Start ${label(k.callType).toLowerCase()} call</button>`:h`<button class="btn go" data-act="new-card" data-p="${p.id}">Prepare a call</button>`)}
+  <div class="wide"><section><h2>Call history</h2>${cs.length?h`<div class="rows">${cs.map(callRow)}</div><a class="link" href="#/calls?p=${p.id}">View in calls</a>`:h`<p class="empty">No calls with ${p.fullName.split(' ')[0]} yet.</p>`}</section>
+  <div><section><h2>Battle cards</h2>${ks.length?h`<div class="rows">${ks.map(k=>h`<a class="row" href="#/cards/${k.id}"><strong>${label(k.callType)} prep</strong>${k.isActive?h`<span class="tag on">Active</span>`:''}</a>`)}</div>`:h`<p>None yet.</p>`}<button class="link" data-act="new-card" data-p="${p.id}">Create a battle card</button></section>
+  <section><h2>Customer profile</h2><p style="white-space:pre-wrap">${p.profile||'No notes saved.'}</p>${p.concern?h`<p class="small" style="margin-top:10px">Likely concern: ${CUES[p.concern].short}</p>`:''}</section></div></div>`;
+}
+const products=()=>h`${head('Product context','What you sell. Battle cards and live cues are filled in from here.',h`<button class="btn go" data-act="edit-product">Add product</button>`)}
+${searchable('Search products',q=>{const r=S.products.filter(x=>has(q,x.productName,x.oneLiner));return r.length?h`<div class="tiles">${r.map(x=>h`<article class="tile"><h3>${x.productName}</h3><p>${x.oneLiner||'No one-liner yet.'}</p><p class="small">Solves: ${x.pain||'not filled in'}</p><p class="small">Buyers use instead: ${x.alt||'not filled in'}</p>${x.strengths.length?h`<p class="small">Strengths: ${x.strengths.join('; ')}</p>`:''}${x.technicalDocs?h`<p class="small">Notes: ${x.technicalDocs}</p>`:''}<div class="foot"><span>Updated ${ago(x.updatedAt)}</span><button class="link" data-act="edit-product" data-id="${x.id}">Edit</button></div></article>`)}</div>`:h`<p class="empty">No products match that search.</p>`})}`;
+const cards=()=>h`${head('Battle cards','One card per conversation: what to ask, what they’ll say, how to answer.',h`<button class="btn go" data-act="new-card">New battle card</button>`)}
+${searchable('Search battle cards',q=>{const r=S.cards.filter(k=>has(q,label(k.callType),who(k).fullName,who(k).company)).reverse();return r.length?h`<div class="tiles">${r.map(k=>h`<a class="tile" href="#/cards/${k.id}"><h3>${label(k.callType)} prep</h3><div>${who(k).fullName}<span class="small">${who(k).company||'No company yet'}</span></div><div class="foot"><span>${plural(k.goals.length,'goal')}, written ${ago(k.generatedAt)}</span>${k.isActive?h`<span class="tag on">Active</span>`:''}</div></a>`)}</div>`:h`<p class="empty">No battle cards match that search.</p>`})}`;
+function card(id){
+  const k=get('cards',id);if(!k)return missing('Battle card','#/cards');const p=who(k);
+
+  return h`${head(label(k.callType)+' battle card',h`For <a href="#/prospects/${p.id}">${p.fullName}</a>${p.company?' at '+p.company:''}, selling ${what(k).productName}. Written from templates ${when(k.generatedAt)}.`,h`<button class="btn go" data-act="start" data-id="${k.id}">Start call</button><button class="btn" data-act="regen" data-id="${k.id}">Regenerate</button><button class="btn" data-act="toggle" data-id="${k.id}">${k.isActive?'Mark inactive':'Mark active'}</button>`)}
+  <div class="wide"><div><section><h2>Expected objections</h2>${k.objections.map(o=>h`<div class="obj"><blockquote>“${o.q}”</blockquote><p>${o.a}</p><small>${o.src}</small></div>`)}</section>
+  <section><h2>Competitor positioning</h2><p style="margin-bottom:14px">${k.positioning.summary}</p>${list(k.positioning.items,i=>h`<strong>${i.name}</strong><br>${i.text}`)}</section></div>
+  <div><section><h2>Call goals</h2>${list(k.goals)}</section><section><h2>Talking points</h2>${list(k.talkingPoints)}</section><section><h2>Qualifying questions</h2>${list(k.questions)}</section></div></div>`;
+}
+function calls(_,q){
+  const p=get('prospects',new URLSearchParams(q).get('p')),r=S.calls.filter(c=>!p||c.prospectId===p.id).sort(byDate);
+  return h`${head('Calls',p?h`Showing calls with ${p.fullName}. <a href="#/calls">Show all</a>`:'Past, live and scheduled conversations.',h`<button class="btn go" data-act="pick-card">Start a call</button>`)}${r.length?h`<div class="rows">${r.map(callRow)}</div>`:h`<p class="empty">No calls yet.</p>`}`;
+}
+function call(id){
+  const c=get('calls',id);if(!c)return missing('Call','#/calls');
+  const p=who(c),T=TYPES[c.callType],k=cardFor(c),by=h`With <a href="#/prospects/${p.id}">${p.fullName}</a>${p.company?' at '+p.company:''}`;
+  if(c.status==='scheduled')return h`${head(T.label+' call',h`${by}, scheduled for ${when(c.scheduledAt)}.`,k?h`<button class="btn go" data-act="start" data-id="${k.id}">Start call</button><a class="btn" href="#/cards/${k.id}">Open battle card</a>`:h`<button class="btn go" data-act="new-card" data-p="${p.id}" data-t="${c.callType}">Prepare battle card</button>`)}<p class="empty">${k?'The battle card is ready. Start when you are.':'This call needs a battle card before you can start it.'}</p>`;
+  if(c.status==='live')return h`${head(T.label+' call',h`${by}. Nothing is recorded: cues come from the notes you type.`,h`<span class="clock" id="clock"></span><button class="btn" data-act="end" data-id="${c.id}">End call</button>`)}
+    <div class="live"><div><div class="cue" id="cue" aria-live="polite"></div><div id="past"></div></div>
+    <div><form data-form="note"><fieldset class="who"><legend class="small">Who said it?</legend>${['Them','You'].map(w=>h`<label><input type="radio" name="who" value="${w}" ${w===(c.draftWho||'Them')?'checked':''}>${w==='You'?'Me':w}</label>`)}</fieldset>
+
+    <label>Notes<textarea name="text" rows="2" maxlength="400" placeholder="Try: the budget is tight this year">${c.draft||''}</textarea></label><div class="btns"><button class="btn go">Add note</button><button type="button" class="btn" id="step" data-act="step"></button></div></form>
+    <ol class="log" id="log"></ol><button class="link" id="undo" data-act="undo">Undo last line</button><section style="margin-top:20px"><h2>Still to ask</h2><div id="ask"></div></section></div></div>`;
+  const s=c.summary,dl=o=>h`<dl class="grid2">${Object.entries(o).map(([n,v])=>h`<div><dt>${n}</dt><dd class="${v?'':'none'}">${v||'Not identified'}</dd></div>`)}</dl>`;
+  return h`${head(T.label+' call',h`${by}. ${when(c.startedAt)}, lasted ${clock(c.durationSec)}.`,k?h`<a class="btn" href="#/cards/${k.id}">Open battle card</a>`:'')}
+  ${s?h`<div class="wide"><div><section><h2>Post-call summary</h2>${mood(s.sentiment)}<p class="verdict">${s.verdict}</p><h3>Next steps</h3><p>${s.nextSteps}</p><p class="small" style="margin-top:12px">Matched from the notes by keyword templates, not a language model.</p></section>
+  <section><h2>MEDDIC</h2>${dl(s.meddic)}</section><section><h2>SPIN questions you asked</h2>${dl(s.spin)}</section></div>
+  <div><section><h2>Action items</h2>${list(s.actions,a=>h`<strong>${a.who}:</strong> ${a.what}<span class="small">Due ${a.due}</span>`)}</section><section><h2>Risks</h2>${s.risks.length?list(s.risks):h`<p>Nothing stood out.</p>`}</section></div></div>
+  <section><h2>Call notes</h2><ol class="log">${c.lines.map(logLine)}</ol></section>`:h`<div class="empty"><p>No notes were taken, so there is nothing to summarize.</p><button class="btn" data-act="reopen" data-id="${c.id}">Reopen call</button></div>`}`;
+}
+const logLine=([w,t])=>h`<li class="${w==='You'?'you':''}"><b>${w==='You'?'Me':w}</b><span>${t}</span></li>`;
+const liveCall=()=>{const c=get('calls',location.hash.split('/')[2]);return c&&c.status==='live'?c:null};
+function paintLive(){
+  const c=liveCall();if(!c||!$('#cue'))return;
+  const p=who(c),x=what(c),f=ctx(p,x,c.callType),cs=coach(c.lines.concat(c.draft?[[c.draftWho||'Them',c.draft]]:[])).reverse();
+  const top=cs[0]||{label:'Open with this',say:TYPES[c.callType].open,tip:'Cues change as you type what you hear, or as you step through the sample call.'};
+  const cue=h`<p class="why">${top.label}</p><p class="say">${fill(top.say,f)}</p><p class="tip">${fill(top.tip,f)}</p>`.s;
+
+  if(paintLive.last!==cue||!$('#cue').innerHTML){$('#cue').innerHTML=cue;paintLive.last=cue}
+  $('#past').innerHTML=cs.length>1?h`<section style="margin-top:24px"><h2>Earlier cues</h2><ul class="past">${cs.slice(1).map(q=>h`<li><strong>${q.label}</strong><br>${fill(q.say,f)}</li>`)}</ul></section>`:'';
+  $('#log').innerHTML=c.lines.length?c.lines.map(logLine).join(''):h`<li style="display:block" class="you">No notes yet.</li>`;
+  $('#log').scrollTop=$('#log').scrollHeight;
+  $('#undo').hidden=!c.lines.length;
+  const n=sample(p,x,c.callType).length,k=get('cards',c.cardId),left=k?k.questions.filter(q=>!c.lines.some(l=>l[1]===q)):[];
+  $('#step').disabled=c.step>=n;$('#step').textContent=c.step>=n?'Sample finished':c.step?'Next sample line':'Play sample call';
+  $('#ask').innerHTML=left.length?h`<div class="rows">${left.map(q=>h`<div class="row"><span>${q}</span><button class="link" data-act="asked" data-q="${q}">Asked</button></div>`)}</div>`:h`<p>You’ve asked everything on the card.</p>`;
+}
+function tick(){const c=liveCall(),e=$('#clock');if(c&&e)e.textContent=clock((Date.now()-c.startedAt)/1000)}
+setInterval(tick,1000);
+function render(focus){
+  const [path,q='']=location.hash.replace(/^#\/?/,'').split('?'),[a,id]=path.split('/');
+  const V={'':dashboard,prospects:id?prospect:prospects,products,cards:id?card:cards,calls:id?call:calls}[a];
+  filter=null;$('#app').innerHTML=V?V(id,q):missing('Page','#/');
+  document.querySelectorAll('.nav a').forEach(l=>l.getAttribute('href')==='#/'+a?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
+
+  paintLive();tick();
+  if(focus){scrollTo(0,0);const t=$('h1');if(t)t.focus({preventScroll:true})}
+}
+
+/* ---------- Dialogs ---------- */
+const show=c=>{$('#dlg').innerHTML=c;if(!$('#dlg').open)$('#dlg').showModal()};
+const field=(n,l,ph,v,req)=>h`<label>${l}<input name="${n}" placeholder="${ph}" value="${v||''}" maxlength="140" ${req?new Safe('required minlength="2"'):''}></label>`;
+const area=(n,l,ph,v)=>h`<label>${l}<textarea name="${n}" rows="3" maxlength="1500" placeholder="${ph}">${v||''}</textarea></label>`;
+const pick=(n,l,opts,v)=>h`<label>${l}<select name="${n}">${opts.map(([k,t])=>h`<option value="${k}" ${String(k)===String(v)?'selected':''}>${t}</option>`)}</select></label>`;
+const actions=t=>h`<div class="btns"><button class="btn go">${t}</button><button type="button" class="btn" data-act="close">Cancel</button></div>`;
+const D={
+prospect:()=>h`<form data-form="prospect"><h2>Add prospect</h2><p class="sub">Only the name is required.</p>${field('fullName','Full name','Robin Example','',1)}${field('title','Job title','Head of Operations')}${field('company','Company','Example Warehousing')}${field('companyDomain','Company domain','company.example')}${pick('concern','Likely concern',[['','Not sure yet'],...OBJ.map(k=>[k,cap(CUES[k].short)])],'')}${area('profile','What you know about them','How they buy, what they care about')}${actions('Save prospect')}</form>`,
+product:(x={})=>h`<form data-form="product" data-id="${x.id||''}"><h2>${x.id?'Edit product':'Add product'}</h2><p class="sub">These words go straight into the templates, so short phrases work best.</p>${field('productName','Product name','Your product',x.productName,1)}${field('oneLiner','One-liner','What it is, in a sentence',x.oneLiner)}${field('pain','Problem it solves','handoff notes getting lost',x.pain)}${area('strengths','Strengths, one per line','a single running log',(x.strengths||[]).join('\n'))}${field('alt','What buyers use instead','paper logs and a spreadsheet',x.alt)}${area('technicalDocs','Technical notes','Limits, integrations, anything to remember',x.technicalDocs)}${actions('Save product')}</form>`,
+card:(p,t)=>h`<form data-form="card"><h2>New battle card</h2><p class="sub">Filled in from templates using your choices below.</p>${pick('prospectId','Prospect',S.prospects.map(r=>[r.id,r.fullName+(r.company?', '+r.company:'')]),p)}${pick('productId','Product',S.products.map(r=>[r.id,r.productName]))}${pick('callType','Call type',Object.keys(TYPES).map(k=>[k,label(k)]),t)}${area('goals','Goals, one per line (optional)','Leave blank to use the standard goals')}${actions('Generate battle card')}</form>`,
+start:()=>h`<form data-form="start"><h2>Start a call</h2><p class="sub">Every call starts from a battle card.</p>${pick('id','Battle card',S.cards.slice().reverse().map(k=>[k.id,who(k).fullName+', '+label(k.callType).toLowerCase()]))}${actions('Start call')}</form>`,
+reset:()=>h`<h2>Reset the demo?</h2><p class="sub">This clears everything you added in this browser and brings back the original sample data.</p><div class="btns"><button class="btn go" data-act="reset">Reset demo</button><button class="btn" data-act="close">Cancel</button></div>`};
+
+
+/* ---------- Actions ---------- */
+function start(id){
+  const k=get('cards',id);if(!k)return;
+  let c=S.calls.find(c=>c.status==='live'&&c.cardId===k.id)||S.calls.find(c=>c.status==='scheduled'&&c.prospectId===k.prospectId&&c.callType===k.callType);
+  if(!c){c={id:S.seq++,prospectId:k.prospectId,callType:k.callType};S.calls.push(c)}
+  if(c.status!=='live')Object.assign(c,{status:'live',cardId:k.id,productId:k.productId,startedAt:Date.now(),lines:[],step:0,draft:'',draftWho:'Them'});
+  save();go('#/calls/'+c.id);
+}
+function addLine(w,t){const c=liveCall();if(!c)return;c.lines.push([w,t]);save();paintLive()}
+const ACT={
+'new-prospect':()=>show(D.prospect()),'edit-product':d=>show(D.product(d.id?get('products',d.id):undefined)),'new-card':d=>show(D.card(d.p,d.t)),'pick-card':()=>show(D.start()),
+'ask-reset':()=>show(D.reset()),close:()=>$('#dlg').close(),
+reset(){S=seed();save();$('#dlg').close();go('#/');toast('Demo reset')},
+start:d=>start(d.id),
+regen(d){const k=get('cards',d.id);k.variant++;Object.assign(k,generate(who(k),what(k),k.callType,k.userGoals,k.variant));save();render();toast('Card rewritten with other templates')},
+
+toggle(d){const k=get('cards',d.id);k.isActive=!k.isActive;save();render()},
+step(){const c=liveCall(),l=c&&sample(who(c),what(c),c.callType)[c.step];if(l){c.step++;addLine(l[0],l[1])}},
+undo(){const c=liveCall();if(!c)return;const l=c.lines.pop(),s=sample(who(c),what(c),c.callType)[c.step-1];if(l&&s&&s[1]===l[1])c.step--;save();paintLive()},
+asked:d=>addLine('You',d.q),
+end(d){const c=get('calls',d.id);if((c.draft||'').trim())c.lines.push([c.draftWho||'Them',c.draft.trim()]);
+  c.draft='';c.endedAt=Date.now();c.durationSec=Math.round((c.endedAt-c.startedAt)/1000);c.status='completed';
+  if(c.lines.length)c.summary=summarize(c,who(c),what(c));save();render(true)},
+reopen(d){const c=get('calls',d.id);c.status='live';c.startedAt=Date.now()-c.durationSec*1000;c.durationSec=null;save();render(true)}};
+const FORM={
+prospect(v){const p={...v,id:S.seq++};S.prospects.push(p);return'#/prospects/'+p.id},
+product(v,f){const x=get('products',f.dataset.id)||{id:S.seq++};if(!f.dataset.id)S.products.push(x);Object.assign(x,v,{strengths:v.strengths.split('\n').map(s=>s.trim()).filter(Boolean),updatedAt:Date.now()});toast('Product saved. Regenerate a card to use the changes.');return'#/products'},
+card(v){const p=get('prospects',v.prospectId),x=get('products',v.productId),g=v.goals.split('\n').map(s=>s.trim()).filter(Boolean);
+  S.cards.forEach(k=>{if(k.prospectId===p.id)k.isActive=false});
+  const k={id:S.seq++,prospectId:p.id,productId:x.id,callType:v.callType,userGoals:g,variant:0,isActive:true,...generate(p,x,v.callType,g,0)};S.cards.push(k);return'#/cards/'+k.id}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)ACT[b.dataset.act](b.dataset)});
+document.addEventListener('submit',e=>{
+
+  e.preventDefault();const f=e.target,v=Object.fromEntries([...new FormData(f)].map(([k,t])=>[k,String(t).trim()])),n=f.dataset.form;
+  if(n==='note'){const c=liveCall();if(!c||!v.text)return;c.draft='';f.elements.text.value='';addLine(v.who,v.text);f.elements.text.focus();return}
+  if(n==='start'){$('#dlg').close();start(v.id);return}
+  if(n==='prospect'&&v.fullName.length<2||n==='product'&&v.productName.length<2){toast('Please enter a name of at least 2 characters.');return}
+  const u=FORM[n](v,f);save();$('#dlg').close();go(u);
+});
+document.addEventListener('input',e=>{
+  if(e.target.matches('[data-search]')&&filter){$('#list').innerHTML=filter(e.target.value);return}
+  const f=e.target.closest('[data-form=note]'),c=f&&liveCall();
+  if(c){c.draft=f.elements.text.value;c.draftWho=f.elements.who.value;save();paintLive()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.target.matches('[data-form=note] textarea')){e.preventDefault();e.target.form.requestSubmit()}});
+addEventListener('hashchange',()=>{if($('#dlg').open)$('#dlg').close();render(true)});
+render();
+</script>
+</body>
+
+</html>
