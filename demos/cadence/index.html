@@ -308,7 +308,7 @@ function update(){
   const c=S.active,s=find(c.slug),log=$('#log');if(!log)return;
   log.innerHTML=c.turns.map(t=>`<div class="turn ${t.role==='user'?'me':''}"><small>${t.role==='user'?'You':esc(t.who)}</small><p>${esc(t.content)}</p></div>`).join('')+(pending?'<div class="turn"><p class="dots" aria-label="Prospect is replying"><i></i><i></i><i></i></p></div>':'');
   log.scrollTop=log.scrollHeight;$('#tape').innerHTML=tape(c.turns);
-  if(c.ended){$('#sugs').innerHTML='';$('#foot').innerHTML=`<div class="done"><span><strong>${esc(s.name.split(' ')[0])} hung up.</strong> You got the next step.</span><button class="btn" data-act="end">See your scorecard</button></div>`;return}
+  if(c.ended){$('#sugs').innerHTML='';$('#foot').innerHTML=`<div class="done"><span><strong>${esc(s.name.split(' ')[0])} ${c.won?'agreed':'hung up'}.</strong> ${c.won?'You got the next step.':'No next step this time.'}</span><button class="btn" data-act="end">See your scorecard</button></div>`;return}
   const used=c.turns.filter(t=>t.role==='user').map(t=>t.content),close=s.lines[s.lines.length-1];
   const picks=s.lines.filter(l=>l===close||!used.includes(l)).slice(0,3);
   if(used.length>=3&&!picks.includes(close))picks[picks.length-1]=close;
