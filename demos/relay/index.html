@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay demo</title>
+<meta name="description" content="Clickable demo of Relay: playbooks that turn a product and ideal customer profile into a prospecting plan and draft outreach.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:hsl(220 20% 97%);--ink:hsl(230 30% 8%);--line:hsl(230 14% 84%);--card:#fff;--cobalt:hsl(232 78% 48%);--yellow:hsl(52 100% 55%);--muted:hsl(225 20% 93%);--soft:hsl(228 10% 38%);--red:hsl(352 72% 46%);--input:hsl(230 16% 62%);--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Schibsted Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+header :focus-visible,.demo :focus-visible{outline-color:var(--yellow)}
+h1,h2,h3,.logo,.big{font-weight:900;letter-spacing:-.045em;margin:0}
+h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:.95}h2{font-size:1.4rem}h3{font-size:1.25rem;line-height:1.2}
+.blue{color:var(--cobalt)}p{margin:0}
+.wrap{max-width:1152px;margin:0 auto;padding:0 32px}
+.demo{background:var(--ink);color:#fff;font-size:13px}
+.demo .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding-top:6px;padding-bottom:6px}
+.demo button{margin-left:auto;background:none;border:0;color:#fff;text-decoration:underline;padding:6px 0}
+header{background:var(--cobalt);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;column-gap:32px}
+.logo{font-size:1.9rem;line-height:1;padding:16px 0;text-decoration:none}.logo span{color:var(--yellow)}
+nav{display:flex;gap:24px}
+nav a{text-decoration:none;font-size:14px;font-weight:500;padding:18px 0 14px;border-bottom:4px solid transparent;opacity:.85}
+nav a:hover{opacity:1}nav a[aria-current]{border-color:var(--yellow);opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 16px;border:1px solid var(--ink);background:var(--card);font-size:14px;font-weight:500;text-decoration:none}
+
+.btn:hover:not(:disabled){background:var(--muted)}
+.btn.pri{background:var(--cobalt);border-color:var(--cobalt);color:#fff}.btn.pri:hover:not(:disabled){background:hsl(232 78% 40%)}
+.btn.go{background:var(--yellow);border-color:var(--yellow);color:var(--ink);font-weight:700}.btn.go:hover{background:hsl(52 100% 48%)}
+.btn.bare{border-color:transparent;background:none}.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+header .btn{margin-left:auto}
+main{padding-top:48px;padding-bottom:48px;min-height:60vh}
+.eye,.mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.eye{letter-spacing:.18em;color:var(--cobalt);margin-bottom:10px}
+.ph{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:24px;margin-bottom:32px}
+.ph>div{max-width:760px}.ph p:not(.eye){margin-top:14px;color:var(--soft);max-width:660px}
+.card{background:var(--card);border:1px solid var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:1px;background:var(--line)}
+.stats>*{background:var(--card);padding:16px;text-decoration:none}.stats a:hover{background:var(--muted)}
+.big{font-size:2.3rem;line-height:1.2;font-variant-numeric:tabular-nums}.small{font-size:13px;color:var(--soft)}
+.two{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;margin-top:40px}.two>*,.det>*{min-width:0}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row:hover{background:var(--muted)}
+.row>a{flex:1;min-width:0;text-decoration:none}.row b{display:block;font-weight:700}
+.pill{display:inline-block;font:500 11px/1 var(--mono);padding:5px 7px;border:1px solid var(--ink);white-space:nowrap}
+.pill.completed{background:var(--ink);color:#fff}.pill.running{border-color:var(--cobalt);color:var(--cobalt)}.pill.failed{border-color:var(--red);color:var(--red)}
+.pill.pending{border-color:var(--line);color:var(--soft)}.pill.sample{background:hsl(52 100% 82%);border-color:hsl(45 95% 48%)}
+.stack{display:grid;gap:8px}.pad{padding:18px}.flex{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.g3{grid-template-columns:repeat(3,1fr)}
+.agent{display:flex;flex-direction:column;gap:8px}.agent ol{margin:6px 0;padding:0 0 0 28px;border-left:2px solid var(--line);font-size:13px}.agent .flex{margin-top:auto;padding-top:8px}
+.chip{border:1px solid var(--input);background:var(--card);padding:6px 11px;font-size:13px;min-height:34px}.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input,select,textarea{width:100%;border:1px solid var(--input);background:#fff;padding:9px 11px;font-size:15px}textarea{resize:vertical;display:block}
+label{display:block;font-weight:700;font-size:14px;margin-bottom:5px}.err{color:var(--red);font-size:13px;min-height:0}[aria-invalid=true]{border-color:var(--red)}
+.empty{padding:36px 20px;text-align:center}.empty p{color:var(--soft);margin:6px 0 16px}
+.bar{height:5px;background:var(--muted)}.bar i{display:block;height:100%;background:var(--cobalt);transition:width .6s}
+.note{border:1px dashed hsl(40 85% 42%);background:hsl(52 100% 94%);padding:11px 15px;font-size:14px;margin-top:14px}.note.bad{border:1px solid var(--red);background:#fff}
+.det{display:grid;grid-template-columns:220px 1fr;gap:32px;margin-top:32px}aside{position:sticky;top:24px;align-self:start}
+.tl{list-style:none;margin:12px 0 20px;padding:0}.tl button{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;padding:0 0 14px;font-size:14px}.tl button:hover{color:var(--cobalt)}
+
+.node{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font:11px var(--mono);background:var(--card)}
+.node.completed{background:var(--ink);color:#fff}.node.running{border-color:var(--cobalt);color:var(--cobalt);animation:pulse 1.2s infinite}.node.failed{background:var(--red);color:#fff}
+@keyframes pulse{50%{box-shadow:0 0 0 5px hsl(232 78% 48%/.2)}}
+details{background:var(--card);border:1px solid var(--line);padding:12px;font-size:13px}summary{cursor:pointer}details dt{font-weight:700;margin-top:10px}details dd{margin:0;color:var(--soft);white-space:pre-wrap;max-height:170px;overflow:auto}
+.sh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line)}.sh .end{margin-left:auto}
+.step{scroll-margin-top:16px}.step.running{border-color:var(--cobalt)}.out{padding:16px 20px;line-height:1.65}.out h4{margin:16px 0 4px;font-size:15px;font-weight:900}.out h4:first-child{margin-top:0}
+.out div{min-height:.7em}.out .li{padding-left:16px;text-indent:-12px}
+.skel{height:11px;background:var(--muted);margin:8px 0;animation:fade 1.2s infinite}@keyframes fade{50%{opacity:.4}}
+dialog{border:1px solid var(--ink);padding:0;width:min(680px,calc(100vw - 24px));max-height:92dvh;background:var(--card);color:var(--ink);overflow:auto}dialog::backdrop{background:hsl(230 30% 8%/.6)}
+.dh{background:var(--cobalt);color:#fff;padding:18px 24px;display:flex;gap:16px;justify-content:space-between;align-items:flex-start}.dh h2{font-size:1.7rem;line-height:1.1}.dh p{font-size:14px;margin-top:6px}
+.dh button{background:none;border:0;color:#fff;font-size:26px;line-height:1;width:40px;height:40px;flex:none}.dh :focus-visible{outline-color:var(--yellow)}
+.db{padding:20px 24px;display:grid;gap:16px}.end{justify-content:flex-end}.box{background:var(--muted);border:1px solid var(--line);padding:14px;font-size:14px}
+#toast{position:fixed;right:16px;bottom:16px;background:var(--ink);color:#fff;padding:12px 16px;font-size:14px;max-width:calc(100vw - 32px);visibility:hidden;border-left:6px solid var(--yellow)}#toast.on{visibility:visible}
+footer p{border-top:2px solid var(--ink);padding:16px 0 36px}
+.rise>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:900px){.two,.det{grid-template-columns:minmax(0,1fr)}aside{position:static}.stats{grid-template-columns:repeat(3,1fr)}.g3{grid-template-columns:1fr 1fr}}
+
+@media(max-width:640px){.wrap{padding-left:16px;padding-right:16px}main{padding-top:28px}nav{order:9;width:100%;gap:22px}nav a{padding:8px 0 10px}.ph{flex-direction:column;align-items:flex-start}.stats{grid-template-columns:1fr 1fr}.grid,.g3{grid-template-columns:minmax(0,1fr)}input,select,textarea{font-size:16px}.db,.dh{padding-left:16px;padding-right:16px}.demo button{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo"><div class="wrap"><span>Demo by Saahil Kapoor. Made-up data, saved only in your browser.</span><a href="https://github.com/saahilkapoorr/relay-gtm" target="_blank" rel="noopener">View the code on GitHub</a><button data-a="reset">Reset demo</button></div></div>
+<header><div class="wrap"><a class="logo" href="#/" aria-label="Relay, overview">relay<span>/</span></a><nav aria-label="Main" id="nav"></nav><button class="btn go" data-a="new">+ New run</button></div></header>
+<main class="wrap" id="main" tabindex="-1" style="outline:0"></main>
+<footer class="wrap"><p class="mono">Demo workspace. Output is written from templates, not by an AI model. No sign-in, nothing is sent to prospects.</p></footer>
+<dialog id="dlg" aria-labelledby="dt"></dialog>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+/* ---------- catalog ---------- */
+const STEPS=['Define the ICP','Build a prospecting plan','Qualify prospects','Create outreach sequence','Review & optimize'];
+const BASE='You are a GTM strategist. Build a practical, specific funnel around the supplied product and ICP. Focus on relevant buyer pain, clear qualification, and respectful outreach. Distinguish supplied facts from assumptions. Never invent research, verified contacts, email addresses, performance metrics, or tool actions.';
+
+const T=(id,name,description,industry,category,extra,check,featured)=>({id,name,description,industry,category,prompt:BASE+(extra?' '+extra:''),check,featured});
+const TEMPLATES=[
+T('full-funnel','Full-funnel GTM agent','From your product and ICP to a qualified prospecting strategy and a personalized outreach sequence.','All industries','Full funnel','','Which single problem would make this buyer act in the next 90 days?',true),
+T('saas-outbound','SaaS outbound engine','Find your best-fit tech buyers and turn product value into relevant, multi-touch outbound.','Technology','Outbound','Specialize in B2B software: company maturity, technology environment, buying committees, and adoption friction.','Who else sits on the buying committee, and what tool would this replace or sit beside?'),
+T('insurance-growth','Insurance growth agent','Build trust-first prospecting and renewal outreach for commercial insurance buyers.','Insurance','Outbound','Specialize in commercial insurance: risk exposures, renewal timing, business size and decision makers. Never promise coverage, savings or underwriting approval. Flag licensing, privacy and compliance review. Do not target based on protected characteristics.','When does the current policy renew, and who signs off on it?'),
+T('icp-research','ICP & account researcher','Turn a broad target market into focused segments, account criteria, and a qualification rubric.','All industries','Research','Prioritize segmentation, exclusion criteria, buying triggers and a transparent scoring rubric.','Which criterion, if removed, would let in the most poor-fit accounts?'),
+T('sequence-writer','Personalized sequence writer','Translate product benefits and buyer context into an editable five-touch outreach campaign.','All industries','Content','Prioritize concise messages, compelling subject lines, specific value propositions, and a five-touch sequence with days, channels and clear low-friction CTAs.','What would this buyer have to read in the first line to keep going?'),
+T('funnel-optimizer','Funnel optimization agent','Identify friction in your supplied funnel data and design measurable experiments.','All industries','Optimization','Focus on diagnosing user-supplied funnel metrics. Never manufacture conversion rates. If no metrics exist, provide an instrumentation plan and test hypotheses rather than claimed findings.','Is every funnel stage counted the same way each week?')];
+const C=(id,name,description,category,status,setup)=>({id,name,description,category,status,setup});
+const CONNS=[
+C('hubspot','HubSpot','Use CRM companies, contacts, and deal context.','CRM','Not connected','Connect HubSpot. Authorize your account using its secure connection card. CRM import and agent tool execution must then be added; no CRM data is currently accessed.'),
+C('salesforce','Salesforce','Bring account and opportunity context into your playbooks.','CRM','Not connected','Connect Salesforce and authorize your own account. This starter has no Salesforce data access or write-back. Start with read-only account import.'),
+C('attio','Attio','Connect relationship and account intelligence.','CRM','Not connected','Connect Attio using its API integration for this app. Authorize access, then implement read-only account import. MCP chat connections alone do not make application tools available.'),
+C('pipedrive','Pipedrive','Ground your agents in pipeline and organization records.','CRM','Not connected','Connect Pipedrive using its API integration. After authorization, add read-only organization and deal import. No Pipedrive data is currently accessed.'),
+C('salesloft','Salesloft','Prepare reviewed sequences for your sales engagement workflow.','Engagement','Not connected','Connect Salesloft. Sequence export requires provider authorization and implementation with explicit human approval. This app does not enroll or message prospects.'),
+C('mcp','Custom MCP server','Plan a custom tool adapter for your sales stack.','Developer tools','Requires implementation','Custom runtime MCP execution is not implemented in this starter. Add an authenticated server-side adapter with a tool allowlist, read-only defaults, audit logs, and approval for every external write. Never paste credentials into prompts.')];
+
+const SAMPLES=[
+{templateId:'full-funnel',name:'Second-depot freight outbound',industry:'Regional freight',product:'Loadwren, a dock scheduling tool that lets drivers book their own unloading slots. Dispatchers see every booking on one board.',icp:'Operations managers at regional freight firms with 50 to 300 staff. They run their own dispatch desk and warehouse docks. Trigger: recently opened a second depot. Exclude brokers that own no trucks.',context:'Company, notes\nBrindlewick Freight, 140 staff, own dispatch desk, opened a second depot in spring\nPellmoor Haulage, 80 staff, books docks by phone\nQuillstead Brokers, brokers only, own no trucks'},
+{templateId:'insurance-growth',name:'Renewal outreach, small manufacturers',industry:'Insurance',product:'Fenwillow Brokerage, a commercial insurance broker for small manufacturers. We review existing policies before renewal.',icp:'Owners and finance directors at manufacturers with 20 to 100 staff. Trigger: policy renewal in the next 120 days. Exclude companies outside our licensed states.',context:''},
+{templateId:'funnel-optimizer',name:'Trial funnel check',industry:'Technology',product:'Tallypost, an expense tool for field crews. Crews photograph receipts and the office approves them.',icp:'Office managers at contractors with 10 to 60 field staff. Trigger: hiring a new crew.',context:'Visits: 4000\nTrials: 200\nActivated: 90\nPaid: 27'}];
+/* ---------- helpers and state ---------- */
+const $=s=>document.querySelector(s), KEY='relay-demo-v1';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clip=(s,n)=>s.length<=n?s:s.slice(0,n).replace(/\s+\S*$/,'')+'...';
+const sentences=s=>s.split(/[;\n]+|\.\s+|\.$/).map(x=>x.trim()).filter(Boolean);
+const list=(a,none)=>a.length?a.map(x=>'- '+x).join('\n'):'- '+none;
+const words=s=>new Set((s.toLowerCase().match(/[a-z]{4,}/g)||[]).map(w=>w.replace(/s$/,'')).filter(w=>!/^(with|that|thei?r?|they|have|from|this|into|than|more|over|about|trigger|recently|exclude|staff|people|company|companie|which|own|note)$/.test(w)));
+const tpl=id=>TEMPLATES.find(t=>t.id===id)||TEMPLATES[0];
+const promptOf=id=>S.prompts[id]??tpl(id).prompt;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ui={q:'',cat:'All',ind:'All',f:'all',open:false};
+let S=load();
+function makeRun(v){return{...v,id:uid(),prompt:v.prompt||tpl(v.templateId).prompt,status:'running',error:'',createdAt:Date.now(),steps:STEPS.map((name,i)=>({name,status:i?'pending':'running',output:''}))}}
+function seed(){
+  return{prompts:{},runs:SAMPLES.map((v,n)=>{
+    const r=makeRun(v),stop=n===2?3:5;
+
+    r.isSample=true;r.createdAt-=(n+1)*26*36e5;r.status=n===2?'failed':'completed';
+    if(n===2)r.error='This sample stops at step 4 on purpose, to show how a failed run looks. Completed outputs are saved.';
+    r.steps.forEach((s,i)=>{if(i<stop){s.output=gen(i,r);s.status='completed'}else s.status=i===stop?'failed':'pending'});
+    return r})}
+}
+function load(){
+  try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.prompts&&Array.isArray(s.runs)&&s.runs.every(r=>r&&r.id&&Array.isArray(r.steps)))return s}catch(e){}
+  return seed();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Your browser blocked saving. Changes last until you close this tab.')}}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),3500)}
+/* ---------- template writer: plain string rules, no AI ---------- */
+
+function brief(r){
+  const all=sentences(r.icp),neg=/^(not?|exclud\w*|avoid|skip|disqualif\w*|never)\b/i,tr=/\b(trigger\w*|recently|hiring|just|open(ed|ing)|renewal|switching|expanding|launch\w*)\b/i;
+  const out=all.filter(x=>neg.test(x)),trig=all.filter(x=>!neg.test(x)&&tr.test(x)).map(x=>x.replace(/^triggers?:\s*/i,''));
+  let fit=all.filter(x=>!neg.test(x)&&!tr.test(x));if(fit.length===1)fit=fit[0].split(/,\s+/);
+  const roles=[...new Set((r.icp.match(/\b(?:(?:VPs?|heads?|directors?) of \w+|(?:\w+ )?(?:managers?|directors?|leads?|officers?)|owners?|founders?|C[EFTOI]Os?|CISOs?)\b/gi)||[]).map(x=>x.replace(/^(and|or|the|at|for|are|to) /i,'')))].slice(0,4);
+  const line=clip(sentences(r.product)[0]||r.product.trim(),180),head=line.split(/,| is /)[0].trim();
+  const name=/^[A-Z]/.test(head)&&head.split(' ').length<4&&!/^(We|Our|An?|The|I|It)\b/.test(head)?head:'what we do';
+  const accts=(r.context||'').split('\n').map(l=>l.replace(/^[\s*\u2022-]+/,'').trim()).filter(l=>/[,|\t]/.test(l)&&!/^(company|account|name)\b/i.test(l)).map(l=>{const p=l.split(/\s*[,|\t]\s*/);return{name:p[0],note:p.slice(1).join(', ')}}).filter(a=>a.name&&a.name.split(' ').length<7).slice(0,8);
+  const funnel=(r.context||'').split('\n').map(l=>l.match(/^\s*([^:]{2,40}):\s*([\d,]+)\s*$/)).filter(Boolean).map(m=>({k:m[1].trim(),n:+m[2].replace(/,/g,'')}));
+  return{fit:fit.length?fit:[clip(r.icp.trim(),200)],trig,out,roles,line,name,accts,funnel};
+}
+function scored(b){
+  const want=words(b.fit.concat(b.trig).join(' ')),bad=[...words(b.out.join(' '))].filter(w=>!want.has(w));
+  return b.accts.map(a=>{const w=words(a.name+' '+a.note);return{...a,hit:[...w].filter(x=>want.has(x)),flag:bad.filter(x=>w.has(x))}}).sort((x,y)=>(x.flag.length>0)-(y.flag.length>0)||y.hit.length-x.hit.length);
+}
+function gen(i,r){
+
+  const b=brief(r),t=tpl(r.templateId),ins=t.id==='insurance-growth'||/insurance/i.test(r.industry),opt=t.id==='funnel-optimizer';
+  if(i===0)return`### Supplied facts
+- Product: ${b.line}
+- Industry: ${r.industry}
+
+### Who fits
+${list(b.fit)}
+
+### Buyer roles named in your brief
+${list(b.roles,'None found. Add the job title of the person who feels the problem.')}
+
+### Reasons to buy now
+${list(b.trig,'None supplied. Add an event you can check, such as a new site, a new hire or a contract ending.')}
+
+### Leave out
+${list(b.out,'None supplied. Name one kind of account you would turn down.')}
+
+
+### Still an assumption
+- ${t.check}
+- Your brief describes who to sell to. It does not yet prove they have the problem.`;
+  if(i===1)return`### Search criteria
+${list(b.fit.map(x=>'Look for: '+x))}
+${b.trig.length?list(b.trig.map(x=>'Then narrow by: '+x)):'- Then narrow by a buying trigger, once you have one'}
+
+### Starting list
+${b.accts.length?`You pasted ${b.accts.length} account${b.accts.length>1?'s':''}. Start there before searching for more:\n`+list(b.accts.map(a=>a.name)):'No accounts were supplied, so none are listed here. Build the first 25 by hand using the criteria above.'}
+
+### Worksheet columns
+- Company
+- Matching criterion
+- Buying trigger, with the source and date
+- Contact and role
+
+- Reason to exclude
+
+### Order of work
+- **First:** fill the worksheet for 10 accounts and drop any that fail an exclusion.
+- **Next:** confirm the trigger for each one from a public source.
+- **Then:** write to the best five and read the replies before adding more.`;
+  if(i===2){
+    let s=`### Scoring rubric (10 points)
+- **Fit, 4:** matches the size, type and role in your brief
+- **Timing, 3:** a trigger you can point to
+- **Problem, 2:** evidence they feel it today
+- **Access, 1:** you can reach the right person
+
+### Accounts you supplied
+`;
+    s+=b.accts.length?scored(b).map(a=>`- **${a.name}:** ${a.flag.length?`check first. Your notes share words with your exclusions (${a.flag.join(', ')}).`:a.hit.length?`${a.hit.length} word${a.hit.length>1?'s':''} in common with your brief (${a.hit.join(', ')}).`:'nothing in the notes matches your brief yet.'} Missing: proof of the problem and a named contact.`).join('\n')+'\n\nThis order comes from simple word matching against your brief. It is a sorting aid, not a score.':'- None supplied. Paste one account per line as "Company, notes" and rerun to see them sorted.';
+
+    if(opt)s+=`\n\n### Funnel you supplied\n`+(b.funnel.length>1?b.funnel.slice(1).map((f,j)=>{const p=b.funnel[j];return`- ${p.k} to ${f.k}: ${p.n?(f.n/p.n*100).toFixed(1)+'%':'cannot be worked out from zero'} (${f.n.toLocaleString()} of ${p.n.toLocaleString()})`}).join('\n')+'\n\nThese rates are calculated from your numbers. They do not explain why people drop out.':'- No stage counts found. Add lines such as "Trials: 200" and rerun. Until then, start by counting each stage weekly.');
+    return s;
+  }
+  if(i===3){
+    const top=scored(b).find(a=>!a.flag.length),co=top?top.name:'[company]';
+    return`Drafts for review. Replace everything in [brackets] before sending.${top?`\nWritten for ${top.name}. Your notes: ${top.note||'none'}.`:''}
+
+### Touch 1, day 1, email
+**Subject:** Question for ${co}
+Hi [first name],
+[One sentence on what you noticed about ${co}, from a source you checked.]
+Here is what we do: ${b.line}.
+Is this on your list this quarter, or is someone else the right person to ask?
+[your name]
+
+### Touch 2, day 3, LinkedIn
+
+Hi [first name], I sent a short email about ${b.name}. Happy to connect whether or not it is useful right now.
+
+### Touch 3, day 6, email
+**Subject:** A quick way to rule this out
+Hi [first name],
+Pick one normal week and note where the work stalled. If [the problem you solve] is not on that list, ${b.name} is not worth your time.
+If it is, would 15 minutes on [day] help?
+[your name]
+
+### Touch 4, day 10, phone
+"Hi [first name], this is [your name]. I emailed about ${b.name}. Did I catch you at a bad time?"
+If they have a minute, ask: "How do you handle [the problem you solve] today?"
+
+### Touch 5, day 14, email
+**Subject:** Closing the loop
+Hi [first name],
+
+I have not heard back, so I will stop here. If things change, reply to this note and I will pick it up.
+[your name]${b.trig.length?`\n\n### Timing note\nSend touch 1 only after you confirm this trigger: ${b.trig[0]}.`:''}${t.id==='sequence-writer'?`\n\n### Other subject lines to test\n- ${co} and [the problem you solve]\n- Worth 15 minutes?\n- Who handles this at ${co}?`:''}${ins?'\n\n### Before sending\nHave a licensed reviewer check every message. Do not promise coverage, savings or approval.':''}`;
+  }
+  const ph=[...new Set((r.steps[3].output.match(/\[[^\]\n]+\]/g)||[]))];
+  return`### Checked against your brief
+- Placeholders left to fill: ${ph.length}
+- Accounts supplied: ${b.accts.length}
+- Buying triggers supplied: ${b.trig.length}
+- Exclusions supplied: ${b.out.length}
+
+### Fix before sending
+- Fill in the opening line of touch 1 yourself. It should name something true about that company.
+${b.trig.length?'- Confirm the trigger for each account and record where you found it.':'- Add a buying trigger. Without one, touch 1 has no reason to arrive today.'}
+${b.roles.length?`- Check that ${b.roles[0].toLowerCase()} can approve this purchase.`:'- Name the buyer role. The drafts do not know who they are talking to.'}
+
+### Risks
+
+- Nothing here was looked up. Every company detail comes from what you typed.
+- Honor opt-outs and check the outreach rules where your prospects are.${ins?'\n- Licensing, privacy and compliance review is needed before any insurance outreach.':''}
+
+### Tests to run
+- **Subject line:** question against plain statement. Measure replies, not opens.
+- **Call to action:** a 15 minute call against a one-word reply. Measure meetings held.
+- Decide the sample size before you start, and change one thing at a time.`;
+}
+const md=t=>esc(t).split('\n').map(l=>l.startsWith('### ')?`<h4>${l.slice(4)}</h4>`:`<div${l.startsWith('- ')?' class="li"':''}>${l.replace(/^- /,'&bull; ').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</div>`).join('');
+/* ---------- views ---------- */
+const pill=s=>`<span class="pill ${esc(s)}">${esc(s)}</span>`;
+const head=(eye,title,text,act='')=>`<div class="ph"><div><p class="eye">${eye}</p><h1>${title}</h1><p>${text}</p></div>${act}</div>`;
+const newBtn='<button class="btn pri" data-a="new" data-v="page">+ New run</button>';
+const doneN=r=>r.steps.filter(s=>s.status==='completed').length;
+const row=(r,del)=>`<div class="row"><a href="#/runs/${esc(r.id)}"><b>${esc(r.name)}</b><span class="small">${esc(tpl(r.templateId).name)}, ${doneN(r)} of 5 steps, ${new Date(r.createdAt).toLocaleDateString()}</span></a>${r.isSample?'<span class="pill sample">sample</span>':''}${pill(r.status)}${del?`<button class="btn bare" data-a="del" data-v="${esc(r.id)}" aria-label="Delete ${esc(r.name)}">Delete</button>`:''}</div>`;
+const empty=(t,b,btn)=>`<div class="card empty"><h3>${t}</h3><p>${b}</p>${btn}</div>`;
+
+function overview(){
+  const n=s=>S.runs.filter(r=>r.status===s).length;
+  const st=[['Runs saved',S.runs.length,'in this browser'],['Completed',n('completed'),'all five steps finished'],['Running now',n('running'),'updates live'],['Steps written',S.runs.reduce((a,r)=>a+doneN(r),0),'readable drafts'],['Playbooks',TEMPLATES.length,'editable prompts','#/agents'],['Tools connected',0,'none wired yet','#/connections']];
+  return head('Overview','Hand off the research.<br><span class="blue">Keep the judgment.</span>','Relay runs prompt playbooks against the product, ICP and prospect data you supply, step by visible step. The numbers below count what is in this demo, samples included.',newBtn)
+  +`<div class="card stats">${st.map(([k,v,d,h])=>`<${h?`a href="${h}"`:'div'}><div class="mono">${k}</div><div class="big">${v}</div><div class="small">${d}</div></${h?'a':'div'}>`).join('')}</div>
+  <div class="two"><section><div class="sec"><h2>Recent runs</h2><a href="#/runs">All runs</a></div>${S.runs.length?`<div class="card">${S.runs.slice(0,6).map(r=>row(r)).join('')}</div>`:empty('No runs yet','Pick a playbook, brief the agent, and watch each step finish.','<button class="btn pri" data-a="new" data-v="first">Start first run</button>')}</section>
+  <section><div class="sec"><h2>Discover playbooks</h2><a href="#/agents">Library</a></div><div class="stack">${TEMPLATES.slice(0,4).map(t=>`<div class="card pad"><div class="sec" style="gap:12px;align-items:flex-start"><div><b>${esc(t.name)}</b><p class="small">${esc(t.description)}</p></div><button class="btn" style="flex:none;white-space:nowrap" data-a="new" data-v="${t.id}" aria-label="Use ${esc(t.name)}">Use</button></div><div class="mono">${t.category} / ${t.industry}</div></div>`).join('')}</div></section></div>`;
+}
+function agents(){
+  const chips=(label,key,k)=>`<div class="flex"><span class="mono">${label}</span>${['All',...new Set(TEMPLATES.map(t=>t[k]).sort())].map(o=>`<button class="chip" data-a="${key}" data-v="${o}" aria-pressed="${ui[key]===o}">${o}</button>`).join('')}</div>`;
+  return head('Agent library','Playbooks you can read, rewrite, and rerun.','Each agent is a plain prompt plus a five-step plan. Open one to see what the model is told in the real app, and change it. Your edits are kept for future runs.')
+  +`<div class="card pad stack" style="gap:12px;margin-bottom:20px"><input id="q" type="search" aria-label="Search playbooks" placeholder="Search names, descriptions, prompt text" value="${esc(ui.q)}">${chips('Category','cat','category')}${chips('Industry','ind','industry')}</div><div id="lib">${library()}</div>`;
+}
+function library(){
+  const q=ui.q.trim().toLowerCase(),l=TEMPLATES.filter(t=>(ui.cat==='All'||t.category===ui.cat)&&(ui.ind==='All'||t.industry===ui.ind)&&(!q||`${t.name} ${t.description} ${promptOf(t.id)}`.toLowerCase().includes(q)));
+  return l.length?`<div class="grid">${l.map(t=>`<article class="card pad agent"><div class="sec" style="margin:0"><span class="mono">${t.category} / ${t.industry}</span><span class="mono blue">${t.id in S.prompts?'Edited':t.featured?'Featured':''}</span></div><h3>${esc(t.name)}</h3><p class="small">${esc(t.description)}</p><ol>${STEPS.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="flex"><button class="btn pri" data-a="new" data-v="${t.id}">Run</button><button class="btn" data-a="prompt" data-v="${t.id}">Inspect prompt</button></div></article>`).join('')}</div>`:empty('No playbooks match','Loosen a filter or clear the search.','<button class="btn" data-a="clear">Clear filters</button>');
+
+}
+function runs(){
+  const l=S.runs.filter(r=>ui.f==='all'||r.status===ui.f);
+  return head('Saved runs','Every run, kept on the record.','Open a run to read, copy or export its outputs. Samples are marked and exist only to show the format.',newBtn)
+  +`<div class="flex" style="margin-bottom:12px">${['all','running','completed','failed'].map(f=>`<button class="chip" data-a="f" data-v="${f}" aria-pressed="${ui.f===f}">${f[0].toUpperCase()+f.slice(1)} ${f==='all'?S.runs.length:S.runs.filter(r=>r.status===f).length}</button>`).join('')}</div>`
+  +(l.length?`<div class="card">${l.map(r=>row(r,true)).join('')}</div>`:empty(ui.f==='all'?'No saved runs':`No ${ui.f} runs`,'Runs you start appear here with their live status.','<button class="btn pri" data-a="new" data-v="empty">New run</button>'));
+}
+function detail(id){
+  const r=S.runs.find(x=>x.id===id);
+  if(!r)return empty('This run could not be found','It may have been deleted, or the demo was reset.','<a class="btn" href="#/runs">Back to runs</a>');
+  const d=doneN(r),v=esc(r.id);
+  return`<p style="margin-bottom:18px"><a href="#/runs">Back to runs</a></p><div class="card"><div class="pad"><div class="flex">${pill(r.status)}${r.isSample?'<span class="pill sample">sample</span>':''}<span class="small">${esc(tpl(r.templateId).name)}, ${esc(r.industry)}, ${new Date(r.createdAt).toLocaleString()}</span></div>
+  <h1 style="margin:14px 0 18px;font-size:clamp(2rem,5vw,3.2rem)">${esc(r.name)}</h1><div class="flex"><button class="btn" data-a="copyall" data-v="${v}" ${d?'':'disabled'}>Copy all</button><button class="btn" data-a="export" data-v="${v}" ${d?'':'disabled'}>Export markdown</button><button class="btn ${r.status==='failed'?'pri':''}" data-a="rerun" data-v="${v}" ${r.status==='running'?'disabled':''}>Rerun with these inputs</button><button class="btn bare" data-a="del" data-v="${v}">Delete</button></div></div><div class="bar" role="progressbar" aria-label="Steps finished" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${d}"><i style="width:${d*20}%"></i></div></div>
+  <div class="note">Demo output: written from fixed templates using the text entered for this run. No AI model was called and nothing was looked up.${r.isSample?' The companies in this sample are made up.':''}</div>${r.status==='failed'?`<div class="note bad"><b>Run failed.</b> ${esc(r.error)}</div>`:''}
+  <div class="det"><aside><p class="mono">Execution / ${d} of 5</p><ol class="tl">${r.steps.map((s,i)=>`<li><button data-a="jump" data-v="${i}"><span class="node ${esc(s.status)}">${s.status==='completed'?'&#10003;':i+1}</span><span>${esc(s.name)}<br><span class="mono">${esc(s.status)}</span></span></button></li>`).join('')}</ol>
+  <details id="inputs" ${ui.open?'open':''}><summary>Inputs supplied</summary><dl style="margin:0">${[['Product',r.product],['ICP',r.icp],['Context',r.context||'None supplied'],['Prompt at run time',r.prompt]].map(([k,x])=>`<dt>${k}</dt><dd>${esc(x)}</dd>`).join('')}</dl></details></aside>
+
+  <div class="stack" style="gap:16px">${r.steps.map((s,i)=>`<section class="card step ${esc(s.status)}" id="step-${i}"><div class="sh"><span class="mono blue">Step 0${i+1}</span><h3>${esc(s.name)}</h3><span class="flex end">${pill(s.status)}${s.output?`<button class="btn bare" data-a="copystep" data-v="${v}:${i}" aria-label="Copy step ${i+1}">Copy</button>`:''}</span></div><div class="out">${s.output?md(s.output):s.status==='running'?'<div class="skel" style="width:92%"></div><div class="skel" style="width:78%"></div><div class="skel" style="width:64%"></div>':`<span class="small">${s.status==='failed'?'No output produced.':r.status==='failed'?'Not reached.':'Waiting for earlier steps.'}</span>`}</div></section>`).join('')}
+  <p class="small" style="text-align:center">Verify every fact before any outreach.</p></div></div>`;
+}
+function connections(){
+  return head('Connections','Nothing is connected. Here is how to change that.','Relay does not pull from or push to any sales tool today. Runs use only what you paste in. Each card explains how to have Replit Agent wire up that provider in the real app.')
+  +[...new Set(CONNS.map(c=>c.category))].map(g=>`<section style="margin-bottom:32px"><h2 style="margin-bottom:12px">${g}</h2><div class="grid g3">${CONNS.filter(c=>c.category===g).map(c=>`<div class="card pad agent"><h3>${c.name}</h3><span class="mono">${c.status}</span><p class="small">${c.description}</p><div class="flex"><button class="btn" data-a="setup" data-v="${c.id}">Setup instructions</button></div></div>`).join('')}</div></section>`).join('');
+}
+const NAV=[['/','Overview',overview],['/agents','Agents',agents],['/runs','Runs',runs],['/connections','Connections',connections]];
+const path=()=>location.hash.slice(1)||'/';
+function render(moved){
+  const p=path(),m=$('#main'),f=m.contains(document.activeElement)?document.activeElement:null,key=f&&f.dataset.a?[f.dataset.a,f.dataset.v]:null;
+  const hit=NAV.find(n=>n[0]===p),run=p.startsWith('/runs/');
+  m.innerHTML=run?detail(p.slice(6)):hit?hit[2]():empty('Page not found','That address does not match anything in the demo.','<a class="btn" href="#/">Go to overview</a>');
+  $('#nav').innerHTML=NAV.map(([h,l])=>`<a href="#${h}" ${h===p||(h==='/runs'&&run)?'aria-current="page"':''}>${l}</a>`).join('');
+  document.title=(run?'Run':hit?hit[1]:'Not found')+' | Relay demo';
+  m.classList.toggle('rise',!!moved);
+
+  if(moved){scrollTo(0,0);if(moved!=='first')m.focus({preventScroll:true})}
+  else if(key){const b=[...m.querySelectorAll('[data-a]')].find(x=>x.dataset.a===key[0]&&x.dataset.v===key[1]);if(b)b.focus({preventScroll:true})}
+}
+/* ---------- dialogs ---------- */
+const dlg=$('#dlg');
+function show(title,text,body){dlg.innerHTML=`<div class="dh"><div><h2 id="dt">${title}</h2><p>${text}</p></div><button data-a="close" aria-label="Close">&times;</button></div>${body}`;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function openNew(p={}){
+  const fld=(id,label,ctl)=>`<div><label for="f-${id}">${label}</label>${ctl}<div class="err" id="e-${id}"></div></div>`;
+  const inp=(id,ph,max)=>`<input id="f-${id}" name="${id}" maxlength="${max}" placeholder="${ph}" aria-describedby="e-${id}" value="${esc(p[id])}">`;
+  const area=(id,ph,max,rows)=>`<textarea id="f-${id}" name="${id}" rows="${rows}" maxlength="${max}" placeholder="${ph}" aria-describedby="e-${id}">\n${esc(p[id])}</textarea>`;
+  show('Brief the agent','In this demo, templates turn what you type into the output. No AI model is called, and nothing is sent or looked up.',`<form class="db" id="runform" novalidate><div><button type="button" class="btn" data-a="fill">Fill with a sample brief</button></div>
+  <div class="grid">${fld('templateId','Playbook',`<select id="f-templateId" name="templateId" aria-describedby="e-templateId"><option value="">Choose a playbook</option>${TEMPLATES.map(t=>`<option value="${t.id}" ${p.templateId===t.id?'selected':''}>${esc(t.name)}</option>`).join('')}</select>`)}${fld('name','Run name',inp('name','Spring outbound, regional freight',120))}</div>
+  <div class="box small">${STEPS.map((s,i)=>`${i+1}. ${esc(s)}`).join(' &nbsp; ')}</div>${fld('industry','Industry',inp('industry','Commercial insurance, B2B SaaS, logistics',100))}
+  ${fld('product','Product',area('product','What you sell, who it helps, and the outcome it produces.',5000,3))}${fld('icp','Ideal customer profile',area('icp','Company size, buyer roles, triggers, exclusions. Short sentences work best.',5000,3))}
+  ${fld('context','Prospect or context data (optional)',area('context','One account per line: Company, notes. Or funnel counts: Trials: 200',12000,5))}<div class="small"><span id="cl">${(p.context||'').length.toLocaleString()}</span> / 12,000. Stays in this browser.</div>
+  <div class="flex end"><button type="button" class="btn bare" data-a="close">Cancel</button><button class="btn pri">Start run</button></div></form>`);
+
+}
+function submitRun(form){
+  const v=Object.fromEntries(new FormData(form));for(const k in v)v[k]=v[k].trim();
+  const e={templateId:v.templateId?'':'Choose a playbook',name:v.name?'':'Name the run',industry:v.industry?'':'Enter an industry',product:v.product.length>9?'':'Use at least 10 characters',icp:v.icp.length>9?'':'Use at least 10 characters'};
+  for(const k in e){$('#e-'+k).textContent=e[k];$('#f-'+k).setAttribute('aria-invalid',!!e[k])}
+  const bad=Object.keys(e).find(k=>e[k]);if(bad)return $('#f-'+bad).focus();
+  const r=makeRun({...v,prompt:promptOf(v.templateId)});S.runs.unshift(r);save();dlg.close();location.hash='/runs/'+r.id;
+}
+function openPrompt(id){
+  const t=tpl(id);
+  show(esc(t.name),'The real app sends this text to the model with your inputs. Here, edits are saved and attached to new runs, but the template output does not change.',`<div class="db"><div><label for="pt">Prompt</label><textarea id="pt" rows="13" data-id="${id}" style="font-family:var(--mono);font-size:13px">\n${esc(promptOf(id))}</textarea></div><div class="small" id="ps"></div><div class="flex end"><button class="btn bare" data-a="orig">Restore original</button><button class="btn" data-a="revert" id="prv">Revert</button><button class="btn pri" data-a="saveprompt" id="psv">Save prompt</button></div></div>`);
+  promptState();
+}
+function promptState(){
+  const x=$('#pt'),dirty=x.value!==promptOf(x.dataset.id),ok=x.value.trim().length>9&&x.value.length<=8000;
+  $('#ps').textContent=`${dirty?'Unsaved changes':'Saved'}. ${x.value.length.toLocaleString()} / 8,000 characters${ok?'':'. Use 10 to 8,000.'}`;
+
+  $('#prv').disabled=!dirty;$('#psv').disabled=!dirty||!ok;
+}
+const confirmBox=(t,b,a,v,l)=>show(t,b,`<div class="db"><div class="flex end"><button class="btn" data-a="close">Cancel</button><button class="btn red" data-a="${a}" data-v="${esc(v)}">${l}</button></div></div>`);
+/* ---------- actions ---------- */
+async function copy(btn,text){
+  let ok=true;
+  try{await navigator.clipboard.writeText(text)}catch(e){const x=document.createElement('textarea');x.value=text;(dlg.open?dlg:document.body).append(x);x.select();try{ok=document.execCommand('copy')}catch(_){ok=false}x.remove()}
+  const old=btn.textContent;if(old==='Copied'||old==='Copy blocked')return;
+  btn.textContent=ok?'Copied':'Copy blocked';setTimeout(()=>btn.textContent=old,1500);
+}
+const outputs=r=>r.steps.map((s,i)=>s.output?`## ${i+1}. ${s.name}\n\n${s.output}`:'').filter(Boolean).join('\n\n');
+const find=id=>S.runs.find(r=>r.id===id);
+const pick=k=>v=>{ui[k]=v;render()};
+const A={
+  close(){dlg.close()},cat:pick('cat'),ind:pick('ind'),f:pick('f'),
+  new(v){const t=TEMPLATES.find(t=>t.id===v);openNew(t?{templateId:t.id,industry:t.industry}:{})},
+
+  fill(){const id=$('#f-templateId').value,s=SAMPLES.find(x=>x.templateId===id)||SAMPLES[0];openNew({...s,templateId:id||s.templateId})},
+  clear(){Object.assign(ui,{q:'',cat:'All',ind:'All'});render()},
+  prompt:openPrompt,
+  revert(){const x=$('#pt');x.value=promptOf(x.dataset.id);promptState()},
+  orig(){const x=$('#pt');x.value=tpl(x.dataset.id).prompt;promptState()},
+  saveprompt(){const x=$('#pt'),id=x.dataset.id;if(x.value===tpl(id).prompt)delete S.prompts[id];else S.prompts[id]=x.value;dlg.close();toast('Prompt saved for future runs.');save();render()},
+  setup(id){const c=CONNS.find(c=>c.id===id);show('Set up '+c.name,'This workspace cannot connect providers on its own. In the real app, setup happens by asking Replit Agent.',`<div class="db"><div class="box">${c.setup}</div><div><label>Suggested request for Replit Agent</label><div class="box" id="ask">Connect ${c.name} to Relay so GTM runs can use it as a data source.</div></div><div class="flex end"><button class="btn pri" data-a="copyask">Copy request</button></div></div>`)},
+  copyask(v,b){copy(b,$('#ask').textContent)},
+  copyall(v,b){copy(b,outputs(find(v)))},
+  copystep(v,b){const[id,i]=v.split(':');copy(b,find(id).steps[i].output)},
+  jump(v){$('#step-'+v).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})},
+  export(v){
+    const r=find(v),text=`# ${r.name}\n\nDemo output written from templates, not by an AI model.\n\n- Playbook: ${tpl(r.templateId).name}\n- Industry: ${r.industry}\n- Product: ${r.product}\n- ICP: ${r.icp}\n\n${outputs(r)}\n`;
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/markdown'}));a.download=(r.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'run')+'.md';
+    document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  },
+
+  rerun(v){const r=find(v);openNew({...r,name:(r.name.replace(/ \(rerun\)$/,'')).slice(0,110)+' (rerun)'})},
+  del(v){confirmBox('Delete this run?',`"${esc(find(v).name)}" and its outputs will be removed from this browser.`,'delyes',v,'Delete run')},
+  delyes(v){S.runs=S.runs.filter(r=>r.id!==v);save();dlg.close();toast('Run deleted.');if(path().startsWith('/runs/'))location.hash='/runs';else render()},
+  reset(){confirmBox('Reset the demo?','Your runs and prompt edits will be removed and the samples restored.','resetyes','','Reset demo')},
+  resetyes(){S=seed();Object.assign(ui,{q:'',cat:'All',ind:'All',f:'all',open:false});save();dlg.close();toast('Demo reset.');if(path()==='/')render('reset');else location.hash='/'}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.v,b)});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='runform')submitRun(e.target)});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){ui.q=e.target.value;$('#lib').innerHTML=library()}
+  if(e.target.id==='pt')promptState();
+  if(e.target.id==='f-context')$('#cl').textContent=e.target.value.length.toLocaleString();
+});
+document.addEventListener('change',e=>{if(e.target.id==='f-templateId'&&e.target.value){const x=$('#f-industry');if(!x.value||TEMPLATES.some(t=>t.industry===x.value))x.value=tpl(e.target.value).industry}});
+document.addEventListener('toggle',e=>{if(e.target.id==='inputs'&&e.target.isConnected)ui.open=e.target.open},true);
+document.addEventListener('keydown',e=>{if(e.key.toLowerCase()==='n'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!dlg.open&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){e.preventDefault();openNew()}});
+
+addEventListener('hashchange',()=>{if(dlg.open)dlg.close();render('nav')});
+/* Finishes one step per tick. Runs left mid-way pick up again after a reload. */
+setInterval(()=>{
+  const live=S.runs.filter(r=>r.status==='running');if(!live.length)return;
+  for(const r of live){
+    const i=r.steps.findIndex(s=>s.status!=='completed');
+    if(i>=0){r.steps[i].output=gen(i,r);r.steps[i].status='completed'}
+    if(i<0||i===r.steps.length-1)r.status='completed';else r.steps[i+1].status='running';
+  }
+  save();
+  const p=path();if(p==='/'||p==='/runs'||live.some(r=>p==='/runs/'+r.id))render();
+},1300);
+save();render('first');
+</script>
+</body>
+</html>
