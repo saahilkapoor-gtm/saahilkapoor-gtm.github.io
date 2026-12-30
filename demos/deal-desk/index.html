@@ -2,391 +2,825 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Deal Desk demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Prepare for a sales call, get prompts while you take notes, and leave with a summary and a follow-up email.">
+<title>Deal Desk</title>
+<link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Zilla+Slab:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f8e8da;--sheet:#fff7f0;--ink:#241814;--soft:#6a5145;--rule:#dcc3b0;--acc:#0a5a42;--acc-d:#07432f;--on:#fff7f0;--slab:"Zilla Slab",Rockwell,Georgia,serif;--sans:"Libre Franklin","Franklin Gothic Book",Arial,sans-serif}
+:root{
+  --bg:#fff; --wash:#f3f6f7; --ink:#17212b; --soft:#55626d; --rule:#dbe2e6; --edge:#7f8c96;
+  --acc:#0e5566; --acc-dark:#093e4b; --acc-wash:#e6eff1; --err:#9d3020;
+  --font:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 var(--sans);overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
-h1,h2,h3,p,ul,ol,dl,dd,blockquote{margin:0;padding:0}ul,ol{list-style:none}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}h1:focus{outline:none}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--font);overflow-wrap:anywhere;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0;border:0}
+ul,ol{list-style:none}
+a{color:var(--acc);text-underline-offset:3px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+h1:focus{outline:none}
 
-.banner{background:var(--ink);color:var(--on);font-size:14px;padding:9px 20px;text-align:center}
-.banner a{font-weight:600;white-space:nowrap}
-.mast{max-width:1160px;margin:0 auto;padding:22px 28px 0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
-.logo{font:700 34px/1 var(--slab);letter-spacing:-.02em;text-decoration:none;padding-bottom:14px}
-.nav{display:flex;gap:26px}
-.nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--soft);padding:8px 0 14px;border-bottom:5px solid transparent}
-.nav a:hover{color:var(--ink)}.nav a[aria-current]{color:var(--ink);border-color:var(--acc)}
-.line{border-top:3px solid var(--ink);max-width:1104px;margin:0 auto}
-main{max-width:1160px;margin:0 auto;padding:36px 28px 60px;min-height:60vh}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:30px}
-h1{font:700 clamp(38px,6vw,64px)/.98 var(--slab);letter-spacing:-.03em;text-wrap:balance}
-.sub{color:var(--soft);margin-top:10px;max-width:60ch}
-h2{font:700 25px/1.15 var(--slab);letter-spacing:-.01em;margin-bottom:12px}
-h3{font:700 20px/1.2 var(--slab)}
-.btns{display:flex;gap:10px;flex-wrap:wrap}
-.btn{font:600 15px/1.2 var(--sans);min-height:44px;padding:11px 18px;border:2px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+/* Type */
+h1{font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.005em}
+h3{font-size:16px;line-height:1.45;font-weight:600}
+.lede{color:var(--soft);font-size:18px;line-height:1.5;margin-top:10px;max-width:58ch}
+.soft{color:var(--soft)}
+.small{font-size:14px;line-height:1.5}
 
-.btn:hover{background:var(--ink);color:var(--on)}
-.btn.go{background:var(--acc);border-color:var(--acc);color:var(--on)}.btn.go:hover{background:var(--acc-d);border-color:var(--acc-d)}
-.btn:disabled{opacity:.5;cursor:default;background:transparent;color:var(--ink)}
-.link{font:600 14px var(--sans);background:none;border:0;padding:8px 0;color:var(--acc);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--ink);margin-bottom:42px}
-.stats div{padding:18px 20px}.stats div+div{border-left:1px solid var(--rule)}.stats div:first-child{padding-left:0}
-.stats b{display:block;font:700 50px/1 var(--slab);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.stats span{color:var(--soft);font-size:14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:44px}.wide{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px}
-.two>*,.wide>*{min-width:0}section+section{margin-top:40px}
-.rows{border-top:1px solid var(--ink)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--rule);text-decoration:none}
-a.row:hover strong,.tile:hover h3{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
-.row small,.small{display:block;color:var(--soft);font-size:14px}.row>div{min-width:0}
-.tag{flex:none;font-size:13px;font-weight:600;padding:3px 9px;border-radius:3px;border:1.5px solid var(--rule);color:var(--soft);white-space:nowrap}
-.tag.on,.tag.hot{background:var(--acc);border-color:var(--acc);color:var(--on)}.tag.warm{border-color:var(--acc);color:var(--acc)}.tag.cool{border-color:var(--soft)}.tag.cold{border-style:dashed}
+/* Shell */
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding-inline:32px}
+.top{border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:36px;min-height:64px}
+.logo{font-weight:700;font-size:18px;letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav{display:flex;gap:24px}
+.nav a{color:var(--soft);text-decoration:none;font-weight:500;padding:20px 0 17px;border-bottom:3px solid transparent;white-space:nowrap}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current]{color:var(--ink);border-color:var(--acc)}
+.strip{background:var(--wash);font-size:14px}
+.strip .wrap{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding-block:8px}
+main{flex:1;padding-block:52px 88px}
+footer{border-top:1px solid var(--rule);color:var(--soft);font-size:14px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,68ch) auto;justify-content:space-between;gap:16px 48px;padding-block:28px 36px}
 
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
-.tile{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--ink);padding:18px 20px;text-decoration:none;display:flex;flex-direction:column;gap:8px}
-.tile .foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--soft);font-size:14px}
-.empty{border:1.5px dashed var(--soft);padding:28px 20px;color:var(--soft)}.empty .btn{margin-top:14px}
-label{display:block;font-weight:600;font-size:14px;margin-bottom:14px}
-input,select,textarea{display:block;width:100%;margin-top:5px;font:400 16px/1.4 var(--sans);color:var(--ink);background:var(--sheet);border:1.5px solid var(--soft);border-radius:4px;padding:10px 12px;min-height:44px}
-textarea{resize:vertical}::placeholder{color:#8a7263}.search{max-width:380px;margin-bottom:22px}
-dialog{border:0;border-top:6px solid var(--acc);background:var(--paper);color:var(--ink);padding:26px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
-dialog::backdrop{background:rgba(36,24,20,.6)}dialog h2{font-size:30px}dialog .sub{margin:0 0 18px}
-.obj{border-top:1px solid var(--ink);padding:20px 0}
-.obj blockquote{font:italic 500 25px/1.25 var(--slab);margin-bottom:12px}
-.obj p{border-left:4px solid var(--acc);padding-left:14px}.obj small{display:block;color:var(--soft);font-size:14px;margin-top:10px}
-.list li{padding:10px 0;border-bottom:1px solid var(--rule)}.list{border-top:1px solid var(--ink)}
-.live{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:start}
-.cue{background:var(--acc);color:var(--on);padding:26px 28px 28px}
-.cue .why{font-weight:600;font-size:15px}.cue .say{font:500 clamp(25px,3.2vw,36px)/1.18 var(--slab);margin:12px 0 16px;text-wrap:pretty}
+/* Controls */
+.btn{font:600 15px/1.2 var(--font);min-height:44px;padding:11px 18px;border:1px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.btn:hover{border-color:var(--ink);background:var(--wash)}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.main:hover{background:var(--acc-dark);border-color:var(--acc-dark)}
+.link{font:500 15px/1.4 var(--font);background:none;border:0;padding:8px 0;color:var(--acc);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.link:hover{color:var(--acc-dark);text-decoration-thickness:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center}
+label,.label{display:block;font-weight:600;font-size:15px}
+.hint{display:block;font-weight:400;color:var(--soft);font-size:14px;line-height:1.45;margin-top:1px}
+input,select,textarea{display:block;width:100%;margin-top:7px;font:400 16px/1.5 var(--font);color:var(--ink);background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:9px 12px;min-height:44px}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#6d7a85;opacity:1}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:var(--acc)}
+[aria-invalid=true]{border-color:var(--err)}
+.error{color:var(--err);font-size:14px;font-weight:500;margin-top:6px}
+.field{margin-bottom:26px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 
-.cue .tip{font-size:15px;border-top:1px solid rgba(255,247,240,.4);padding-top:12px}
-.past li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px}
-.clock{font:700 26px/1 var(--slab);font-variant-numeric:tabular-nums;align-self:center}
-.who{display:flex;gap:18px;border:0;padding:0;margin:0 0 8px}.who label{display:flex;align-items:center;gap:7px;margin:0;min-height:36px}
-.who input{width:18px;min-height:0;height:18px;margin:0;padding:0;accent-color:var(--acc)}
-.log{margin-top:20px;max-height:380px;overflow:auto;border-top:1px solid var(--ink)}
-.log li{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}.log b{font-weight:600}.log .you{color:var(--soft)}
-.verdict{font:500 clamp(25px,3.4vw,36px)/1.2 var(--slab);margin:12px 0 18px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;border-top:1px solid var(--ink)}.grid2 div{padding:12px 0;border-bottom:1px solid var(--rule)}
-dt{font-weight:600;font-size:14px}dd{font-size:15px}.none{color:var(--soft)}
-footer{max-width:1104px;margin:0 auto;border-top:1px solid var(--rule);padding:16px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:var(--soft)}
-#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--on);padding:11px 18px;border-radius:4px;font-size:15px;max-width:90vw}#toast:empty{display:none}
+/* Page heads and document sections */
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px 40px;flex-wrap:wrap;margin-bottom:44px}
+.head>div:first-child{flex:1 1 380px;min-width:0}
+.sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px 48px;padding:30px 0;border-top:1px solid var(--rule)}
+.sec>.body{max-width:68ch}
+.sec>.body>*+*{margin-top:18px}
+.sec h2+.small{margin-top:4px}
+.items>li+li{margin-top:10px}
+.items.lined>li{padding:14px 0;margin:0;border-top:1px solid var(--rule)}
+.items.lined>li:first-child{border-top:0;padding-top:0}
+.items.lined>li:last-child{padding-bottom:0}
+.mark{color:var(--acc);font-weight:600;font-size:14px}
+.say{font-size:20px;line-height:1.42;font-weight:500;letter-spacing:-.005em}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 24px}
+.facts dt{color:var(--soft)}
+.facts dd{white-space:pre-line}
+.note{background:var(--wash);padding:12px 16px;border-radius:6px;display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;align-items:center;margin-bottom:28px;font-size:15px}
+
+/* Rows */
+.block+.block{margin-top:52px}
+.block>h2{margin-bottom:12px}
+.rows{border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.2fr) minmax(0,1fr) auto;gap:4px 28px;align-items:center;padding:15px 0;border-bottom:1px solid var(--rule)}
+.row.three{grid-template-columns:minmax(0,1.2fr) minmax(0,1.6fr) auto}
+.row a.name{color:var(--ink);font-weight:600;text-decoration:none}
+.row a.name:hover{color:var(--acc);text-decoration:underline}
+.row .end{justify-self:end}
+.sub2{display:block;color:var(--soft);font-size:14px}
+.blank{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:36px 0}
+.blank p{max-width:56ch;margin:6px 0 20px;color:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:64px}
+.search{max-width:320px;margin:0 0 20px}
+
+/* Welcome */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:72px;align-items:center;padding-top:28px}
+.hero h1{font-size:50px;line-height:1.06;letter-spacing:-.032em}
+.hero .btns{margin-top:32px}
+.try label{margin-bottom:0}
+.try .cue{margin-top:16px;min-height:236px}
+.try .eg{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:8px}
+
+/* The prompt: the one loud thing in the product */
+.cue{background:var(--acc);color:#fff;border-radius:8px;padding:22px 26px 24px}
+.cue .why{font-size:15px;font-weight:500;color:#d5e6ea}
+.cue .words{font-size:26px;line-height:1.28;font-weight:600;letter-spacing:-.015em;margin:8px 0 12px;text-wrap:pretty;white-space:pre-line}
+.cue .words.long{font-size:20px;line-height:1.4;font-weight:500}
+.cue .tip{font-size:15px;line-height:1.5;color:#e4eff1;white-space:pre-line}
+.cue .also{margin-top:10px;display:flex;flex-wrap:wrap;gap:0 16px;font-size:14px;align-items:baseline}
+.cue .link{color:#fff;font-size:14px}
+.cue :focus-visible{outline-color:#fff}
+
+/* Setup */
+.steps{display:flex;gap:28px;border-bottom:1px solid var(--rule);margin-bottom:36px;overflow-x:auto}
+.steps a{color:var(--soft);text-decoration:none;font-weight:500;padding:0 0 12px;border-bottom:3px solid transparent;white-space:nowrap}
+.steps a:hover{color:var(--ink)}
+.steps a[aria-current]{color:var(--ink);border-color:var(--acc)}
+.form{max-width:680px}
+.group{padding:20px 0;border-top:1px solid var(--rule)}
+.group .field{margin-bottom:14px}
+.group:last-child{border-bottom:1px solid var(--rule)}
+.grouphead{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.grouphead>div{flex:1;min-width:0}
+.grouphead .link{flex:none;margin-top:22px;padding:15px 0}
+.bare .group{border:0;padding:0 0 10px}.bare .link{margin-top:0}
+.bare input{margin-top:0}
+.formend{margin-top:36px}
+.danger{margin-top:72px;border-top:1px solid var(--rule);padding-top:28px}
+.radio{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);font-weight:400;cursor:pointer}
+.radio:first-of-type{border-top:1px solid var(--rule);margin-top:10px}
+.radio input,.check input{width:18px;height:18px;min-height:0;margin:3px 0 0;padding:0;flex:none;accent-color:var(--acc)}
+.check{display:flex;gap:12px;font-weight:400;font-size:16px;cursor:pointer}
+.check input:checked+span{color:var(--soft);text-decoration:line-through}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 16px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:14px}
+.scroll{overflow-x:auto;margin-top:12px}.scroll table{min-width:640px}
+tr.skip td{color:var(--soft)}
+
+/* Call workspace */
+.callhead{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;margin-bottom:22px}
+.callhead h1{font-size:26px}
+.callhead .btns{flex:none;flex-wrap:nowrap}
+.clock{font-variant-numeric:tabular-nums;font-weight:600;font-size:20px;min-width:52px;text-align:right}
+.call{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:56px;align-items:start}
+.stage{position:sticky;top:0;background:var(--bg);padding:12px 0 16px;border-bottom:1px solid var(--rule);z-index:2}
+.stage .cue{min-height:176px;max-height:44vh;overflow:auto}
+.composer{margin-top:16px}
+.composer textarea{margin-top:10px;resize:none}
+.composer .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--edge);border-radius:6px;overflow:hidden}
+.seg label{font-size:14px;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0}
+.seg span{display:block;padding:8px 16px;color:var(--soft)}
+.seg input:checked+span{background:var(--ink);color:#fff}
+.seg input:focus-visible+span{outline:2px solid var(--acc);outline-offset:-3px}
+.answering{font-size:14px;background:var(--acc-wash);border-radius:6px;padding:6px 12px;margin-top:10px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.answering .link{padding:2px 0;font-size:14px;flex:none}
+.log li{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 14px;padding:13px 0;border-bottom:1px solid var(--rule)}
+.log .w{font-weight:600}.log .me{color:var(--soft)}
+.log .link{font-size:14px;padding:2px 0}
+.log .about{color:var(--soft);font-size:14px;display:block}
+.side{position:sticky;top:0;max-height:100vh;overflow:auto;padding:12px 4px 24px}
+.side details{border-top:1px solid var(--rule)}
+.side details:last-child{border-bottom:1px solid var(--rule)}
+.side summary{cursor:pointer;font-weight:600;padding:13px 0}
+.side .in{padding:0 0 18px;font-size:15px}
+.ask{display:block;width:100%;font:400 15px/1.45 var(--font);text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:11px 0;color:var(--ink);cursor:pointer}
+.ask:first-child{border-top:0;padding-top:2px}
+.ask:hover{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.ask .sub2{text-decoration:none;display:inline-block}
+
+dialog{border:0;border-radius:10px;padding:28px;width:min(460px,calc(100vw - 32px));color:var(--ink)}
+dialog::backdrop{background:rgba(23,33,43,.5)}
+dialog p{margin:10px 0 24px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:6px;font-size:15px;max-width:calc(100vw - 32px);width:max-content;z-index:9}
+#toast:empty{display:none}
+
 @media(max-width:820px){
-.mast{padding:16px 18px 0}.logo{font-size:28px;padding-bottom:10px}.line,footer{margin-inline:18px}
-main{padding:24px 18px 36px}.two,.wide,.live{grid-template-columns:minmax(0,1fr);gap:32px}
-.stats{grid-template-columns:1fr 1fr}.stats div,.stats div:first-child{padding:14px 12px 14px 0}.stats div:nth-child(even){padding-left:16px}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--rule)}.stats b{font-size:40px}
-
-.nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--sheet);border-top:2px solid var(--ink);gap:0;padding-bottom:env(safe-area-inset-bottom)}
-.nav a{flex:1;text-align:center;font-size:12.5px;padding:13px 1px 15px;border-bottom:0;border-top:4px solid transparent;white-space:nowrap}.nav a[aria-current]{color:var(--acc)}
-footer{padding-bottom:96px}#toast{bottom:84px;width:max-content}.cue{margin-inline:-18px;padding:22px 18px 24px}.log{max-height:none}}
-@media(max-width:460px){.grid2{grid-template-columns:1fr}.banner{text-align:left;padding-inline:18px}}
+  .wrap{padding-inline:20px}
+  .top .wrap{gap:22px;min-height:56px;justify-content:space-between}
+  .nav{gap:18px}.nav a{font-size:15px;padding:16px 0 13px}
+  main{padding-block:32px 64px}
+  h1{font-size:29px}.lede{font-size:17px}
+  .head{margin-bottom:32px;gap:20px}.head>div:first-child{flex-basis:100%}
+  .hero{grid-template-columns:minmax(0,1fr);gap:48px;padding-top:4px}.hero h1{font-size:38px}
+  .sec{grid-template-columns:minmax(0,1fr);padding:26px 0}
+  .split,.call{grid-template-columns:minmax(0,1fr);gap:48px}
+  .row,.row.three{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+  .row>*{grid-column:1}.row>.end{grid-column:2;grid-row:1/span 3;align-self:center}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+  .call{display:block}.call>div:first-child{display:contents}.log{margin-bottom:32px}
+  .steps{gap:14px;justify-content:space-between}.steps a{font-size:14px}
+  .callhead{margin-bottom:8px}.callhead h1{font-size:21px}.callhead .lede{font-size:14px;margin-top:2px}
+  .stage{margin-inline:-20px;padding:0 20px 14px}
+  .stage .cue{margin-inline:-20px;border-radius:0;padding:16px 20px 18px;min-height:150px;max-height:36vh}
+  .stage .cue .words{font-size:21px;margin:5px 0 8px}.stage .cue .words.long{font-size:18px}
+  .side{position:static;max-height:none;padding:0}
+}
+@media(max-width:480px){.pair{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr);gap:0}.facts dd{margin-bottom:10px}}
+@media(prefers-reduced-motion:no-preference){.cue.new .words{animation:in .18s ease-out}@keyframes in{from{opacity:.25}}}
+@page{margin:16mm}
+@media print{
+  .top,.strip,footer,.noprint,#toast,dialog{display:none!important}
+  body{font-size:10.5pt;line-height:1.4;display:block}main{padding:0}.wrap{max-width:none;padding:0}
+  .head{margin-bottom:14pt}h1{font-size:19pt}h2{font-size:11pt}h3{font-size:10.5pt}.lede,.say{font-size:11pt}.small,.sub2,.mark{font-size:9pt}
+  .sec{grid-template-columns:34mm minmax(0,1fr);gap:0 8mm;padding:9pt 0}.sec>.body>*+*{margin-top:8pt}
+  .items>li+li{margin-top:4pt}.items.lined>li{padding:6pt 0;break-inside:avoid}.sec h2{break-after:avoid}
+  .facts{grid-template-columns:max-content minmax(0,1fr);gap:2pt 14pt}.facts dd{margin:0}
+}
 </style>
 </head>
 <body>
-<div class="banner">Demo by Saahil Kapoor. Made-up data, template output, saved only in your browser. <a href="https://github.com/saahilkapoorr/deal-desk">View the code</a></div>
-<header class="mast"><a class="logo" href="#/">Deal Desk</a>
-<nav class="nav" aria-label="Main"><a href="#/">Dashboard</a><a href="#/prospects">Prospects</a><a href="#/products">Product</a><a href="#/cards">Battle cards</a><a href="#/calls">Calls</a></nav></header>
-<div class="line"></div>
-<main id="app"></main>
-<footer><span>Every person, company and product here is fictional.</span><button class="link" data-act="ask-reset">Reset demo</button></footer>
-<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<header class="top"><div class="wrap"><a class="logo" href="#/">Deal Desk</a>
+<nav class="nav" id="nav" aria-label="Main"><a href="#/prospects">Prospects</a><a href="#/calls">Calls</a><a href="#/setup/1">Setup</a></nav></div></header>
+<div class="strip" id="strip" hidden></div>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap"><p>This is a browser demo. Battle cards, prompts, summaries and emails are filled in from templates and simple keyword rules, using only what you enter. No AI model is called and nothing is sent. Your entries are saved in this browser only.</p><p>Built by Saahil Kapoor. <a href="https://github.com/saahilkapoorr/deal-desk">View the code</a></p></div></footer>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
+<div id="toast" role="status"></div>
+<noscript><p style="padding:20px">Deal Desk needs JavaScript to run.</p></noscript>
+
 <script>
 'use strict';
 
+/* ---------- Helpers ---------- */
 // Every ${value} inside h`...` is escaped unless it is itself an h`...` result.
 class Safe{constructor(s){this.s=s}toString(){return this.s}}
 const esc=s=>String(s).replace(/[&<>"'`]/g,c=>'&#'+c.charCodeAt(0)+';');
 const val=v=>v==null||v===false?'':Array.isArray(v)?v.map(val).join(''):v instanceof Safe?v.s:esc(v);
 const h=(s,...v)=>new Safe(s.reduce((a,x,i)=>a+x+(i<v.length?val(v[i]):''),''));
-const $=q=>document.querySelector(q);
-const DAY=864e5,KEY='dealdesk-demo-v1';
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
-const when=t=>t?new Date(t).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'No date';
-const day=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric'});
-const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
-const ago=t=>{const d=Math.floor((Date.now()-t)/DAY);return d<1?'today':d===1?'yesterday':d+' days ago'};
+const low=s=>/^[A-Z][a-z]+ing\b/.test(s)?s.charAt(0).toLowerCase()+s.slice(1):s; // leaves names like “Shopify” alone
+const trimEnd=s=>(s||'').trim().replace(/[.\s]+$/,'');
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
+const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const day=t=>new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:new Date(t).getFullYear()===new Date().getFullYear()?undefined:'numeric'});
+const when=t=>day(t)+', '+new Date(t).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
+const first=p=>p.name.split(/\s+/)[0];
+const lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean);
+const andList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+const DAY=864e5;
 
-/* ---------- Templates: this is the whole "AI" in the demo ---------- */
-const CUES={
+const paintSell=()=>{const e=$('#sellline');if(e){const w=W().ws;e.textContent=w.sells?'You’ll say: “We sell '+trimEnd(w.sells)+(w.buyers?' to '+trimEnd(w.buyers):'')+'.”':'';e.hidden=!w.sells}};
 
-champion:{label:'They like something',re:/\b(love|like that|helpful|great|useful|exactly|makes sense|excited)\b/i,say:'Glad that landed. Who else at {co} would want to see it?',tip:'Interest is the moment to find a champion. Ask before you move on.'},
-pain:{label:'They named a problem',re:/\b(lost|lose|loses|losing|problem|issue|frustrat\w*|missed|mistakes?|rework|slow|errors?|struggl\w*|pain)\b/i,say:'How often does that happen, and who ends up fixing it?',tip:'Stay here. Get specifics before you pitch anything.'},
-metrics:{label:'They gave you a measure',re:/\d+ ?%|\b(\d+ (hours?|minutes?|days?|people|sites?|shifts?)|hours|every (day|week|month|shift))\b/i,say:'Let me check I have that right. Could we use it as the thing to improve?',tip:'Repeat it back in their words and write it down.'},
-next:{label:'A next step is on the table',re:/\b(next step|follow[- ]up|calendar|send me|send over|schedule|monday|tuesday|wednesday|thursday|friday)\b/i,say:'Let’s pick the time now. Who else should be on the invite?',tip:'Agree the date before you hang up.'},
-price:{obj:1,label:'Price came up',short:'price',re:/\b(pric(e|es|ing)|costs?|expensive|budget|discount|cheaper|afford)\b/i,hear:'This looks expensive for what we need.',say:'Fair. How much time does {co} lose to {pain}? Let’s see if the price makes sense next to that.',tip:'Don’t discount yet. Get the cost of the problem first.',act:'Send a plain pricing breakdown'},
-timing:{obj:1,label:'They want to wait',short:'timing',re:/\b(next quarter|next year|not now|busy|too soon|later|wait)\b/i,hear:'We’re heading into a busy stretch. Can this wait until next quarter?',say:'Understood. What needs to be true by then, and what happens if {pain} carries on until you get there?',tip:'Find out if this is about timing or about priority.',act:'Suggest a start date that avoids the busy stretch'},
-switching:{obj:1,label:'Worried about switching',short:'the effort of switching',re:/\b(switch\w*|migrat\w*|roll ?out|training|integrat\w*|set ?up)\b/i,hear:'I can’t ask the team to switch tools and go through training again.',say:'What if one team tried it first? Start with {s1}, leave everything else alone, and decide from there.',tip:'Make the first step smaller, not the promise bigger.',act:'Outline a one-team trial'},
-authority:{obj:1,label:'Someone else decides',short:'sign-off',re:/\b(boss|cfo|ceo|finance|sign[- ]off|approv\w+|committee|procurement|my manager)\b/i,hear:'It looks good to me, but my boss has to sign off.',say:'Makes sense. What will they want to see, and could the three of us talk together?',tip:'Ask for the meeting. Don’t let {first} carry the pitch alone.',act:'Write a one-page summary for the person who signs off'},
-security:{obj:1,label:'Security question',short:'the security review',re:/\b(security|who has access|permissions|privacy|our data|it team)\b/i,hear:'Our security team will ask who has access to this.',say:'Good question, and I won’t guess. Who reviews it, and what do they usually ask? I’ll get them written answers.',tip:'Never improvise a security answer. Take the question away.',act:'Collect the security questions and answer them in writing'},
-statusquo:{obj:1,label:'Happy with what they have',short:'the current setup',re:/\b(spreadsheets?|already (use|have)|current tool|competitor|other vendor|alternative|works fine)\b/i,hear:'What we already have works fine.',say:'Then keep what works. Where do you feel the limits of {alt}?',tip:'Don’t attack the current setup. {first} may have built it.',act:'Compare {prod} with the current setup, side by side'}};
+/* ---------- Word matching ---------- */
+const STOP=new Set('about after again also another because been before being between both cant come could does doing done dont down each even every from getting give goes going have having here into just keep keeps know like long make makes many more most much need needs only other over people really same should some something sounds still such take takes than that thats their them then there these they thing things this those through time today together too under until used using very want wants well were what when where which while will with without work works would your yours already have questions team teams customers company'.split(' '));
+const stem=w=>w.length>4?w.replace(/(ing|ed|es|s)$/,''):w;
+const tokens=s=>[...new Set((String(s||'').toLowerCase().replace(/[’']/g,'').match(/[\p{L}\p{N}]{4,}/gu)||[]).filter(w=>!STOP.has(w)).map(stem))];
+const shared=(a,b)=>{const B=new Set(tokens(b));return tokens(a).filter(t=>B.has(t))};
+// The word as the user typed it, for showing why something matched.
+const original=(text,st)=>((text.match(/[\p{L}\p{N}’']+/gu)||[]).find(w=>stem(w.toLowerCase().replace(/[’']/g,''))===st)||st);
+const reWord=w=>w.trim().replace(/[’]/g,"'").replace(/[.*+?^${}()|[\]\\/]/g,'\\$&').replace(/[\s-]+/g,'[\\s-]+');
+const reAny=ws=>{const a=ws.map(reWord).filter(Boolean);return a.length?new RegExp('(?<![\\p{L}\\p{N}])(?:'+a.join('|')+')(?:s|es|d|ed|ing)?(?![\\p{L}\\p{N}])','iu'):null};
+const hit=(re,t)=>{const m=re&&t.replace(/’/g,"'").match(re);return m?m[0]:null};
+
+/* ---------- Templates ---------- */
+const OBJECTIONS=()=>[
+  {q:'It costs too much.',a:'What are you comparing it to? I’d like to understand what the problem costs you today before we talk about the number.',words:'price, pricing, cost, expensive, budget, discount, cheaper, afford'},
+  {q:'Now isn’t a good time.',a:'That’s fair. What needs to happen first, and what happens if this stays as it is until then?',words:'next quarter, next year, not now, bad time, too busy, too soon, later, wait'},
+  {q:'We already have something for this.',a:'Then keep what works. Where does it fall short for you?',words:'already have, already use, already using, current tool, in-house, spreadsheet, works fine, happy with'},
+  {q:'I need to run it by someone else.',a:'Makes sense. What will they want to know, and could the three of us talk together?',words:'boss, my manager, cfo, ceo, finance, sign off, signs off, approve, approval, procurement, committee, run it by'},
+  {q:'Switching sounds like a lot of work.',a:'What part worries you most? We could start with one team, leave everything else alone, and decide from there.',words:'switch, switching, migrate, migration, rollout, roll out, training, integrate, integration, implementation'},
+  {q:'Our security team will have questions.',a:'I’d expect them to, and I won’t guess at the answers. Who reviews it, and can you send me what they usually ask?',words:'security, privacy, compliance, permissions, our data, who has access, IT team'},
+  {q:'Just send me some information.',a:'Happy to. What would be most useful to see, so I send one thing and not ten?',words:'send me some, send me something, send some information, send info, brochure'}];
+
+// What a seller usually needs to learn. Used to spot gaps before, during and after a call.
+const PROBLEM=/\b(problems?|issues?|los(?:t|e|es|ing)|miss(?:ed|ing)?|frustrat\w*|mistakes?|rework|slow\w*|errors?|struggl\w*|pain\w*|broken|annoy\w*|waste[sd]?|wasting|falls? through)\b/i;
+const TOPICS={
+  problem:{label:'Problem',gap:'what they want fixed',ask:'What would you most like to fix about how this works today?',re:PROBLEM},
+  current:{label:'Current setup',gap:'how they handle it today',ask:'How do you handle this today?',re:/\b(currently|right now|at the moment|today we|we use|we're using|already us(?:e|ing)|already have|spreadsheets?|by hand|manual(?:ly)?|on paper)\b/i},
+  impact:{label:'Impact',gap:'what the problem costs them',ask:'What does it cost you when it goes wrong, in time or money?',re:/\d+ ?(?:%|percent|hours?|minutes?|days?|people|orders?|times|k\b)|[$€£] ?\d|\b(?:hours|(?:every|per|each|a|twice a|once a) (?:day|week|month|shift))\b/i},
+  decision:{label:'Who decides',gap:'who else is part of the decision',ask:'Who else needs to agree before you could go ahead?',re:/\b(boss|manager|cfo|ceo|coo|cto|vp|director|finance|legal|procurement|committee|board|sign(?:s|ed)?[- ]off|approv\w+|decides?|decision)\b/i},
+  timing:{label:'Timing',gap:'when they want this in place',ask:'When would you want this in place, and what is driving that date?',re:/\b(next (?:week|month|quarter|year)|this (?:month|quarter|year)|q[1-4]|deadline|end of (?:the )?(?:month|quarter|year)|by (?:january|february|march|april|may|june|july|august|september|october|november|december|spring|summer|fall|autumn|winter)|go[- ]live|start(?:ing)? in)\b/i},
+  budget:{label:'Budget',gap:'whether there is budget',ask:'Is there budget for this, or would it need to be found?',re:/\b(budget\w*|pric(?:e|es|ing|ey)|costs?|afford|expensive)\b|[$€£] ?\d/i}};
+const TKEYS=Object.keys(TOPICS);
+
 const TYPES={
-discovery:{label:'Discovery',ask:'a demo',open:'Thanks for making time, {first}. How does {co} handle this today?',
-goals:['Hear the problem in {first}’s own words','Learn who else is involved in a decision','Leave with a date for a demo'],
-points:['Keep the pitch to one line: “{line}”','Spend most of the call on {pain}. Hold the product back until they describe it.','If they ask what is different, name one thing: {s1}.','Say early that you will tell them if {prod} is a poor fit.'],
-qs:['How does {co} handle this today?','Where does that go wrong most often?','What happens when it goes wrong?','If you could fix one part first, what would it change?','Who else would need to agree to a change?'],
-script:[['You','Thanks for making time, {first}. How does {co} handle this today?'],['Them','Mostly with {alt}. We already have a routine around it.'],['You','Where does that routine go wrong?'],['Them','The real problem is {pain}. It comes up every week.'],['You','What happens when it does?'],['Them','Somebody stops what they’re doing and sorts it out by hand.'],['You','That is the job {prod} was built for. What would worry you about trying it?']]},
+  discovery:{label:'Discovery',about:'A first proper conversation. You are there to learn.',ask:'a demo',
+    goals:['Hear the problem in {first}’s own words','Find out who else is part of the decision','Leave with a date for a demo'],
+    open:'Hi {first}, thanks for making the time. I’m {seller} from {company}. We sell {sells}{to}. Before I say any more, how do you handle this today?',
+    topics:['problem','current','impact','decision','timing','budget'],extra:[]},
+  demo:{label:'Demo',about:'Show only what answers the problem they have.',ask:'a pricing conversation',
+    goals:['Show only what answers {first}’s problem','Get {first} to describe how they would use it','Hear the biggest worry before the call ends'],
+    open:'Hi {first}, good to see you. I’d like to start with the part that matters most to you and skip the rest. What should I make sure we cover?',
+    topics:['problem','current','impact','decision','timing','budget'],extra:['How would your team use this day to day?','What would need to be different for this to work for you?']},
+  negotiation:{label:'Negotiation',about:'They have a proposal. You are settling terms.',ask:'a final review of the terms',
+    goals:['Get every open point on the table before trading on any of them','Trade, never just give','Agree who signs and when'],
+    open:'Hi {first}. You’ve had some time with the proposal. Which part needs work?',
+    topics:['budget','decision','timing'],extra:['If we settle that, is anything else in the way?','What would you be willing to change to make the numbers work?']},
+  closing:{label:'Closing',about:'Ask for the decision and agree how you start.',ask:'a kickoff',
+    goals:['Confirm nothing is still open','Get a clear yes or a clear no','Book the kickoff on the call'],
+    open:'Hi {first}. I’d like to use today to check whether anything is still open, and then agree how we start. Is there anything on your side?',
+    topics:['decision','timing'],extra:['Is anything still open on your side?','What could stop this from going ahead?','Who needs to be there when we start?']},
+  renewal:{label:'Renewal',about:'An existing customer. Start with how it has gone.',ask:'a renewal review',
+    goals:['Hear what has worked and what hasn’t','Fix one frustration before talking terms','Agree the renewal date and who signs'],
+    open:'Hi {first}. Before we talk about renewing, how has it been going?',
+    topics:['decision','timing','budget'],extra:['What has worked well so far?','Where has it been frustrating?','What would you want to change before renewing?']}};
 
-demo:{label:'Demo',ask:'a pricing conversation',open:'Last time you mentioned {pain}. I’ll start there and skip the rest.',
-goals:['Show only what solves {pain}','Get {first} to describe using it','Surface the biggest worry before the call ends'],
-points:['Open on the problem, not the menu: {pain}.','Show {s1} first. Stop and let {first} react.','Bring in {s2} only if they ask what comes next.','Leave out anything {first} has not asked about.'],
-qs:['How would your team use this?','What would go wrong if you started tomorrow?','What would need to look different before you’d use it for real?','Who should see this next?','If you could change one thing here, what would it be?'],
-script:[['You','Last time you mentioned {pain}. I’ll start there and skip the rest. Sound right?'],['Them','Yes, that is the problem I want to see solved.'],['You','Here is {s1}. How would your team use this?'],['Them','That would be useful. Right now it takes hours.'],['You','What would need to look different before you’d use it for real?']]},
-negotiation:{label:'Negotiation',ask:'a final review of the terms',open:'You’ve had time with the proposal. Which part needs work?',
-goals:['Find every open point before trading on any of them','Trade, never just give','Agree who signs and when'],
-points:['List all the open points first, then deal with them together.','Tie any change in price to a change in scope or timing.','Bring it back to why they started: {pain}.','If they push hard on price, ask which part they would drop. Protect {s1}.'],
-qs:['Which part of the proposal needs work?','If we settle that, is anything else in the way?','What happens if this isn’t agreed this month?','Who has to approve the final version?','What would make this easy to say yes to?'],
-script:[['You','You’ve had time with the proposal. Which part needs work?'],['Them','Mostly the budget. The scope is about right.'],['You','If the scope stays as it is, what else is in the way?']]},
-close:{label:'Closing',ask:'a kickoff',open:'We agreed the problem is {pain}. Is anything still open on your side?',
-goals:['Confirm nothing is still open','Get a clear yes or a clear no','Book the kickoff on the call'],
-points:['Recap in one breath: the problem, the plan, the date.','Ask for the decision, then stop talking.','Name the first thing they will get: {s1}.','If it is a no, ask what would have changed it.'],
-qs:['Is anything still open on your side?','What would stop this from going ahead?','Who needs to be at the kickoff?','What happens if we start a week later?','Are you ready to go ahead?'],
-script:[['You','We agreed the problem is {pain}. Is anything still open on your side?'],['Them','The plan makes sense and the team is on board. One thing, though.'],['You','Go ahead. What is it?']]},
-renewal:{label:'Renewal',ask:'a renewal review',open:'Before we talk renewal, how has the team found {prod}?',
-
-goals:['Hear what worked and what did not','Fix one frustration before talking terms','Agree the renewal date and who signs'],
-points:['Ask how it has gone before you mention the contract.','Find out whether {pain} still happens.','Point to {s2} if they have not used it yet.','Be straight about anything you promised and did not deliver.'],
-qs:['How has the team found {prod}?','Where has it been frustrating?','What happens if you stop using it?','If we fixed one thing first, what would it change?','Who decides on the renewal?'],
-script:[['You','Before we talk renewal, how has the team found {prod}?'],['Them','Mostly useful. People rely on {s1} every day.'],['You','And where has it been frustrating?'],['Them','We still run into {pain} now and then. That’s an issue.'],['You','I’ll look at that first. What else would hold back a renewal?']]}};
-const TAIL=[['Them','Fair enough. Our finance lead will have to approve it too.'],['You','What will they want to see first?'],['Them','A one-page summary of what would change for the team.'],['You','I’ll write it. Can we put {ask} on the calendar?'],['Them','Thursday works. Send me the details and I’ll bring them along.']];
-const OBJ=Object.keys(CUES).filter(k=>CUES[k].obj);
-const ctx=(p,x,t)=>{const s=(x.strengths||[]).map(v=>v.replace(/\.+$/,''));return{first:p.fullName.split(' ')[0],co:p.company||'your team',prod:x.productName,line:x.oneLiner||x.productName,pain:x.pain||'the problem you described',alt:x.alt||'the current setup',s1:s[0]||'the part you asked about',s2:s[1]||s[0]||'the features they have not tried',ask:TYPES[t].ask}};
-const fill=(s,c)=>s.replace(/\{(\w+)\}/g,(_,k)=>c[k]);
-const turn=(a,n,by)=>a.map((_,i)=>a[(i+by)%a.length]).slice(0,n);
-function generate(p,x,type,goals,variant){
-  const c=ctx(p,x,type),T=TYPES[type],f=s=>fill(s,c),own=p.concern?[p.concern]:[];
-  const keys=own.concat(turn(OBJ.filter(k=>k!==p.concern),3-own.length,variant*2));
-  return{goals:goals.length?goals:T.goals.map(f),
-    objections:keys.map(k=>({q:CUES[k].hear,a:f(CUES[k].say),src:k===p.concern?'Based on the concern saved for '+c.first:'From the standard objection templates'})),
-    talkingPoints:turn(T.points,3,variant).map(f),questions:turn(T.qs,4,variant).map(f),
-    positioning:{summary:f('{co} is probably weighing {prod} against {alt}, or against changing nothing.'),items:[
-
-      {name:cap(c.alt),text:f('It is familiar, so give it credit. Then show {s1}, and ask how they manage that today.')},
-      {name:'Doing nothing',text:f('Ask what another few months of {pain} would mean for the team. Let {first} answer.')}]},
-    generatedAt:Date.now()};
-}
-function sample(p,x,type){
-  const c=ctx(p,x,type),o=CUES[p.concern||'switching'];
-  return TYPES[type].script.concat([['Them',o.hear],['You',o.say]],TAIL).map(([w,t])=>[w,fill(t,c)]);
-}
-function coach(lines){ // newest cue last
-  const m=new Map();let run=0;
-  for(const [who,text] of lines){
-    for(const k in CUES)if((who==='Them'||k==='next')&&CUES[k].re.test(text)){m.delete(k);m.set(k,CUES[k])}
-    run=who==='You'&&!text.includes('?')?run+1:0;
-    if(run>=3){m.delete('talk');m.set('talk',{label:'You’ve been talking for a while',say:'I’ve said a lot. What stands out to you so far?',tip:'Three points in a row without a question. Hand it back.'})}
-  }
-  return[...m.values()];
-
-}
-function summarize(call,p,x){
-  const c=ctx(p,x,call.callType),L=call.lines,end=call.endedAt,quote=k=>(L.find(l=>l[0]==='Them'&&CUES[k].re.test(l[1]))||[])[1];
-  const open=OBJ.filter(quote),good=['pain','metrics','champion','next'].filter(quote),booked=!!quote('next');
-  const score=good.length*2-open.length,mood=score>=5?'hot':score>=3?'warm':score>=1?'cool':'cold';
-  const lead={hot:'{first} is engaged and the problem is clear.',warm:'{first} is interested, with a few things left to settle.',cool:'There is something here, but {first} is not convinced yet.',cold:'Not enough came up to call this a deal yet.'}[mood];
-  const shorts=open.map(k=>CUES[k].short),said=k=>quote(k)&&'“'+quote(k)+'”';
-  const asked={situation:[],problem:[],implication:[],needPayoff:[]};
-  L.filter(l=>l[0]==='You'&&l[1].includes('?')).forEach(([,t])=>asked[/if (you|we) (could|fixed)|would it change|easy to say yes/i.test(t)?'needPayoff':/what happens|how much time|carries on/i.test(t)?'implication':/wrong|problem|frustrat|limits|worry|in the way|hold back|stop this/i.test(t)?'problem':'situation'].push(t));
-  return{sentiment:mood,verdict:fill(lead,c)+(booked?' Next up is '+c.ask+'.':' No next step was agreed.'),
-    nextSteps:(booked?'Confirm '+c.ask+' with '+c.first+' in writing.':'Get back to '+c.first+' and suggest a date for '+c.ask+'.')+(shorts.length?' Before then, deal with: '+shorts.join(', ')+'.':''),
-    meddic:{Metrics:said('metrics'),'Economic buyer':said('authority'),'Decision criteria':said('security')||said('switching')||said('price'),'Decision process':said('next'),'Identify pain':said('pain'),Champion:quote('champion')&&'Possibly '+c.first+': '+said('champion')},
-    spin:Object.fromEntries(Object.entries({Situation:asked.situation,Problem:asked.problem,Implication:asked.implication,'Need-payoff':asked.needPayoff}).map(([k,a])=>[k,a.length?plural(a.length,'question')+'. “'+a[0]+'”':''])),
-    actions:[...open.slice(0,3).map((k,i)=>({who:'You',what:fill(CUES[k].act,c),due:day(end+(i+1)*DAY)})),{who:booked?c.first:'You',what:booked?'Bring the right people to '+c.ask:'Offer two dates for '+c.ask,due:day(end+5*DAY)}],
-    risks:[!booked&&'No next step was agreed on the call.',!quote('authority')&&'You don’t know who signs off.',!quote('metrics')&&'Nobody put a measure on the problem.',quote('price')&&'Price is still open.',quote('statusquo')&&'They could stay with what they have.',quote('timing')&&'The timing could slip.'].filter(Boolean)};
-}
-
+const NEXT=/\b(next steps?|follow[- ]?up|calendar|invite|send me|send over|can you send|schedule|book|let's (?:meet|talk|set|do|put|get)|call me|meet(?:ing)?|works for me|(?:mon|tues|wednes|thurs|fri)day|tomorrow)\b/i;
+const LIKE=/\b(love|like that|like this|like the|helpful|great|useful|exactly|makes sense|excited|impress\w*|perfect)\b/i;
+const PROMISE=/\b(i'll|i will|we'll|we will|let me|i can (?:send|share|bring|set|get)|i owe|send|follow up|book|schedule)\b/i;
+const THEIRS=/\b(send me|send over|can you send|could you send|let's|i'll|i will|i can (?:bring|share|send|intro\w*)|call me|book|schedule|calendar|works for me|(?:mon|tues|wednes|thurs|fri)day|tomorrow)\b/i;
+const DATED=/\b((?:mon|tues|wednes|thurs|fri)day|tomorrow|calendar|invite|booked|next week|(?:january|february|march|april|june|july|august|september|october|november|december) \d+)\b/i;
 
 /* ---------- State ---------- */
-function seed(){
-  const at=(d,hr)=>{const t=new Date(Date.now()+d*DAY);t.setHours(hr,0,0,0);return t.getTime()};
-  const x={id:1,productName:'Lanternshift',oneLiner:'A shared handoff log for teams that work in shifts',pain:'handoff notes getting lost between shifts',strengths:['a single running log for each shift','tasks that carry over until someone closes them','a morning recap for supervisors'],alt:'paper logs and a shared spreadsheet',technicalDocs:'Runs in a browser. Priced per site. Fictional product, written for this demo.',updatedAt:at(-6,9)};
-  const P=[
-    {id:1,fullName:'Marisol Quennevick',title:'Head of Operations',company:'Pellgrove Cold Storage',companyDomain:'pellgrove.example',concern:'price',profile:'Runs two warehouses with three shifts each. Prefers short calls and plain answers.'},
-    {id:2,fullName:'Dev Astrander',title:'Fulfillment Manager',company:'Bramblewick Parcel',companyDomain:'bramblewick.example',concern:'switching',profile:'His team changed tools recently and did not enjoy it.'},
-    {id:3,fullName:'Ingrid Thornquay',title:'Director of Plant Systems',company:'Ollerby Tinworks',companyDomain:'ollerby.example',concern:'security',profile:'Careful buyer. Wants to see the product before talking about terms.'}];
-  const card=(id,p,t,active,g)=>({id,prospectId:p.id,productId:1,callType:t,userGoals:[],variant:0,isActive:active,...generate(p,x,t,[],0),generatedAt:g});
-  const done={id:1,prospectId:1,productId:1,cardId:1,callType:'discovery',status:'completed',startedAt:at(-2,11),endedAt:at(-2,11)+1440e3,durationSec:1440,lines:sample(P[0],x,'discovery'),step:99};
-  done.summary=summarize(done,P[0],x);
-  const later=(id,p,t,s)=>({id,prospectId:p,productId:1,callType:t,status:'scheduled',scheduledAt:s,lines:[],step:0});
-  return{seq:10,products:[x],prospects:P,cards:[card(1,P[0],'discovery',false,at(-3,15)),card(2,P[2],'demo',true,at(-1,16))],calls:[done,later(2,3,'demo',at(1,10)),later(3,2,'discovery',at(2,14))]};
-}
-let S,warned=false;
+const KEY='dealdesk-v2';
+const blank=()=>({seq:1,setupDone:false,ws:{company:'',seller:'',sells:'',buyers:'',pains:[],proofs:[],objections:OBJECTIONS(),competitors:[],updated:Date.now()},prospects:[],cards:[],calls:[]});
+let DB={mode:'own',own:null,sample:null},warned=false;
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.mode&&('own' in d))DB=d}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){if(!warned){warned=true;toast('This browser is blocking saved data. Your entries will last until you close the page.')}}}
+const W=()=>DB[DB.mode];
+const ready=()=>!!(W()&&W().ws.company&&W().ws.sells);
+const get=(k,id)=>W()[k].find(r=>r.id===Number(id));
+const nid=()=>W().seq++;
+const live=()=>W()&&W().calls.find(c=>c.status==='live');
+const doneCalls=pid=>W().calls.filter(c=>c.status==='done'&&(pid==null||c.pid===pid)).sort((a,b)=>b.started-a.started);
+let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',2800)}
+const go=u=>location.hash===u?render(true):location.hash=u;
 
-try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!['products','prospects','cards','calls'].every(k=>Array.isArray(S[k])))S=seed();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!warned){warned=true;toast('Your browser blocked saving. Changes last until you close this page.')}}}
-let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3500)}
-const get=(k,id)=>S[k].find(r=>r.id===Number(id));
-const who=c=>get('prospects',c.prospectId),what=c=>get('products',c.productId)||S.products[0];
-const label=t=>TYPES[t].label;
-const cardFor=c=>{const m=S.cards.filter(k=>k.prospectId===c.prospectId&&k.callType===c.callType);return m.find(k=>k.isActive)||m[m.length-1]};
-const go=u=>location.hash===u?render():location.hash=u;
+/* ---------- Building a battle card ---------- */
+const rank=(arr,text,f)=>arr.map((x,i)=>({x,i,m:shared(f(x),text)})).sort((a,b)=>b.m.length-a.m.length||a.i-b.i);
+const about=p=>[p.role,p.industry,p.notes].join(' ');
+function vars(p,type){const w=W().ws;return{first:first(p),seller:w.seller||'[your name]',company:w.company,sells:trimEnd(w.sells),to:w.buyers?' to '+trimEnd(w.buyers):'',ask:TYPES[type].ask}}
+const fill=(s,v)=>s.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m);
 
-/* ---------- Views ---------- */
-const head=(t,sub,btns)=>h`<div class="head"><div><h1 tabindex="-1">${t}</h1><p class="sub">${sub}</p></div><div class="btns">${btns}</div></div>`;
-const list=(a,f)=>h`<ul class="list">${a.map(v=>h`<li>${f?f(v):v}</li>`)}</ul>`;
-const mood=s=>h`<span class="tag ${s}">${cap(s)}</span>`;
-const callTag=c=>c.status==='live'?h`<span class="tag on">Live now</span>`:c.summary?mood(c.summary.sentiment):h`<span class="tag">${cap(c.status)}</span>`;
-const callRow=c=>h`<a class="row" href="#/calls/${c.id}"><div><strong>${who(c).fullName}, ${label(c.callType).toLowerCase()}</strong><small>${when(c.startedAt||c.scheduledAt)}${c.durationSec!=null?', lasted '+clock(c.durationSec):''}</small></div>${callTag(c)}</a>`;
+// Topics that already have an answer in the notes from earlier calls.
+function learned(pid){const o={};doneCalls(pid).slice().reverse().forEach(c=>{const t=topicHits(c);TKEYS.forEach(k=>{if(t[k])o[k]={text:t[k].t,on:c.started}})});return o}
 
-const byDate=(a,b)=>(b.startedAt||b.scheduledAt)-(a.startedAt||a.scheduledAt);
-const missing=(t,u)=>head(t+' not found','It may have been cleared when the demo was reset.',h`<a class="btn" href="${u}">Back to the list</a>`);
-let filter=null;
-const searchable=(ph,f)=>{filter=f;return h`<input class="search" type="search" data-search placeholder="${ph}" aria-label="${ph}"><div id="list">${f('')}</div>`};
-const has=(q,...f)=>f.join(' ').toLowerCase().includes(q.toLowerCase());
-
-function dashboard(){
-  const done=S.calls.filter(c=>c.status==='completed').sort(byDate),up=S.calls.filter(c=>c.status==='scheduled').sort((a,b)=>a.scheduledAt-b.scheduledAt),live=S.calls.find(c=>c.status==='live');
-  const latest={};done.forEach(c=>{if(c.summary&&!latest[c.prospectId])latest[c.prospectId]=c.summary.sentiment});
-  const ready=up.find(cardFor),avg=done.length?done.reduce((a,c)=>a+c.durationSec,0)/done.length:0;
-  const btn=live?h`<a class="btn go" href="#/calls/${live.id}">Return to live call</a>`:ready?h`<button class="btn go" data-act="start" data-id="${cardFor(ready).id}">Start call with ${who(ready).fullName.split(' ')[0]}</button>`:h`<button class="btn go" data-act="new-card">New battle card</button>`;
-  return h`${head('Dashboard',live?'You have a call open with '+who(live).fullName+'.':up.length?'Next on the phone: '+who(up[0]).fullName+', '+when(up[0].scheduledAt)+'.':'Nothing scheduled. Pick a prospect and prepare a call.',btn)}
-  <div class="stats"><div><b>${S.prospects.length}</b><span>Total prospects</span></div><div><b>${S.calls.filter(c=>c.startedAt>Date.now()-7*DAY).length}</b><span>Calls in the last 7 days</span></div><div><b>${Object.values(latest).filter(s=>s==='hot').length}</b><span>Hot deals</span></div><div><b>${clock(avg)}</b><span>Average call length</span></div></div>
-  <div class="two"><section><h2>Upcoming calls</h2>${up.length?h`<div class="rows">${up.map(c=>{const k=cardFor(c);return h`<div class="row"><div><strong>${who(c).fullName}</strong><small>${label(c.callType)}, ${when(c.scheduledAt)}</small></div>${k?h`<a class="btn" href="#/cards/${k.id}">Open card</a>`:h`<button class="btn" data-act="new-card" data-p="${c.prospectId}" data-t="${c.callType}">Prepare</button>`}</div>`})}</div>`:h`<p class="empty">No upcoming calls.</p>`}</section>
-  <section><h2>Recent outcomes</h2>${done.length?h`<div class="rows">${done.slice(0,5).map(c=>h`<a class="row" href="#/calls/${c.id}"><div><strong>${who(c).fullName}</strong><small>${c.summary?c.summary.verdict:'No notes, so no summary.'}</small></div>${callTag(c)}</a>`)}</div>`:h`<p class="empty">Finished calls show up here.</p>`}</section></div>`;
+function build(p,type,lead){
+  const w=W().ws,T=TYPES[type],v=vars(p,type),known=learned(p.id),txt=about(p);
+  const pains=rank(w.pains,txt,x=>x.pain+' '+x.help);
+  if(lead!==''&&lead!=null&&w.pains[lead]){const i=pains.findIndex(r=>r.x===w.pains[lead]);pains.unshift(...pains.splice(i,1))}
+  const qs=[];
+  if(!p.role)qs.push({q:'What does your role cover?',gap:'Role not entered'});
+  if(!p.company)qs.push({q:'Which company are you with, and what does it do?',gap:'Company not entered'});
+  else if(!p.industry)qs.push({q:`How would you describe what ${p.company} does?`,gap:'Industry not entered'});
+  T.extra.forEach(q=>qs.push({q}));
+  if(pains[0]&&type!=='renewal'&&type!=='closing')qs.push({q:`Is this something you run into: ${low(trimEnd(pains[0].x.pain))}?`});
+  T.topics.forEach(k=>{if(!known[k])qs.push({q:TOPICS[k].ask,gap:'Not known yet: '+TOPICS[k].gap})});
+  const last=doneCalls(p.id)[0];
+  const objs=rank(w.objections,p.notes,x=>x.q+' '+(x.words||''));
+  return{opener:fill(T.open,v),goals:T.goals.map(g=>fill(g,v)),questions:qs,
+    pains:pains.map(r=>({pain:r.x.pain,help:r.x.help,why:r.m.length?'Your notes on '+first(p)+' mention “'+original(txt,r.m[0])+'”.':''})),
+    proofs:rank(w.proofs,txt+' '+(pains[0]?pains[0].x.pain:''),x=>x).map(r=>r.x),
+    objections:objs.map(r=>({...r.x})),
+    competitors:w.competitors.slice().sort((a,b)=>!!hit(reAny([b.name]),p.notes||'')-!!hit(reAny([a.name]),p.notes||'')).map(c=>({...c,why:hit(reAny([c.name]),p.notes||'')?'Named in your notes on '+first(p)+'.':''})),
+    close:fill('Before we finish, can we put {ask} on the calendar? What day works for you, and who else should be there?',v),
+    history:last?{on:last.started,type:last.type,open:last.summary.steps.filter(s=>!s.done).map(s=>s.t),known:TKEYS.filter(k=>known[k]).map(k=>({label:TOPICS[k].label,text:known[k].text}))}:null,
+    built:Date.now(),edited:false};
 }
 
-const prospects=()=>h`${head('Prospects','The people you’re selling to, and what you know about them.',h`<button class="btn go" data-act="new-prospect">Add prospect</button>`)}
-${searchable('Search prospects',q=>{const r=S.prospects.filter(p=>has(q,p.fullName,p.company,p.title));return r.length?h`<div class="tiles">${r.map(p=>{const cs=S.calls.filter(c=>c.prospectId===p.id&&c.startedAt).sort(byDate);return h`<a class="tile" href="#/prospects/${p.id}"><h3>${p.fullName}</h3><div>${p.title||'No title yet'}<span class="small">${p.company||'No company yet'}</span></div><div class="foot"><span>${plural(cs.length,'call')}</span>${cs[0]?h`<span>Last spoke ${ago(cs[0].startedAt)}</span>`:''}</div></a>`})}</div>`:h`<p class="empty">No prospects match that search.</p>`})}`;
+/* ---------- Reading notes during a call ---------- */
+function analyze(line,c){
+  const w=W().ws,t=line.t.replace(/’/g,"'"),out=[],K=c.card;if(!t.trim())return out;
+  const p=get('prospects',c.pid),add=o=>out.push(o);
+  if(line.w==='them'){
+    K.competitors.forEach(x=>{const m=hit(reAny([x.name]),t);if(m&&x.name.length>1)add({kind:'competitor',ref:x.name,heard:m,label:'They mentioned '+x.name,say:`What do you like about ${x.name}, and what would you change?`,tip:[x.them&&'Where they are strong: '+x.them,x.us&&'Where you are stronger: '+x.us].filter(Boolean).join('\n')||'You haven’t written down how you compare, so ask before you claim anything.'})});
+    K.objections.forEach(x=>{const ws=(x.words||'').split(',').map(s=>s.trim()).filter(Boolean),m=ws.length?hit(reAny(ws),t):(()=>{const s=shared(x.q,t);return s.length?original(t,s[0]):null})();
+      if(m)add({kind:'objection',ref:x.q,heard:m,label:'Sounds like: “'+x.q+'”',say:x.a||'Can you tell me more about that?',tip:x.a?'Your answer from the battle card.':'You haven’t written an answer to this one yet. Ask, then listen.'})});
+    let pain=null;K.pains.forEach(x=>{const s=shared(x.pain,t);if(s.length>=Math.min(2,tokens(x.pain).length)&&s.length||s.some(a=>a.length>=6)){if(!pain||s.length>pain.s.length)pain={x,s}}});
+    if(pain){const pr=rank(K.proofs,pain.x.pain,x=>x)[0];add({kind:'pain',ref:pain.x.pain,heard:original(t,pain.s[0]),label:'This is a pain you solve',say:'How often does that happen, and who ends up dealing with it?',tip:['Pain: '+pain.x.pain,pain.x.help&&'You help by '+low(trimEnd(pain.x.help))+'.',pr&&pr.m.length&&'Proof: '+pr.x].filter(Boolean).join('\n')})}
+    else{const m=hit(PROBLEM,t);if(m)add({kind:'problem',heard:m,label:'They named a problem',say:'Can you walk me through the last time that happened?',tip:'Stay here a moment. Get the detail before you talk about what you sell.'})}
+    const n=hit(TOPICS.impact.re,t);if(n)add({kind:'number',heard:n,label:'They gave you something to measure',say:'Let me check I have that right. What would a good number look like?',tip:'Say it back in their words. It is the best reason to change that you will get.'});
+  }
+  const nx=hit(NEXT,t);if(nx)add({kind:'next',heard:nx,label:'A next step is on the table',say:'Let’s pick the time now. Who else should be on the invite?',tip:'Agree the date before you hang up.'});
+  if(line.w==='them'){
+    const l=hit(LIKE,t);if(l&&!out.length)add({kind:'interest',heard:l,label:'They like something',say:`Glad that’s useful. Who else ${p.company?'at '+p.company:'on your side'} would want to see it?`,tip:'Interest is the moment to find someone who will back you.'});
+    if(!out.length&&/\?\s*$/.test(t))add({kind:'question',heard:'?',label:'They asked you something',say:'Good question. Here is what I know, and what I’ll need to check.',tip:'Answer it plainly. If you’re not sure, say so and make a note to follow up.'});
+  }
+  return out;
+}
+const topicOf=q=>TKEYS.find(k=>TOPICS[k].ask===q);
+function topicHits(c){
+  const o={},them=c.lines.filter(l=>l.w==='them'),pains=(c.card.pains||[]);
+  TKEYS.forEach(k=>{const l=them.find(l=>l.q&&topicOf(l.q)===k)||them.find(l=>TOPICS[k].re.test(l.t.replace(/’/g,"'")))||(k==='problem'&&them.find(l=>pains.some(x=>shared(x.pain,l.t).length>1)));if(l)o[k]=l});
+  return o;
+}
+const openQuestions=c=>{const t=topicHits(c);return c.card.questions.filter(x=>!c.lines.some(l=>l.q===x.q)&&!c.lines.some(l=>l.w==='me'&&l.t===x.q)&&!t[topicOf(x.q)])};
+
+/* ---------- After the call ---------- */
+// Turns "we lose our notes" into "you lose your notes" for the email. Leaves anything addressed to the seller alone.
+function toYou(s){
+  if(/\b(you|your|you're)\b/i.test(s))return'You said: “'+s+'”';
+  const m={"i'm":"you're","i am":'you are',"i'll":"you'll","i've":"you've","i'd":"you'd",'i was':'you were',i:'you',my:'your',me:'you',we:'you',"we're":"you're","we'll":"you'll","we've":"you've","we'd":"you'd",our:'your',ours:'yours',us:'you'};
+  const r=s.replace(/’/g,"'").replace(/\b(i am|i was|(?:i|we)'(?:m|ll|ve|d|re)|i|my|me|we|our|ours|us)\b/gi,(x,_,at)=>{if(/^US$/.test(x))return x;const y=m[x.toLowerCase()]||x;return at===0||/[.!?]\s+$/.test(s.slice(0,at))?cap(y):y})
+    .replace(/^They're\b/,"You're").replace(/^They\b/,'You').replace(/^Their\b/,'Your').replace(/'/g,'’');
+  return cap(r);
+}
+const dot=s=>/[.!?”]$/.test(s)?s:s+'.';
+function summarize(c){
+  const p=get('prospects',c.pid),w=W().ws,T=TYPES[c.type],K=c.card,hits=topicHits(c),them=c.lines.filter(l=>l.w==='them');
+  const byLine=new Map();TKEYS.forEach(k=>{if(hits[k]){const l=hits[k];byLine.set(l,[...(byLine.get(l)||[]),TOPICS[k].label])}});
+  c.lines.forEach(l=>{if(l.q&&l.w==='them'&&!byLine.has(l))byLine.set(l,[l.q])});
+  const heard=[...byLine].map(([l,ls])=>({label:ls.map((x,i)=>i?x.toLowerCase():x).join(', '),text:l.t}));
+  const raised=[],rivals=[],pains=[],objLines=new Set();
+  them.forEach(l=>analyze(l,c).forEach(q=>{
+    if(q.kind==='objection'&&!l.q&&!raised.some(r=>r.q===q.ref)){raised.push({q:q.ref,text:l.t});objLines.add(l)}
+    if(q.kind==='competitor'&&!rivals.some(r=>r.name===q.ref))rivals.push({name:q.ref,text:l.t});
+    if(q.kind==='pain'&&!pains.includes(q.ref))pains.push(q.ref)}));
+  const mine=c.lines.filter(l=>l.w==='me'&&!l.t.includes('?')&&PROMISE.test(l.t.replace(/’/g,"'"))),theirs=them.filter(l=>THEIRS.test(l.t.replace(/’/g,"'")));
+  const dated=[...mine,...theirs].some(l=>DATED.test(l.t)),gaps=T.topics.filter(k=>!hits[k]&&!learned(p.id)[k]);
+  const steps=[...mine.map(l=>'You: '+l.t),...theirs.map(l=>first(p)+': '+l.t)];
+  if(!dated)steps.push('Suggest a date for '+T.ask+'. There isn’t one in your notes.');
+  raised.slice(0,3).forEach(r=>steps.push('Check whether this is settled: “'+r.q+'”'));
+  const came=T.topics.filter(k=>hits[k]).map(k=>TOPICS[k].label.toLowerCase());
+  const overview=`${T.label} call with ${p.name}${p.company?' at '+p.company:''} on ${day(c.started)}, ${c.secs<60?'under a minute':plural(Math.round(c.secs/60),'minute')}. `+
+    (came.length?`Your notes cover ${andList(came)}. `:'')+(gaps.length?`Still to find out: ${andList(gaps.map(k=>TOPICS[k].gap))}. `:'')+(dated?'A next step has a date or day in your notes.':'No date for a next step in your notes.');
+  // Email
+  const take=[...byLine.keys()].filter(l=>!objLines.has(l)&&!theirs.includes(l)).slice(0,4).map(l=>'- '+dot(toYou(l.t)));
+  const pain=K.pains.find(x=>pains.includes(x.pain)&&x.help),pr=pain&&rank(K.proofs,pain.pain,x=>x)[0];
+  const body=['Hi '+first(p)+',','Thank you for your time on our call.',
+    take.length?'Here is what I took away. Please tell me if I got anything wrong.\n'+take.join('\n'):'[Add the main thing you heard on the call.]',
+    pain&&`We help with this by ${low(trimEnd(pain.help))}.`+(pr&&pr.m.length?' '+dot(cap(pr.x)):''),
+    raised.length&&`You also raised ${raised.length===1?'a point':'some points'} I want to answer properly.\n`+raised.slice(0,3).map(r=>'- '+dot(toYou(r.text))+' [Add your answer.]').join('\n'),
+    (mine.length||theirs.length)&&'Next steps:\n'+[...mine.map(l=>'- '+dot(l.t)),...theirs.map(l=>'- '+dot(toYou(l.t)))].join('\n'),
+    !dated&&`Would [day and time] work for ${T.ask}?`,
+    'Best,\n'+(w.seller||'[Your name]')+'\n'+w.company].filter(Boolean).join('\n\n');
+  return{overview,heard,raised,rivals,steps:steps.map(t=>({t,done:false})),gaps:gaps.map(k=>TOPICS[k].ask),
+    email:{subject:(p.company?w.company+' and '+p.company:'Our call')+': '+(dated?'next steps':'following up'),body},edited:false};
+}
+
+/* ---------- Plain-text copies ---------- */
+const bl=a=>a.map(x=>'- '+x).join('\n');
+function cardText(k){
+  const p=get('prospects',k.pid),c=k.card,s=(t,b)=>b?t.toUpperCase()+'\n'+b:'';
+  return[`${TYPES[k.type].label} battle card: ${p.name}`+(k.when?'\n'+when(k.when):''),
+    s('What you know',facts(p).map(([a,b])=>a+': '+b).join('\n')),
+    c.history&&s('From earlier calls',bl([...c.history.known.map(x=>x.label+': '+x.text),...c.history.open.map(x=>'Open: '+x)])),
+    s('Goals',bl(c.goals)),s('Open with',c.opener),s('Ask',bl(c.questions.map(q=>q.q+(q.gap?' ('+q.gap+')':'')))),
+    s('Pains you solve',bl(c.pains.map(x=>x.pain+(x.help?'\n  You help by: '+x.help:'')))),s('Proof points',bl(c.proofs)),
+    s('If they say',c.objections.map(o=>'“'+o.q+'”\n  '+(o.a||'No answer written yet')).join('\n')),
+    s('Competitors',c.competitors.map(x=>x.name+(x.them?'\n  Strong at: '+x.them:'')+(x.us?'\n  You are stronger at: '+x.us:'')).join('\n')),
+    s('Close with',c.close)].filter(Boolean).join('\n\n');
+}
+function summaryText(c){
+  const s=c.summary,x=(t,b)=>b?t.toUpperCase()+'\n'+b:'';
+  return[s.overview,x('What they said',bl(s.heard.map(i=>i.label+': '+i.text))),x('Possible objections',bl(s.raised.map(r=>'“'+r.q+'” Noted: '+r.text))),x('Competitors mentioned',bl(s.rivals.map(r=>r.name+': '+r.text))),
+    x('Next steps',s.steps.map(i=>(i.done?'[x] ':'[ ] ')+i.t).join('\n')),x('Still to find out',bl(s.gaps))].filter(Boolean).join('\n\n');
+}
+async function copy(text,msg){
+  let ok=false;
+  try{await navigator.clipboard.writeText(text);ok=true}catch(e){
+    const t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;top:0;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch(e){}t.remove()}
+  toast(ok?msg:'Your browser blocked copying. Select the text and copy it by hand.');
+}
+
+/* ---------- CSV ---------- */
+const COLS={name:['name','fullname','contact','contactname','prospect'],first:['firstname','first'],last:['lastname','last','surname'],role:['role','title','jobtitle','position'],company:['company','companyname','account','organization','organisation'],industry:['industry','sector','vertical'],notes:['notes','note','comments','description','about']};
+function parseCSV(s){
+  s=s.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  const head=s.split('\n')[0],d=['\t',';',','].map(x=>[x,head.split(x).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const out=[];let row=[],f='',q=false;
+  for(let i=0;i<s.length;i++){const ch=s[i];
+    if(q){if(ch==='"'){if(s[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch==='"'&&!f.trim()){q=true;f=''}else if(ch===d){row.push(f);f=''}else if(ch==='\n'){row.push(f);out.push(row);row=[];f=''}else f+=ch}
+  row.push(f);out.push(row);
+  return{d,rows:out.map(r=>r.map(x=>x.trim())).filter(r=>r.some(Boolean))};
+}
+function readProspects(s){
+  const{d,rows}=parseCSV(s);if(!rows.length)return{list:[],ignored:[]};
+  const key=x=>Object.keys(COLS).find(k=>COLS[k].includes(x.toLowerCase().replace(/[^a-z]/g,'')));
+  const m=rows[0].map(key),header=m.includes('name')||m.includes('first')&&m.length>1;
+  const map=header?m:['name','role','company','industry','notes'],ignored=header?rows[0].filter((x,i)=>x&&!m[i]):[];
+  const seen=new Set(W().prospects.map(p=>(p.name+'|'+p.company).toLowerCase()));
+  const list=(header?rows.slice(1):rows).map(r=>{const o={name:'',role:'',company:'',industry:'',notes:''},x={};
+    if(r.length>map.length&&map[map.length-1]==='notes')r=[...r.slice(0,map.length-1),r.slice(map.length-1).join(d===','?', ':d+' ')];
+    map.forEach((k,i)=>{if(k)x[k]=[x[k],r[i]].filter(Boolean).join(' ')});
+    Object.keys(o).forEach(k=>o[k]=x[k]||'');if(!o.name)o.name=[x.first,x.last].filter(Boolean).join(' ');
+    const id=(o.name+'|'+o.company).toLowerCase();o.skip=!o.name?'No name':seen.has(id)?'Already added':'';seen.add(id);return o});
+  return{list,ignored};
+}
+
+/* ---------- Shared pieces of UI ---------- */
+const head=(t,sub,btns)=>h`<div class="head"><div><h1 tabindex="-1">${t}</h1>${sub?h`<p class="lede">${sub}</p>`:''}</div>${btns?h`<div class="btns noprint">${btns}</div>`:''}</div>`;
+const sec=(t,body,note)=>h`<section class="sec"><div><h2>${t}</h2>${note?h`<p class="small soft">${note}</p>`:''}</div><div class="body">${body}</div></section>`;
+const items=(a,f,lined)=>h`<ul class="items ${lined?'lined':''}">${a.map(x=>h`<li>${f?f(x):x}</li>`)}</ul>`;
+const field=(n,l,v,o={})=>h`<div class="field"><label>${l}${o.hint?h`<span class="hint">${o.hint}</span>`:''}${o.area?h`<textarea name="${n}" rows="${o.rows||2}" maxlength="3000" placeholder="${o.ph||''}" ${o.req?'required':''}>${v||''}</textarea>`:h`<input name="${n}" type="${o.type||'text'}" value="${v||''}" maxlength="300" placeholder="${o.ph||''}" autocomplete="off" ${o.req?'required':''}>`}</label></div>`;
+const rowHTML=(cols,x={},one)=>h`<div class="group" data-row>${cols.map((c,i)=>{
+  const f=h`<div class="field"><label>${one?'':c.label}${c.hint?h`<span class="hint">${c.hint}</span>`:''}${c.area?h`<textarea data-k="${c.k}" rows="2" maxlength="1500" placeholder="${c.ph||''}">${x[c.k]||''}</textarea>`:h`<input data-k="${c.k}" value="${x[c.k]||''}" maxlength="400" placeholder="${c.ph||''}" ${one?new Safe('aria-label="'+esc(c.label)+'"'):''}>`}</label></div>`;
+  return i?f:h`<div class="grouphead"><div>${f}</div><button type="button" class="link" data-act="row-del">Remove</button></div>`})}</div>`;
+const ROWS={
+  pains:{cols:[{k:'pain',label:'Our customers struggle with…',ph:'orders going out with the wrong items'},{k:'help',label:'We help by…',ph:'checking each order against a photo before it ships'}],add:'Add a pain'},
+  proofs:{cols:[{k:'v',label:'Proof point',ph:'A customer result, a number or a reference you can stand behind'}],add:'Add a proof point',one:true},
+  objections:{cols:[{k:'q',label:'They say',ph:'What the objection sounds like'},{k:'a',label:'You answer',area:true,ph:'What you want to say back'},{k:'words',label:'Listen for',hint:'Words that bring up this answer during a call, separated by commas.',ph:'price, budget, expensive'}],add:'Add an objection'},
+  competitors:{cols:[{k:'name',label:'Competitor',ph:'Name'},{k:'them',label:'Where they are strong',area:true},{k:'us',label:'Where you are stronger',area:true}],add:'Add a competitor'}};
+const rowsHTML=(n,a)=>{const R=ROWS[n];return h`<div data-rows="${n}" class="${R.one?'bare':''}">${a.map(x=>rowHTML(R.cols,R.one?{v:x}:x,R.one))}</div><button type="button" class="link" data-act="row-add" data-n="${n}">${R.add}</button>`};
+const readRows=(f,n)=>$$(`[data-rows="${n}"] [data-row]`,f).map(r=>Object.fromEntries($$('[data-k]',r).map(i=>[i.dataset.k,i.value.trim()]))).filter(x=>x[ROWS[n].cols[0].k]).map(x=>ROWS[n].one?x.v:x);
+const facts=p=>[['Role',p.role],['Company',p.company],['Industry',p.industry],['Notes',p.notes]].filter(x=>x[1]);
+const factsHTML=p=>{const f=facts(p);return f.length?h`<dl class="facts">${f.map(([a,b])=>h`<dt>${a}</dt><dd>${b}</dd>`)}</dl>`:h`<p class="soft">Only a name so far.</p>`};
+const missing=t=>head(t+' not found','It may have been deleted.',h`<a class="btn" href="#/prospects">Go to prospects</a>`);
+const roleAt=p=>[p.role,p.company].filter(Boolean).join(' at ')||'No role or company entered';
+
+/* ---------- Pages ---------- */
+function welcome(){
+  const part=DB.own&&DB.own.ws.company;
+  return h`<div class="hero"><div><h1 tabindex="-1">Know what to say before, during and after a sales call</h1>
+    <p class="lede">Tell Deal Desk what you sell and who you’re calling. You get a battle card to prepare with, prompts that react to your notes on the call, and a summary with a follow-up email when you hang up.</p>
+    <div class="btns"><button class="btn main" data-act="own">${part?'Continue setup':'Set up for your company'}</button><button class="btn" data-act="sample">Try sample data</button></div></div>
+    <div class="try"><label>Type something a buyer might say<input id="tryin" autocomplete="off" value="The budget is tight this year"></label>
+    <div class="eg"><button class="link" data-act="eg">My boss has to approve it</button><button class="link" data-act="eg">We lose hours every week to this</button></div><div class="cue" id="trycue" aria-live="polite"></div></div></div>`;
+}
+function paintTry(){
+  const i=$('#tryin');if(!i)return;
+  const real=DB.mode,o=DB.own;DB.mode='own';DB.own=blank();DB.own.prospects=[{id:1,name:'Buyer'}];
+  const q=analyze({w:'them',t:i.value},{pid:1,card:{competitors:[],pains:[],proofs:[],objections:OBJECTIONS()}})[0];DB.mode=real;DB.own=o;if(q&&q.kind==='objection')q.tip='A starting answer. In setup you rewrite it in your own words.';
+  $('#trycue').innerHTML=cueHTML(q||{label:'Nothing to react to yet',say:'How do you handle this today?',tip:'When nothing matches, you get the next question worth asking.'});
+}
+
+const STEPS=['Company','Pains and proof','Objections','Competitors'];
+function setup(n){
+  n=Math.min(4,Math.max(1,Number(n)||1));const x=W().ws,on=!W().setupDone;
+  const F={
+    1:()=>h`${field('company','Your company',x.company,{req:1})}
+      ${field('sells','We sell…',x.sells,{req:1,hint:'Finish the sentence. It goes into your opening line as written.',ph:'order-checking software for small warehouses'})}
+      ${field('buyers','We sell it to…',x.buyers,{hint:'The people or companies you usually sell to.',ph:'operations managers at regional distributors'})}
+      <p class="soft field" id="sellline"></p>
+      ${field('seller','Your name',x.seller,{hint:'Used in your opening line and to sign emails.'})}`,
+    2:()=>h`<div class="block"><h2>Pains you solve</h2><p class="soft">Finish each sentence. During a call, notes that sound like one of these bring it up.</p><div style="margin-top:18px">${rowsHTML('pains',x.pains.length?x.pains:[{}])}</div></div>
+      <div class="block"><h2>Proof points</h2><p class="soft" style="margin-bottom:18px">Only add things you can back up. They are used word for word.</p>${rowsHTML('proofs',x.proofs.length?x.proofs:[''])}</div>`,
+    3:()=>h`<div class="block"><p class="soft" style="margin-bottom:18px;max-width:62ch">These are common ones to start from. Rewrite the answers so they sound like you, and remove any you never hear.</p>${rowsHTML('objections',x.objections)}</div>`,
+    4:()=>h`<div class="block"><p class="soft" style="margin-bottom:18px;max-width:62ch">Optional. Describe them in your own words. If a competitor’s name comes up in your notes, this is what you’ll see.</p>${rowsHTML('competitors',x.competitors)}</div>`};
+  return h`${head(on?'Set up for your company':'Company setup',on?'Four short steps. Everything can be changed later, and it saves as you type.':'Changes save as you type. Rebuild a battle card to pick them up.')}
+  <nav class="steps" aria-label="Setup steps">${STEPS.map((s,i)=>h`<a href="#/setup/${i+1}" ${i+1===n?new Safe('aria-current="step"'):''}>${s}</a>`)}</nav>
+  <form class="form" data-form="setup" data-step="${n}" novalidate>${F[n]()}
+  <div class="btns formend">${on?h`<button class="btn main">${n<4?'Continue':'Finish and add prospects'}</button>${n>1?h`<a class="btn" href="#/setup/${n-1}">Back</a>`:''}`:h`<button class="btn main">Done</button>`}</div></form>
+  ${W().setupDone||DB.mode==='sample'?h`<section class="danger form"><h2>${DB.mode==='sample'?'Start the sample again':'Start over'}</h2><p class="soft" style="margin:6px 0 16px">${DB.mode==='sample'?'Puts the sample data back the way it was.':'Deletes your company setup, prospects, battle cards and calls from this browser.'}</p><button class="btn" data-act="ask-reset">${DB.mode==='sample'?'Reset sample data':'Delete everything'}</button></section>`:''}`;
+}
+
+let query='';
+function prospectRows(){
+  const q=query.toLowerCase(),r=W().prospects.filter(p=>[p.name,p.role,p.company,p.industry].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+  return r.length?h`<div class="rows">${r.map(p=>{const d=doneCalls(p.id),k=W().cards.filter(k=>k.pid===p.id&&!k.used).pop();
+    return h`<div class="row"><div><a class="name" href="#/prospects/${p.id}">${p.name}</a><span class="sub2">${p.role||'Role not entered'}</span></div><div>${p.company||h`<span class="soft">Company not entered</span>`}<span class="sub2">${p.industry}</span></div><div class="small soft">${d.length?plural(d.length,'call')+', last '+day(d[0].started):'No calls yet'}</div><div class="end">${k?h`<a class="btn" href="#/cards/${k.id}">Open card</a>`:h`<a class="btn" href="#/prepare/${p.id}">Prepare</a>`}</div></div>`})}</div>`:h`<p class="soft">No prospects match “${query}”.</p>`;
+}
+function prospects(){
+  const ps=W().prospects,up=W().cards.filter(k=>!k.used&&k.when).sort((a,b)=>a.when-b.when).slice(0,4);query='';
+  if(!ps.length)return h`${head('Prospects')}<div class="blank"><h2>Who are you calling?</h2><p>Add one person to prepare for, or paste a list from a spreadsheet.</p><div class="btns"><a class="btn main" href="#/prospects/new">Add a prospect</a><a class="btn" href="#/prospects/import">Paste CSV</a></div></div>`;
+  return h`${head('Prospects','',h`<a class="btn main" href="#/prospects/new">Add prospect</a><a class="btn" href="#/prospects/import">Paste CSV</a>`)}
+  ${up.length?h`<section class="block"><h2>Up next</h2><div class="rows">${up.map(k=>{const p=get('prospects',k.pid);return h`<div class="row three"><div><a class="name" href="#/prospects/${p.id}">${p.name}</a><span class="sub2">${p.company}</span></div><div>${TYPES[k.type].label}, ${when(k.when)}</div><div class="end"><a class="btn" href="#/cards/${k.id}">Open card</a></div></div>`})}</div></section>`:''}
+  <section class="block">${up.length?h`<h2>Everyone</h2>`:''}${ps.length>6?h`<input class="search" type="search" id="search" placeholder="Search prospects" aria-label="Search prospects">`:''}<div id="plist">${prospectRows()}</div></section>`;
+}
+function prospectForm(p){
+  p=p||{};return h`${head(p.id?'Edit '+p.name:'Add a prospect',p.id?'':'Only the name is required. Anything you leave out becomes a question to ask on the call.')}
+  <form class="form" data-form="prospect" data-id="${p.id||''}" novalidate>${field('name','Name',p.name,{req:1})}<div class="pair">${field('role','Role',p.role)}${field('company','Company',p.company)}</div>${field('industry','Industry',p.industry)}${field('notes','Notes',p.notes,{area:1,rows:4,hint:'What you already know. Words here decide which of your pains come first on the card.'})}
+  <div class="btns formend"><button class="btn main">Save prospect</button><a class="btn" href="${p.id?'#/prospects/'+p.id:'#/prospects'}">Cancel</a></div></form>
+  ${p.id?h`<section class="danger form"><h2>Delete ${p.name}</h2><p class="soft" style="margin:6px 0 16px">Also deletes their battle cards and past calls.</p><button class="btn" data-act="ask-del-p" data-id="${p.id}">Delete prospect</button></section>`:''}`;
+}
+const importer=()=>h`${head('Paste prospects','Copy rows from a spreadsheet or a CSV file. The columns are name, role, company, industry and notes. A header row lets you use any order.')}
+  <form data-form="import"><div class="field form"><label>Rows<textarea name="csv" id="csv" rows="8" spellcheck="false" placeholder="name, role, company, industry, notes"></textarea></label></div><div id="preview"></div></form>`;
+function paintPreview(){
+  const s=$('#csv').value;if(!s.trim()){$('#preview').innerHTML='';return}
+  const{list,ignored}=readProspects(s),ok=list.filter(x=>!x.skip),bad=list.length-ok.length;
+  $('#preview').innerHTML=h`${list.length?h`<h2>${ok.length?plural(ok.length,'prospect')+' ready to add':'Nothing new to add'}</h2>${bad||ignored.length?h`<p class="soft">${bad?plural(bad,'row')+' will be skipped. ':''}${ignored.length?'Columns not used: '+ignored.join(', ')+'.':''}</p>`:''}
+  <div class="scroll"><table><thead><tr><th>Name</th><th>Role</th><th>Company</th><th>Industry</th><th>Notes</th></tr></thead><tbody>${list.slice(0,50).map(x=>h`<tr class="${x.skip?'skip':''}"><td>${x.name||'No name'}${x.skip&&x.name?h`<span class="sub2">${x.skip}, skipped</span>`:x.skip?h`<span class="sub2">Skipped</span>`:''}</td><td>${x.role}</td><td>${x.company}</td><td>${x.industry}</td><td>${x.notes}</td></tr>`)}</tbody></table></div>${list.length>50?h`<p class="small soft">Showing the first 50 rows.</p>`:''}`:h`<p class="error">There is a header row but no people under it.</p>`}
+  <div class="btns formend">${ok.length?h`<button class="btn main">Add ${plural(ok.length,'prospect')}</button>`:''}<a class="btn" href="#/prospects">Cancel</a></div>`;
+}
+const callRow=(c,withName)=>{const p=get('prospects',c.pid);return h`<div class="row three"><div><a class="name" href="#/calls/${c.id}">${withName?p.name:TYPES[c.type].label+' call'}</a><span class="sub2">${withName?TYPES[c.type].label+', ':''}${day(c.started)}</span></div><div class="small soft">${c.status==='live'?'In progress':c.lines.length?plural(c.lines.length,'note')+', '+plural(c.summary.steps.filter(s=>!s.done).length,'open next step'):'No notes taken'}</div><div class="end"><a class="btn" href="#/calls/${c.id}">${c.status==='live'?'Return':'Open'}</a></div></div>`};
 function prospect(id){
-  const p=get('prospects',id);if(!p)return missing('Prospect','#/prospects');
-  const cs=S.calls.filter(c=>c.prospectId===p.id).sort(byDate),ks=S.cards.filter(k=>k.prospectId===p.id),k=ks.find(k=>k.isActive)||ks[ks.length-1];
-  return h`${head(p.fullName,[p.title,p.company,p.companyDomain].filter(Boolean).join(', ')||'No details yet',k?h`<button class="btn go" data-act="start" data-id="${k.id}">Start ${label(k.callType).toLowerCase()} call</button>`:h`<button class="btn go" data-act="new-card" data-p="${p.id}">Prepare a call</button>`)}
-  <div class="wide"><section><h2>Call history</h2>${cs.length?h`<div class="rows">${cs.map(callRow)}</div><a class="link" href="#/calls?p=${p.id}">View in calls</a>`:h`<p class="empty">No calls with ${p.fullName.split(' ')[0]} yet.</p>`}</section>
-  <div><section><h2>Battle cards</h2>${ks.length?h`<div class="rows">${ks.map(k=>h`<a class="row" href="#/cards/${k.id}"><strong>${label(k.callType)} prep</strong>${k.isActive?h`<span class="tag on">Active</span>`:''}</a>`)}</div>`:h`<p>None yet.</p>`}<button class="link" data-act="new-card" data-p="${p.id}">Create a battle card</button></section>
-  <section><h2>Customer profile</h2><p style="white-space:pre-wrap">${p.profile||'No notes saved.'}</p>${p.concern?h`<p class="small" style="margin-top:10px">Likely concern: ${CUES[p.concern].short}</p>`:''}</section></div></div>`;
+  const p=get('prospects',id);if(!p)return missing('Prospect');
+  const calls=W().calls.filter(c=>c.pid===p.id).sort((a,b)=>b.started-a.started),cards=W().cards.filter(k=>k.pid===p.id&&!k.used).reverse(),kn=learned(p.id);
+  const open=doneCalls(p.id).flatMap(c=>c.summary.steps.map((s,i)=>({s,i,c}))).filter(x=>!x.s.done);
+  const gaps=[!p.role&&'their role',!p.company&&'their company',!p.industry&&'their industry',...TKEYS.map(k=>!kn[k]&&TOPICS[k].gap)].filter(Boolean);
+  return h`${head(p.name,roleAt(p),h`<a class="btn main" href="#/prepare/${p.id}">Prepare a call</a><a class="btn" href="#/prospects/${p.id}/edit">Edit</a>`)}
+  <div class="split"><div>
+    ${open.length?h`<section class="block"><h2>Open next steps</h2><ul class="items">${open.slice(0,8).map(x=>h`<li><label class="check"><input type="checkbox" data-act="step-done" data-c="${x.c.id}" data-i="${x.i}"><span>${x.s.t}</span></label></li>`)}</ul></section>`:''}
+    ${cards.length?h`<section class="block"><h2>Prepared</h2><div class="rows">${cards.map(k=>h`<div class="row three"><div><a class="name" href="#/cards/${k.id}">${TYPES[k.type].label} battle card</a></div><div class="small soft">${k.when?'Call on '+when(k.when):'No date set'}</div><div class="end"><button class="btn" data-act="start" data-id="${k.id}">Start call</button></div></div>`)}</div></section>`:''}
+    <section class="block"><h2>Past calls</h2>${calls.length?h`<div class="rows">${calls.map(c=>callRow(c))}</div>`:h`<p class="soft">None yet. Finished calls and their summaries stay here.</p>`}</section></div>
+  <aside><section class="block"><h2>What you know</h2>${factsHTML(p)}${TKEYS.some(k=>kn[k])?h`<h3 style="margin-top:22px">From your call notes</h3><dl class="facts" style="grid-template-columns:minmax(0,1fr);gap:0">${TKEYS.filter(k=>kn[k]).map(k=>h`<dt class="small">${TOPICS[k].label}</dt><dd style="margin-bottom:10px">${kn[k].text}</dd>`)}</dl>`:''}</section>
+  ${gaps.length?h`<section class="block"><h2>Still to find out</h2>${items(gaps.map(cap))}</section>`:''}</aside></div>`;
 }
-const products=()=>h`${head('Product context','What you sell. Battle cards and live cues are filled in from here.',h`<button class="btn go" data-act="edit-product">Add product</button>`)}
-${searchable('Search products',q=>{const r=S.products.filter(x=>has(q,x.productName,x.oneLiner));return r.length?h`<div class="tiles">${r.map(x=>h`<article class="tile"><h3>${x.productName}</h3><p>${x.oneLiner||'No one-liner yet.'}</p><p class="small">Solves: ${x.pain||'not filled in'}</p><p class="small">Buyers use instead: ${x.alt||'not filled in'}</p>${x.strengths.length?h`<p class="small">Strengths: ${x.strengths.join('; ')}</p>`:''}${x.technicalDocs?h`<p class="small">Notes: ${x.technicalDocs}</p>`:''}<div class="foot"><span>Updated ${ago(x.updatedAt)}</span><button class="link" data-act="edit-product" data-id="${x.id}">Edit</button></div></article>`)}</div>`:h`<p class="empty">No products match that search.</p>`})}`;
-const cards=()=>h`${head('Battle cards','One card per conversation: what to ask, what they’ll say, how to answer.',h`<button class="btn go" data-act="new-card">New battle card</button>`)}
-${searchable('Search battle cards',q=>{const r=S.cards.filter(k=>has(q,label(k.callType),who(k).fullName,who(k).company)).reverse();return r.length?h`<div class="tiles">${r.map(k=>h`<a class="tile" href="#/cards/${k.id}"><h3>${label(k.callType)} prep</h3><div>${who(k).fullName}<span class="small">${who(k).company||'No company yet'}</span></div><div class="foot"><span>${plural(k.goals.length,'goal')}, written ${ago(k.generatedAt)}</span>${k.isActive?h`<span class="tag on">Active</span>`:''}</div></a>`)}</div>`:h`<p class="empty">No battle cards match that search.</p>`})}`;
-function card(id){
-  const k=get('cards',id);if(!k)return missing('Battle card','#/cards');const p=who(k);
+function prepare(id){
+  const p=get('prospects',id);if(!p)return missing('Prospect');const n=doneCalls(p.id).length,ps=W().ws.pains;
+  return h`${head('Prepare for '+p.name,roleAt(p))}<form class="form" data-form="prepare" data-id="${p.id}">
+  <fieldset class="field"><legend class="label">What kind of call is it?</legend>${Object.entries(TYPES).map(([k,t],i)=>h`<label class="radio"><input type="radio" name="type" value="${k}" ${k===(n?'demo':'discovery')?'checked':''}><span><strong>${t.label}</strong><span class="hint">${t.about}</span></span></label>`)}</fieldset>
+  ${ps.length>1?h`<div class="field"><label>Lead with<select name="lead"><option value="">Whichever pain best matches your notes</option>${ps.map((x,i)=>h`<option value="${i}">${cap(x.pain)}</option>`)}</select></label></div>`:''}
+  <div class="field" style="max-width:300px"><label>When is it?<span class="hint">Optional.</span><input type="datetime-local" name="when"></label></div>
+  <div class="btns formend"><button class="btn main">Build battle card</button><a class="btn" href="#/prospects/${p.id}">Cancel</a></div></form>`;
+}
+function card(id,mode){
+  const k=get('cards',id);if(!k)return missing('Battle card');const p=get('prospects',k.pid),c=k.card,w=W().ws;
+  const title=TYPES[k.type].label+' call with '+p.name,setupLink=(n,t)=>h`<p class="soft">${t} <a class="noprint" href="#/setup/${n}">Add them in setup</a></p>`;
+  if(mode==='edit')return h`${head('Edit battle card',title+'. Changes here stay on this card and save as you type.')}
+    <form data-form="card" data-id="${k.id}">${[
+      sec('Goals',h`<textarea name="goals" aria-label="Goals" rows="3">${c.goals.join('\n')}</textarea>`,'One per line'),
+      sec('Open with',h`<textarea name="opener" aria-label="Open with" rows="3">${c.opener}</textarea>`),
+      sec('Ask',h`<textarea name="questions" aria-label="Questions" rows="6">${c.questions.map(q=>q.q).join('\n')}</textarea>`,'One question per line'),
+      sec('Pains you solve',rowsHTML('pains',c.pains)),sec('Proof points',rowsHTML('proofs',c.proofs)),sec('If they say',rowsHTML('objections',c.objections)),sec('Competitors',rowsHTML('competitors',c.competitors)),
+      sec('Close with',h`<textarea name="close" aria-label="Close with" rows="2">${c.close}</textarea>`)]}<div class="btns formend"><button class="btn main">Done</button></div></form>`;
+  const stale=Math.max(w.updated||0,p.updated||0)>c.built;
+  return h`${head(title,[p.role&&p.company?roleAt(p):p.role||p.company,k.when?when(k.when):''].filter(Boolean).join('. '),h`<button class="btn main" data-act="start" data-id="${k.id}">Start call</button><a class="btn" href="#/cards/${k.id}/edit">Edit</a><button class="btn" data-act="copy-card" data-id="${k.id}">Copy</button><button class="btn" data-act="print">Print</button>`)}
+  ${stale?h`<div class="note noprint"><span>Your setup or this prospect changed after the card was built.</span><button class="link" data-act="ask-rebuild" data-id="${k.id}">Rebuild card</button></div>`:''}
+  ${sec('What you know',factsHTML(p))}
+  ${c.history?sec('From earlier calls',h`${c.history.known.length?h`<dl class="facts">${c.history.known.map(x=>h`<dt>${x.label}</dt><dd>${x.text}</dd>`)}</dl>`:''}${c.history.open.length?h`<div><h3>Still open</h3>${items(c.history.open)}</div>`:''}`,'Last spoke '+day(c.history.on)):''}
+  ${sec('Goals',items(c.goals))}
+  ${sec('Open with',h`<p class="say">${c.opener}</p>`)}
+  ${sec('Ask',items(c.questions,q=>h`${q.q}${q.gap?h`<span class="sub2">${q.gap}</span>`:''}`),c.questions.some(q=>q.gap)?'Gaps in what you know are marked underneath.':'')}
+  ${sec('Pains you solve',c.pains.length?h`${c.pains.some(x=>x.why)?'':h`<p class="small soft">Nothing in your notes on ${first(p)} links to these yet. Ask before you assume one applies.</p>`}${items(c.pains,x=>h`<h3>${cap(x.pain)}</h3>${x.help?h`<p>You help by ${low(trimEnd(x.help))}.</p>`:''}${x.why?h`<p class="mark">${x.why}</p>`:''}`,true)}`:setupLink(2,'You haven’t added any pains.'))}
+  ${sec('Proof points',c.proofs.length?items(c.proofs):setupLink(2,'You haven’t added any proof points.'))}
+  ${c.objections.length?sec('If they say',items(c.objections,o=>h`<h3>“${o.q}”</h3><p>${o.a||h`<span class="soft">No answer written yet.</span>`}</p>`,true)):''}
+  ${c.competitors.length?sec('Competitors',items(c.competitors,x=>h`<h3>${x.name}</h3>${x.them?h`<p><span class="soft">They are strong at:</span> ${x.them}</p>`:''}${x.us?h`<p><span class="soft">You are stronger at:</span> ${x.us}</p>`:''}${!x.them&&!x.us?h`<p class="soft">No comparison written yet. Ask what they like about it.</p>`:''}${x.why?h`<p class="mark">${x.why}</p>`:''}`,true)):''}
+  ${sec('Close with',h`<p class="say">${c.close}</p>`)}
+  <div class="btns noprint" style="border-top:1px solid var(--rule);padding-top:20px"><button class="link" data-act="ask-rebuild" data-id="${k.id}">Rebuild from setup</button><button class="link" data-act="ask-del-k" data-id="${k.id}">Delete card</button></div>`;
+}
+function calls(){
+  const r=W().calls.slice().sort((a,b)=>b.started-a.started);
+  return h`${head('Calls')}${r.length?h`<div class="rows">${r.map(c=>callRow(c,true))}</div>`:h`<div class="blank"><h2>No calls yet</h2><p>Pick a prospect, build a battle card, and start the call from there.</p><a class="btn main" href="#/prospects">Go to prospects</a></div>`}`;
+}
 
-  return h`${head(label(k.callType)+' battle card',h`For <a href="#/prospects/${p.id}">${p.fullName}</a>${p.company?' at '+p.company:''}, selling ${what(k).productName}. Written from templates ${when(k.generatedAt)}.`,h`<button class="btn go" data-act="start" data-id="${k.id}">Start call</button><button class="btn" data-act="regen" data-id="${k.id}">Regenerate</button><button class="btn" data-act="toggle" data-id="${k.id}">${k.isActive?'Mark inactive':'Mark active'}</button>`)}
-  <div class="wide"><div><section><h2>Expected objections</h2>${k.objections.map(o=>h`<div class="obj"><blockquote>“${o.q}”</blockquote><p>${o.a}</p><small>${o.src}</small></div>`)}</section>
-  <section><h2>Competitor positioning</h2><p style="margin-bottom:14px">${k.positioning.summary}</p>${list(k.positioning.items,i=>h`<strong>${i.name}</strong><br>${i.text}`)}</section></div>
-  <div><section><h2>Call goals</h2>${list(k.goals)}</section><section><h2>Talking points</h2>${list(k.talkingPoints)}</section><section><h2>Qualifying questions</h2>${list(k.questions)}</section></div></div>`;
+/* ---------- Call workspace ---------- */
+let ui={pin:null,alt:0,edit:null,about:null};
+const cueHTML=(q,also=[])=>h`<p class="why">${q.label}${q.heard&&q.heard!=='?'?h` (you wrote “${q.heard}”)`:''}</p><p class="words ${q.say.length>150?'long':''}">${q.say}</p><p class="tip">${q.tip}</p>${also.length?h`<div class="also"><span>Also:</span>${also.map(a=>h`<button type="button" class="link" data-act="alt" data-i="${a.i}">${a.label}</button>`)}</div>`:''}`.s;
+function liveCall(c){
+  const p=get('prospects',c.pid),K=c.card;
+  return h`<div class="callhead"><div><h1 tabindex="-1">${p.name}</h1><p class="lede">${TYPES[c.type].label} call${p.company?', '+p.company:''}</p></div><div class="btns"><span class="clock" id="clock" aria-label="Call length"></span><button class="btn" data-act="end" data-id="${c.id}">End call</button></div></div>
+  <div class="call"><div><div class="stage"><div class="cue" id="cue" aria-live="polite"></div>
+    <form class="composer" data-form="note"><div class="bar"><div class="seg" role="radiogroup" aria-label="Who said it">${[['them',first(p)],['me','Me']].map(([v,t])=>h`<label><input type="radio" name="w" value="${v}" ${(c.draftW||'them')===v?'checked':''}><span>${t}</span></label>`)}</div>${DB.mode==='sample'&&SAMPLE_LINES[c.step||0]?h`<button type="button" class="link" id="play" data-act="play" style="padding:4px 0">Add a sample line</button>`:''}</div>
+    <div id="about"></div><div style="display:flex;gap:10px;align-items:flex-end;"><textarea name="t" id="note" rows="1" maxlength="600" enterkeyhint="done" aria-label="Note" placeholder="Type what you hear">${c.draft||''}</textarea><button class="btn main" id="addnote">Add</button></div></form></div>
+    <ol class="log" id="log" aria-label="Notes, newest first"></ol></div>
+  <aside class="side"><details open><summary>To ask</summary><div class="in" id="ask"></div></details>
+    <details><summary>Objections and answers</summary><div class="in">${K.objections.length?items(K.objections,o=>h`<h3>“${o.q}”</h3><p>${o.a||'No answer written yet.'}</p>`,true):'None on this card.'}</div></details>
+    <details><summary>Pains and proof</summary><div class="in">${items([...K.pains.map(x=>h`<h3>${cap(x.pain)}</h3>${x.help?h`<p>You help by ${low(trimEnd(x.help))}.</p>`:''}`),...K.proofs.map(x=>h`<p>${x}</p>`)],null,true)}</div></details>
+    ${K.competitors.length?h`<details><summary>Competitors</summary><div class="in">${items(K.competitors,x=>h`<h3>${x.name}</h3>${x.them?h`<p>Strong at: ${x.them}</p>`:''}${x.us?h`<p>You are stronger at: ${x.us}</p>`:''}`,true)}</div></details>`:''}
+    <details><summary>About ${first(p)}</summary><div class="in">${factsHTML(p)}${K.history?h`<div style="margin-top:14px">${items([...K.history.known.map(x=>x.label+': '+x.text),...K.history.open.map(x=>'Open: '+x)])}</div>`:''}</div></details>
+    <details><summary>Goals and close</summary><div class="in">${items(K.goals)}<p style="margin-top:14px">${K.close}</p></div></details></aside></div>`;
 }
-function calls(_,q){
-  const p=get('prospects',new URLSearchParams(q).get('p')),r=S.calls.filter(c=>!p||c.prospectId===p.id).sort(byDate);
-  return h`${head('Calls',p?h`Showing calls with ${p.fullName}. <a href="#/calls">Show all</a>`:'Past, live and scheduled conversations.',h`<button class="btn go" data-act="pick-card">Start a call</button>`)}${r.length?h`<div class="rows">${r.map(callRow)}</div>`:h`<p class="empty">No calls yet.</p>`}`;
+function cues(c){
+  if(ui.pin!=null&&c.lines[ui.pin])return analyze(c.lines[ui.pin],c);
+  if((c.draft||'').trim()){const a=analyze({w:c.draftW||'them',t:c.draft},c);if(a.length)return a}
+  const last=c.lines[c.lines.length-1];
+  if(last){const a=analyze(last,c);if(a.length)return a;
+    const tail=c.lines.slice(-3);if(tail.length===3&&tail.every(l=>l.w==='me'&&!l.t.includes('?')))return[{label:'You’ve been talking for a while',say:'I’ve said a lot. What stands out to you so far?',tip:'That is three notes from you in a row without a question.'}]}
+  if(!c.lines.length)return[{label:'Open with this',say:c.card.opener,tip:'This changes as you type what you hear.'}];
+  const q=openQuestions(c)[0];
+  return[q?{label:'Next to ask',say:q.q,tip:q.gap||'From your battle card.'}:{label:'You’ve covered your questions',say:c.card.close,tip:'Time to agree what happens next.'}];
 }
-function call(id){
-  const c=get('calls',id);if(!c)return missing('Call','#/calls');
-  const p=who(c),T=TYPES[c.callType],k=cardFor(c),by=h`With <a href="#/prospects/${p.id}">${p.fullName}</a>${p.company?' at '+p.company:''}`;
-  if(c.status==='scheduled')return h`${head(T.label+' call',h`${by}, scheduled for ${when(c.scheduledAt)}.`,k?h`<button class="btn go" data-act="start" data-id="${k.id}">Start call</button><a class="btn" href="#/cards/${k.id}">Open battle card</a>`:h`<button class="btn go" data-act="new-card" data-p="${p.id}" data-t="${c.callType}">Prepare battle card</button>`)}<p class="empty">${k?'The battle card is ready. Start when you are.':'This call needs a battle card before you can start it.'}</p>`;
-  if(c.status==='live')return h`${head(T.label+' call',h`${by}. Nothing is recorded: cues come from the notes you type.`,h`<span class="clock" id="clock"></span><button class="btn" data-act="end" data-id="${c.id}">End call</button>`)}
-    <div class="live"><div><div class="cue" id="cue" aria-live="polite"></div><div id="past"></div></div>
-    <div><form data-form="note"><fieldset class="who"><legend class="small">Who said it?</legend>${['Them','You'].map(w=>h`<label><input type="radio" name="who" value="${w}" ${w===(c.draftWho||'Them')?'checked':''}>${w==='You'?'Me':w}</label>`)}</fieldset>
-
-    <label>Notes<textarea name="text" rows="2" maxlength="400" placeholder="Try: the budget is tight this year">${c.draft||''}</textarea></label><div class="btns"><button class="btn go">Add note</button><button type="button" class="btn" id="step" data-act="step"></button></div></form>
-    <ol class="log" id="log"></ol><button class="link" id="undo" data-act="undo">Undo last line</button><section style="margin-top:20px"><h2>Still to ask</h2><div id="ask"></div></section></div></div>`;
-  const s=c.summary,dl=o=>h`<dl class="grid2">${Object.entries(o).map(([n,v])=>h`<div><dt>${n}</dt><dd class="${v?'':'none'}">${v||'Not identified'}</dd></div>`)}</dl>`;
-  return h`${head(T.label+' call',h`${by}. ${when(c.startedAt)}, lasted ${clock(c.durationSec)}.`,k?h`<a class="btn" href="#/cards/${k.id}">Open battle card</a>`:'')}
-  ${s?h`<div class="wide"><div><section><h2>Post-call summary</h2>${mood(s.sentiment)}<p class="verdict">${s.verdict}</p><h3>Next steps</h3><p>${s.nextSteps}</p><p class="small" style="margin-top:12px">Matched from the notes by keyword templates, not a language model.</p></section>
-  <section><h2>MEDDIC</h2>${dl(s.meddic)}</section><section><h2>SPIN questions you asked</h2>${dl(s.spin)}</section></div>
-  <div><section><h2>Action items</h2>${list(s.actions,a=>h`<strong>${a.who}:</strong> ${a.what}<span class="small">Due ${a.due}</span>`)}</section><section><h2>Risks</h2>${s.risks.length?list(s.risks):h`<p>Nothing stood out.</p>`}</section></div></div>
-  <section><h2>Call notes</h2><ol class="log">${c.lines.map(logLine)}</ol></section>`:h`<div class="empty"><p>No notes were taken, so there is nothing to summarize.</p><button class="btn" data-act="reopen" data-id="${c.id}">Reopen call</button></div>`}`;
+let lastCue='';
+function paintCall(){
+  const c=live();if(!c||!$('#cue'))return;
+  const a=cues(c),i=Math.min(ui.alt,a.length-1),html=cueHTML(a[i],a.map((x,j)=>({i:j,label:x.kind==='objection'?x.ref:x.label})).filter(x=>x.i!==i));
+  if(html!==lastCue||!$('#cue').innerHTML){const e=$('#cue');e.innerHTML=html;e.classList.remove('new');void e.offsetWidth;e.classList.add('new');lastCue=html}
+  $('#log').innerHTML=c.lines.length?c.lines.map((l,j)=>{const q=analyze(l,c)[0],p=get('prospects',c.pid);return h`<li class="${l.w==='me'?'me':''}"><span class="w">${l.w==='me'?'Me':first(p).slice(0,8)}</span><span>${l.q?h`<span class="about">${l.q}</span>`:''}${l.t}${q?h`<br><button class="link" data-act="pin" data-i="${j}">${q.kind==='objection'?q.ref:q.label}</button>`:''}</span><button class="link" data-act="edit-line" data-i="${j}" aria-label="Edit note: ${l.t.slice(0,40)}">Edit</button></li>`.s}).reverse().join(''):'';
+  $('#about').innerHTML=ui.about?h`<div class="answering"><span>Answer to: ${ui.about}</span><button type="button" class="link" data-act="un-about">Clear</button></div>`.s:'';
+  $('#addnote').textContent=ui.edit!=null?'Save':'Add';$('#note').placeholder=ui.edit!=null?'Save empty to remove':'Type what you hear';
+  const open=openQuestions(c),t=topicHits(c),done=c.card.questions.filter(q=>!open.includes(q));
+  $('#ask').innerHTML=h`<p class="small soft" style="margin-bottom:8px">Pick one to note the answer against it.</p><div>${open.map(q=>h`<button class="ask" data-act="ask" data-q="${q.q}">${q.q}</button>`)}</div>${open.length?'':h`<p>Everything on your list has come up.</p>`}${done.length?h`<h3 style="margin:18px 0 6px">Came up</h3>${items(done,q=>{const l=c.lines.find(l=>l.q===q.q)||t[topicOf(q.q)];return h`<span class="soft">${q.q}</span>${l?h`<br>${l.t}`:''}`})}`:''}`.s;
+  const pl=$('#play');if(pl)pl.hidden=!SAMPLE_LINES[c.step||0];
 }
-const logLine=([w,t])=>h`<li class="${w==='You'?'you':''}"><b>${w==='You'?'Me':w}</b><span>${t}</span></li>`;
-const liveCall=()=>{const c=get('calls',location.hash.split('/')[2]);return c&&c.status==='live'?c:null};
-function paintLive(){
-  const c=liveCall();if(!c||!$('#cue'))return;
-  const p=who(c),x=what(c),f=ctx(p,x,c.callType),cs=coach(c.lines.concat(c.draft?[[c.draftWho||'Them',c.draft]]:[])).reverse();
-  const top=cs[0]||{label:'Open with this',say:TYPES[c.callType].open,tip:'Cues change as you type what you hear, or as you step through the sample call.'};
-  const cue=h`<p class="why">${top.label}</p><p class="say">${fill(top.say,f)}</p><p class="tip">${fill(top.tip,f)}</p>`.s;
-
-  if(paintLive.last!==cue||!$('#cue').innerHTML){$('#cue').innerHTML=cue;paintLive.last=cue}
-  $('#past').innerHTML=cs.length>1?h`<section style="margin-top:24px"><h2>Earlier cues</h2><ul class="past">${cs.slice(1).map(q=>h`<li><strong>${q.label}</strong><br>${fill(q.say,f)}</li>`)}</ul></section>`:'';
-  $('#log').innerHTML=c.lines.length?c.lines.map(logLine).join(''):h`<li style="display:block" class="you">No notes yet.</li>`;
-  $('#log').scrollTop=$('#log').scrollHeight;
-  $('#undo').hidden=!c.lines.length;
-  const n=sample(p,x,c.callType).length,k=get('cards',c.cardId),left=k?k.questions.filter(q=>!c.lines.some(l=>l[1]===q)):[];
-  $('#step').disabled=c.step>=n;$('#step').textContent=c.step>=n?'Sample finished':c.step?'Next sample line':'Play sample call';
-  $('#ask').innerHTML=left.length?h`<div class="rows">${left.map(q=>h`<div class="row"><span>${q}</span><button class="link" data-act="asked" data-q="${q}">Asked</button></div>`)}</div>`:h`<p>You’ve asked everything on the card.</p>`;
-}
-function tick(){const c=liveCall(),e=$('#clock');if(c&&e)e.textContent=clock((Date.now()-c.startedAt)/1000)}
+function tick(){const c=live(),e=$('#clock');if(c&&e)e.textContent=clock((Date.now()-c.started)/1000)}
 setInterval(tick,1000);
-function render(focus){
-  const [path,q='']=location.hash.replace(/^#\/?/,'').split('?'),[a,id]=path.split('/');
-  const V={'':dashboard,prospects:id?prospect:prospects,products,cards:id?card:cards,calls:id?call:calls}[a];
-  filter=null;$('#app').innerHTML=V?V(id,q):missing('Page','#/');
-  document.querySelectorAll('.nav a').forEach(l=>l.getAttribute('href')==='#/'+a?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
 
-  paintLive();tick();
-  if(focus){scrollTo(0,0);const t=$('h1');if(t)t.focus({preventScroll:true})}
+function summary(c,mode){
+  const p=get('prospects',c.pid),s=c.summary,title=TYPES[c.type].label+' call with '+p.name;
+  if(!c.lines.length)return h`${head(title,when(c.started))}<div class="blank"><h2>No notes, so no summary</h2><p>Reopen the call to add notes, or delete it.</p><div class="btns"><button class="btn main" data-act="reopen" data-id="${c.id}">Reopen call</button><button class="btn" data-act="ask-del-c" data-id="${c.id}">Delete call</button></div></div>`;
+  if(mode==='edit')return h`${head('Edit summary',title+'. Changes save as you type.')}<form data-form="summary" data-id="${c.id}">
+    ${sec('Overview',h`<textarea name="overview" aria-label="Overview" rows="3">${s.overview}</textarea>`)}
+    ${sec('What they said',h`<textarea name="heard" aria-label="What they said" rows="5">${s.heard.map(x=>x.label+': '+x.text).join('\n')}</textarea>`,'One per line')}
+    ${sec('Next steps',h`<textarea name="steps" aria-label="Next steps" rows="5">${s.steps.map(x=>x.t).join('\n')}</textarea>`,'One per line')}
+    ${sec('Still to find out',h`<textarea name="gaps" aria-label="Still to find out" rows="3">${s.gaps.join('\n')}</textarea>`,'One per line')}<div class="btns formend"><button class="btn main">Done</button></div></form>`;
+  return h`${head(title,h`${when(c.started)}, <a href="#/prospects/${p.id}">${p.company||'view prospect'}</a>`,h`<button class="btn main" data-act="copy-sum" data-id="${c.id}">Copy summary</button><a class="btn" href="#/calls/${c.id}/edit">Edit</a><button class="btn" data-act="print">Print</button>`)}
+  ${sec('Overview',h`<p>${s.overview}</p>`)}
+  ${sec('Next steps',s.steps.length?h`<ul class="items">${s.steps.map((x,i)=>h`<li><label class="check"><input type="checkbox" data-act="step-done" data-c="${c.id}" data-i="${i}" ${x.done?'checked':''}><span>${x.t}</span></label></li>`)}</ul>`:h`<p class="soft">None.</p>`)}
+  ${s.heard.length?sec('What they said',h`<dl class="facts" style="grid-template-columns:minmax(0,1fr);gap:0">${s.heard.map(x=>h`<dt class="small">${x.label}</dt><dd style="margin-bottom:14px">${x.text}</dd>`)}</dl>`,'From your notes, word for word'):''}
+  ${s.raised.length?sec('Possible objections',items(s.raised,r=>h`<h3>“${r.q}”</h3><p class="soft">Your note: ${r.text}</p>`,true),'Matched by the words in your notes'):''}
+  ${s.rivals.length?sec('Competitors mentioned',items(s.rivals,r=>h`<h3>${r.name}</h3><p class="soft">Your note: ${r.text}</p>`,true)):''}
+  ${s.gaps.length?sec('Still to find out',items(s.gaps),'Questions for next time'):''}
+  <div class="noprint">${sec('Follow-up email',h`<form data-form="email" data-id="${c.id}">${field('subject','Subject',s.email.subject)}<div class="field"><label>Message<textarea name="body" id="body" rows="14">${s.email.body}</textarea></label></div><div class="btns"><button class="btn main">Copy email</button><button type="button" class="link" data-act="ask-remail" data-id="${c.id}">Start the draft again</button></div></form>`,'A draft to edit. Read it through and fill in anything in [brackets].')}</div>
+  ${sec('Your notes',h`<ol class="log">${c.lines.map(l=>h`<li class="${l.w==='me'?'me':''}"><span class="w">${l.w==='me'?'Me':first(p).slice(0,8)}</span><span>${l.q?h`<span class="about">${l.q}</span>`:''}${l.t}</span></li>`)}</ol>`)}
+  <div class="btns noprint" style="border-top:1px solid var(--rule);padding-top:20px"><a class="btn" href="#/prepare/${p.id}">Prepare the next call</a>${get('cards',c.cardId)?h`<a class="btn" href="#/cards/${c.cardId}">Open battle card</a>`:''}<button class="link" data-act="ask-reopen" data-id="${c.id}">Reopen call</button><button class="link" data-act="ask-del-c" data-id="${c.id}">Delete call</button></div>`;
 }
+function call(id,mode){const c=get('calls',id);return!c?missing('Call'):c.status==='live'?liveCall(c):summary(c,mode)}
 
-/* ---------- Dialogs ---------- */
-const show=c=>{$('#dlg').innerHTML=c;if(!$('#dlg').open)$('#dlg').showModal()};
-const field=(n,l,ph,v,req)=>h`<label>${l}<input name="${n}" placeholder="${ph}" value="${v||''}" maxlength="140" ${req?new Safe('required minlength="2"'):''}></label>`;
-const area=(n,l,ph,v)=>h`<label>${l}<textarea name="${n}" rows="3" maxlength="1500" placeholder="${ph}">${v||''}</textarea></label>`;
-const pick=(n,l,opts,v)=>h`<label>${l}<select name="${n}">${opts.map(([k,t])=>h`<option value="${k}" ${String(k)===String(v)?'selected':''}>${t}</option>`)}</select></label>`;
-const actions=t=>h`<div class="btns"><button class="btn go">${t}</button><button type="button" class="btn" data-act="close">Cancel</button></div>`;
-const D={
-prospect:()=>h`<form data-form="prospect"><h2>Add prospect</h2><p class="sub">Only the name is required.</p>${field('fullName','Full name','Robin Example','',1)}${field('title','Job title','Head of Operations')}${field('company','Company','Example Warehousing')}${field('companyDomain','Company domain','company.example')}${pick('concern','Likely concern',[['','Not sure yet'],...OBJ.map(k=>[k,cap(CUES[k].short)])],'')}${area('profile','What you know about them','How they buy, what they care about')}${actions('Save prospect')}</form>`,
-product:(x={})=>h`<form data-form="product" data-id="${x.id||''}"><h2>${x.id?'Edit product':'Add product'}</h2><p class="sub">These words go straight into the templates, so short phrases work best.</p>${field('productName','Product name','Your product',x.productName,1)}${field('oneLiner','One-liner','What it is, in a sentence',x.oneLiner)}${field('pain','Problem it solves','handoff notes getting lost',x.pain)}${area('strengths','Strengths, one per line','a single running log',(x.strengths||[]).join('\n'))}${field('alt','What buyers use instead','paper logs and a spreadsheet',x.alt)}${area('technicalDocs','Technical notes','Limits, integrations, anything to remember',x.technicalDocs)}${actions('Save product')}</form>`,
-card:(p,t)=>h`<form data-form="card"><h2>New battle card</h2><p class="sub">Filled in from templates using your choices below.</p>${pick('prospectId','Prospect',S.prospects.map(r=>[r.id,r.fullName+(r.company?', '+r.company:'')]),p)}${pick('productId','Product',S.products.map(r=>[r.id,r.productName]))}${pick('callType','Call type',Object.keys(TYPES).map(k=>[k,label(k)]),t)}${area('goals','Goals, one per line (optional)','Leave blank to use the standard goals')}${actions('Generate battle card')}</form>`,
-start:()=>h`<form data-form="start"><h2>Start a call</h2><p class="sub">Every call starts from a battle card.</p>${pick('id','Battle card',S.cards.slice().reverse().map(k=>[k.id,who(k).fullName+', '+label(k.callType).toLowerCase()]))}${actions('Start call')}</form>`,
-reset:()=>h`<h2>Reset the demo?</h2><p class="sub">This clears everything you added in this browser and brings back the original sample data.</p><div class="btns"><button class="btn go" data-act="reset">Reset demo</button><button class="btn" data-act="close">Cancel</button></div>`};
-
+/* ---------- Router ---------- */
+function grow(t){t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,t.id==='note'?120:900)+'px'}
+function render(focus){
+  const[a='',b,c]=location.hash.replace(/^#\/?/,'').split('/');let v;
+  if(a==='setup'&&W())v=setup(b);
+  else if(!ready())v=welcome();
+  else v=a===''||a==='prospects'?(b==='new'?prospectForm():b==='import'?importer():b?(c==='edit'?(get('prospects',b)?prospectForm(get('prospects',b)):missing('Prospect')):prospect(b)):prospects())
+    :a==='prepare'?prepare(b):a==='cards'?card(b,c):a==='calls'?(b?call(b,c):calls()):missing('Page');
+  lastCue='';$('#app').innerHTML=v;
+  $('#nav').hidden=!ready();
+  const sect=a===''||a==='prepare'||a==='cards'?'prospects':a;
+  $$('#nav a').forEach(l=>l.getAttribute('href').split('/')[1]===sect?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
+  const L=live(),on=L&&a==='calls'&&Number(b)===L.id,st=$('#strip'),smp=DB.mode==='sample';
+  st.hidden=!(ready()&&(smp||L&&!on));
+  st.innerHTML=h`<div class="wrap">${L&&!on?h`<span>Call in progress with ${get('prospects',L.pid).name}. <a href="#/calls/${L.id}">Return to call</a></span>`:h`<span>Sample data. Every company and person here is made up.</span>`}${smp?h`<button class="link" style="padding:2px 0;font-size:14px" data-act="own">${DB.own&&DB.own.setupDone?'Back to '+(DB.own.ws.company||'your company'):'Set up for your company'}</button>`:''}</div>`.s;
+  $$('textarea').forEach(grow);paintTry();paintSell();paintCall();tick();
+  const t=$('h1');document.title=(t&&ready()?t.textContent+' | ':'')+'Deal Desk';
+  if(focus){scrollTo(0,0);if(on&&matchMedia('(min-width:821px)').matches)$('#note').focus();else if(t)t.focus({preventScroll:true})}
+}
 
 /* ---------- Actions ---------- */
-function start(id){
-  const k=get('cards',id);if(!k)return;
-  let c=S.calls.find(c=>c.status==='live'&&c.cardId===k.id)||S.calls.find(c=>c.status==='scheduled'&&c.prospectId===k.prospectId&&c.callType===k.callType);
-  if(!c){c={id:S.seq++,prospectId:k.prospectId,callType:k.callType};S.calls.push(c)}
-  if(c.status!=='live')Object.assign(c,{status:'live',cardId:k.id,productId:k.productId,startedAt:Date.now(),lines:[],step:0,draft:'',draftWho:'Them'});
-  save();go('#/calls/'+c.id);
+function ask(title,text,yes,act,data={}){
+  $('#dlg').innerHTML=h`<h2 id="dlgt">${title}</h2><p class="soft">${text}</p><div class="btns"><button class="btn main" data-act="${act}" ${new Safe(Object.entries(data).map(([k,v])=>`data-${k}="${esc(v)}"`).join(' '))}>${yes}</button><button class="btn" data-act="close">Cancel</button></div>`;$('#dlg').showModal();
 }
-function addLine(w,t){const c=liveCall();if(!c)return;c.lines.push([w,t]);save();paintLive()}
+const shut=()=>{if($('#dlg').open)$('#dlg').close()};
+const dropEdit=()=>{const c=live();if(c&&c.editing){c.editing=false;c.draft=''}};
+const fresh=()=>ui={pin:null,alt:0,edit:null,about:null};
+function addLine(c,w,t){
+  if(ui.edit!=null&&c.lines[ui.edit])Object.assign(c.lines[ui.edit],{w,t,q:ui.about||undefined});else c.lines.push({w,t,q:ui.about&&w==='them'?ui.about:undefined});
+  fresh();c.draft='';c.editing=false;save();paintCall();
+}
 const ACT={
-'new-prospect':()=>show(D.prospect()),'edit-product':d=>show(D.product(d.id?get('products',d.id):undefined)),'new-card':d=>show(D.card(d.p,d.t)),'pick-card':()=>show(D.start()),
-'ask-reset':()=>show(D.reset()),close:()=>$('#dlg').close(),
-reset(){S=seed();save();$('#dlg').close();go('#/');toast('Demo reset')},
-start:d=>start(d.id),
-regen(d){const k=get('cards',d.id);k.variant++;Object.assign(k,generate(who(k),what(k),k.callType,k.userGoals,k.variant));save();render();toast('Card rewritten with other templates')},
+  own(){DB.mode='own';if(!DB.own)DB.own=blank();save();go(DB.own.setupDone?'#/prospects':'#/setup/1')},
+  sample(){DB.mode='sample';if(!DB.sample)makeSample();save();go('#/prospects')},
+  eg(d,b){$('#tryin').value=b.textContent;paintTry()},
+  close:shut,print:()=>window.print(),
+  'row-add'(d,b){const R=ROWS[d.n],box=$(`[data-rows="${d.n}"]`,b.parentElement);box.insertAdjacentHTML('beforeend',rowHTML(R.cols,{},R.one));$('[data-k]',box.lastElementChild).focus()},
+  'row-del'(d,b){const f=b.closest('form'),box=b.closest('[data-rows]');b.closest('[data-row]').remove();autosave(f);const n=$('[data-k]',box)||box.nextElementSibling;n.focus()},
+  'ask-reset'(){DB.mode==='sample'?ask('Reset the sample data?','Anything you added to the sample will be removed.','Reset sample data','reset'):ask('Delete everything?','Your company setup, prospects, battle cards and calls will be deleted from this browser. This can’t be undone.','Delete everything','reset')},
+  reset(){shut();if(DB.mode==='sample'){makeSample();save();go('#/prospects');toast('Sample data reset')}else{DB.own=null;save();go('#/');toast('Everything deleted')}},
+  'ask-del-p':d=>ask('Delete '+get('prospects',d.id).name+'?','Their battle cards and past calls are deleted too. This can’t be undone.','Delete prospect','del-p',{id:d.id}),
+  'del-p'(d){const id=Number(d.id),w=W();shut();w.prospects=w.prospects.filter(p=>p.id!==id);w.cards=w.cards.filter(k=>k.pid!==id);w.calls=w.calls.filter(c=>c.pid!==id);save();go('#/prospects');toast('Prospect deleted')},
+  'ask-del-k':d=>ask('Delete this battle card?','Past calls that used it are kept.','Delete card','del-k',{id:d.id}),
+  'del-k'(d){const k=get('cards',d.id);shut();W().cards=W().cards.filter(x=>x!==k);save();go('#/prospects/'+k.pid);toast('Card deleted')},
+  'ask-del-c':d=>ask('Delete this call?','The notes, summary and email draft are deleted. This can’t be undone.','Delete call','del-c',{id:d.id}),
+  'del-c'(d){const c=get('calls',d.id);shut();W().calls=W().calls.filter(x=>x!==c);save();go('#/prospects/'+c.pid);toast('Call deleted')},
+  'ask-rebuild'(d){get('cards',d.id).card.edited?ask('Rebuild this card?','You edited this card by hand. Rebuilding replaces your edits.','Rebuild card','rebuild',{id:d.id}):ACT.rebuild(d)},
+  rebuild(d){const k=get('cards',d.id);shut();k.card=build(get('prospects',k.pid),k.type,k.lead);save();render();toast('Card rebuilt')},
+  'copy-card':d=>copy(cardText(get('cards',d.id)),'Battle card copied'),
+  'copy-sum':d=>copy(summaryText(get('calls',d.id)),'Summary copied'),
+  start(d){
+    const L=live();if(L){ask('You’re already on a call','End your call with '+get('prospects',L.pid).name+' before you start another.','Return to call','goto',{u:'#/calls/'+L.id});return}
+    const k=get('cards',d.id),c={id:nid(),pid:k.pid,cardId:k.id,type:k.type,status:'live',started:Date.now(),lines:[],draft:'',draftW:'them',step:0,card:JSON.parse(JSON.stringify(k.card))};
+    k.used=true;W().calls.push(c);fresh();save();go('#/calls/'+c.id)},
+  goto(d){shut();go(d.u)},
+  end(d){const c=get('calls',d.id);if((c.draft||'').trim())addLine(c,c.draftW||'them',c.draft.trim());
+    c.secs=Math.round((Date.now()-c.started)/1000);c.status='done';c.summary=summarize(c);fresh();save();render(true)},
+  'ask-reopen'(d){get('calls',d.id).summary.edited?ask('Reopen this call?','You edited the summary or email. They will be written again when you end the call.','Reopen call','reopen',{id:d.id}):ACT.reopen(d)},
+  reopen(d){shut();if(live()){toast('End your other call first.');return}const c=get('calls',d.id);c.status='live';c.started=Date.now()-(c.secs||0)*1000;fresh();save();render(true)},
+  'ask-remail':d=>ask('Start the draft again?','Your changes to the email will be replaced with a new draft from your notes.','Replace draft','remail',{id:d.id}),
+  remail(d){const c=get('calls',d.id);shut();c.summary.email=summarize(c).email;save();render()},
+  'step-done'(d,b){const c=get('calls',d.c);c.summary.steps[d.i].done=b.checked;save()},
+  alt(d){ui.alt=Number(d.i);paintCall();const b=$('#cue .link');if(b)b.focus()},
+  pin(d){ui.pin=Number(d.i);ui.alt=0;paintCall()},
+  ask(d){ui.about=d.q;ui.pin=null;const f=$('[data-form=note]');f.elements.w.value='them';live().draftW='them';paintCall();$('#note').focus()},
+  'un-about'(){ui.about=null;paintCall();$('#note').focus()},
+  'edit-line'(d){const c=live(),l=c.lines[d.i],f=$('[data-form=note]');if((c.draft||'').trim()&&ui.edit==null){toast('Add the note you’re typing first.');return}ui.edit=Number(d.i);ui.about=l.q||null;ui.pin=null;c.draft=l.t;c.draftW=l.w;c.editing=true;save();f.elements.w.value=l.w;$('#note').value=l.t;grow($('#note'));paintCall();$('#note').focus()},
+  play(){const c=live(),l=SAMPLE_LINES[c.step||0];if(!l)return;c.step=(c.step||0)+1;const d=c.draft,e=ui;ui={pin:null,alt:0,edit:null,about:null};addLine(c,l[0],l[1]);c.draft=d;if(e.edit!=null||e.about)ui={...e,pin:null};save();paintCall()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)ACT[b.dataset.act](b.dataset,b)});
 
-toggle(d){const k=get('cards',d.id);k.isActive=!k.isActive;save();render()},
-step(){const c=liveCall(),l=c&&sample(who(c),what(c),c.callType)[c.step];if(l){c.step++;addLine(l[0],l[1])}},
-undo(){const c=liveCall();if(!c)return;const l=c.lines.pop(),s=sample(who(c),what(c),c.callType)[c.step-1];if(l&&s&&s[1]===l[1])c.step--;save();paintLive()},
-asked:d=>addLine('You',d.q),
-end(d){const c=get('calls',d.id);if((c.draft||'').trim())c.lines.push([c.draftWho||'Them',c.draft.trim()]);
-  c.draft='';c.endedAt=Date.now();c.durationSec=Math.round((c.endedAt-c.startedAt)/1000);c.status='completed';
-  if(c.lines.length)c.summary=summarize(c,who(c),what(c));save();render(true)},
-reopen(d){const c=get('calls',d.id);c.status='live';c.startedAt=Date.now()-c.durationSec*1000;c.durationSec=null;save();render(true)}};
+/* ---------- Forms ---------- */
+const data=f=>Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,String(v).trim()]));
+function autosave(f){
+  const n=f.dataset.form,v=data(f);
+  if(n==='setup'){const w=W().ws,s=f.dataset.step,was=JSON.stringify(w);if(s==='1')Object.assign(w,v);if(s==='2'){w.pains=readRows(f,'pains');w.proofs=readRows(f,'proofs')}if(s==='3')w.objections=readRows(f,'objections');if(s==='4')w.competitors=readRows(f,'competitors');if(JSON.stringify(w)!==was)w.updated=Date.now()}
+  else if(n==='card'){const c=get('cards',f.dataset.id).card,old=c.questions,op=c.pains,rv=c.competitors;Object.assign(c,{goals:lines(v.goals),opener:v.opener,close:v.close,questions:lines(v.questions).map(q=>old.find(o=>o.q===q)||{q}),pains:readRows(f,'pains').map(x=>({...x,why:(op.find(o=>o.pain===x.pain)||{}).why||''})),proofs:readRows(f,'proofs'),objections:readRows(f,'objections'),competitors:readRows(f,'competitors').map(x=>({...x,why:(rv.find(o=>o.name===x.name)||{}).why||''})),edited:true})}
+  else if(n==='summary'){const s=get('calls',f.dataset.id).summary,o=s.steps;Object.assign(s,{overview:v.overview,heard:lines(v.heard).map(l=>{const m=l.match(/^([^:]{1,120}): (.+)$/);return m?{label:m[1],text:m[2]}:{label:'Note',text:l}}),steps:lines(v.steps).map(t=>o.find(x=>x.t===t)||{t,done:false}),gaps:lines(v.gaps),edited:true})}
+  else if(n==='email'){const s=get('calls',f.dataset.id).summary;s.email={subject:v.subject,body:f.elements.body.value};s.edited=true}
+  else return;
+  save();
+}
+function invalid(f,names){
+  $$('.error',f).forEach(e=>e.remove());$$('[aria-invalid]',f).forEach(e=>e.removeAttribute('aria-invalid'));let bad=null;
+  Object.entries(names).forEach(([n,m])=>{const i=f.elements[n];if(i&&!i.value.trim()){i.setAttribute('aria-invalid','true');i.closest('.field').insertAdjacentHTML('beforeend',h`<p class="error" role="alert">${m}</p>`);bad=bad||i}});
+  if(bad)bad.focus();return!!bad;
+}
 const FORM={
-prospect(v){const p={...v,id:S.seq++};S.prospects.push(p);return'#/prospects/'+p.id},
-product(v,f){const x=get('products',f.dataset.id)||{id:S.seq++};if(!f.dataset.id)S.products.push(x);Object.assign(x,v,{strengths:v.strengths.split('\n').map(s=>s.trim()).filter(Boolean),updatedAt:Date.now()});toast('Product saved. Regenerate a card to use the changes.');return'#/products'},
-card(v){const p=get('prospects',v.prospectId),x=get('products',v.productId),g=v.goals.split('\n').map(s=>s.trim()).filter(Boolean);
-  S.cards.forEach(k=>{if(k.prospectId===p.id)k.isActive=false});
-  const k={id:S.seq++,prospectId:p.id,productId:x.id,callType:v.callType,userGoals:g,variant:0,isActive:true,...generate(p,x,v.callType,g,0)};S.cards.push(k);return'#/cards/'+k.id}};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b&&!b.disabled)ACT[b.dataset.act](b.dataset)});
-document.addEventListener('submit',e=>{
-
-  e.preventDefault();const f=e.target,v=Object.fromEntries([...new FormData(f)].map(([k,t])=>[k,String(t).trim()])),n=f.dataset.form;
-  if(n==='note'){const c=liveCall();if(!c||!v.text)return;c.draft='';f.elements.text.value='';addLine(v.who,v.text);f.elements.text.focus();return}
-  if(n==='start'){$('#dlg').close();start(v.id);return}
-  if(n==='prospect'&&v.fullName.length<2||n==='product'&&v.productName.length<2){toast('Please enter a name of at least 2 characters.');return}
-  const u=FORM[n](v,f);save();$('#dlg').close();go(u);
-});
+  setup(f){autosave(f);const s=Number(f.dataset.step),w=W();
+    if(s===1&&invalid(f,{company:'Enter your company name.',sells:'Say what you sell. A few words is enough.'}))return;
+    if(w.setupDone)return go('#/prospects');
+    if(s<4)return go('#/setup/'+(s+1));
+    if(!ready()){go('#/setup/1');toast('Add your company and what you sell first.');return}
+    w.setupDone=true;save();go(w.prospects.length?'#/prospects':'#/prospects/new')},
+  prospect(f){if(invalid(f,{name:'Enter a name.'}))return;const v=data(f),id=f.dataset.id;let p=id&&get('prospects',id);
+    if(p)Object.assign(p,v,{updated:Date.now()});else{p={id:nid(),...v,updated:Date.now()};W().prospects.push(p)}save();go('#/prospects/'+p.id);toast('Prospect saved')},
+  import(f){const l=readProspects($('#csv').value).list.filter(x=>!x.skip);if(!l.length)return;l.forEach(({skip,...x})=>W().prospects.push({id:nid(),...x,updated:Date.now()}));save();go('#/prospects');toast(plural(l.length,'prospect')+' added')},
+  prepare(f){const v=data(f),p=get('prospects',f.dataset.id),t=v.when?new Date(v.when).getTime():null,k={id:nid(),pid:p.id,type:v.type,lead:v.lead||'',when:t||null,used:false,card:build(p,v.type,v.lead)};W().cards.push(k);save();go('#/cards/'+k.id)},
+  card(f){autosave(f);go('#/cards/'+f.dataset.id)},
+  summary(f){autosave(f);go('#/calls/'+f.dataset.id)},
+  email(f){const e=get('calls',f.dataset.id).summary.email,n=(e.body.match(/\[[^\]\n]+\]/g)||[]).length;copy('Subject: '+e.subject+'\n\n'+e.body,n?`Email copied. Fill in the ${n===1?'part':n+' parts'} in [brackets] before you send it.`:'Email copied')},
+  note(f){const c=live(),t=$('#note').value.trim();if(!c)return;if(!t){if(ui.edit!=null){c.lines.splice(ui.edit,1);fresh();c.draft='';c.editing=false;save();paintCall();toast('Note removed')}return}const w=f.elements.w.value;$('#note').value='';grow($('#note'));addLine(c,w,t);c.draftW=w;save();$('#note').focus()}
+};
+document.addEventListener('submit',e=>{e.preventDefault();FORM[e.target.dataset.form](e.target)});
 document.addEventListener('input',e=>{
-  if(e.target.matches('[data-search]')&&filter){$('#list').innerHTML=filter(e.target.value);return}
-  const f=e.target.closest('[data-form=note]'),c=f&&liveCall();
-  if(c){c.draft=f.elements.text.value;c.draftWho=f.elements.who.value;save();paintLive()}
+  const t=e.target,f=t.closest('form');if(t.tagName==='TEXTAREA')grow(t);
+  if(t.id==='tryin')return paintTry();
+  if(t.id==='search'){query=t.value;$('#plist').innerHTML=prospectRows();return}
+  if(t.id==='csv')return paintPreview();
+  if(!f)return;
+  if(f.dataset.form==='note'){const c=live();if(!c)return;c.draft=$('#note').value;c.draftW=f.elements.w.value;ui.pin=null;ui.alt=0;save();paintCall();return}
+  const er=t.closest('.field');if(er&&t.value.trim()){t.removeAttribute('aria-invalid');const m=$('.error',er);if(m)m.remove()}
+  autosave(f);paintSell();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.target.matches('[data-form=note] textarea')){e.preventDefault();e.target.form.requestSubmit()}});
-addEventListener('hashchange',()=>{if($('#dlg').open)$('#dlg').close();render(true)});
-render();
+document.addEventListener('keydown',e=>{if(e.target.id==='note'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.form.requestSubmit()}});
+addEventListener('hashchange',()=>{shut();dropEdit();fresh();render(true)});
+addEventListener('storage',e=>{if(e.key===KEY){load();render()}});
+
+/* ---------- Sample data: every name below is invented ---------- */
+const SAMPLE_LINES=[['them','We already use paper logs and a shared spreadsheet'],['me','Where does that go wrong?'],['them','Handoff notes get lost between shifts, probably twice a week'],['them','Someone spends about 3 hours a week chasing what was missed'],['them','I like that the tasks carry over'],['them','My worry is the budget, it is tight until spring'],['them','Our plant director has to approve anything new'],['me','I’ll send a one-page summary they can read'],['them','Thursday works for a follow-up, I’ll bring our plant director']];
+function makeSample(){
+  const at=(d,hr)=>{const t=new Date(Date.now()+d*DAY);t.setHours(hr,0,0,0);return t.getTime()};
+  const w=DB.sample=blank();w.setupDone=true;
+  Object.assign(w.ws,{company:'Lanternshift',seller:'Robin Vale',sells:'a shared handoff log for teams that work in shifts',buyers:'operations leads at plants and warehouses',
+    pains:[{pain:'handoff notes getting lost between shifts',help:'keeping one running log that every shift writes to'},{pain:'tasks being forgotten when a shift ends',help:'carrying open tasks over until someone closes them'},{pain:'supervisors spending the morning piecing together what happened overnight',help:'putting the night’s changes on one page'}],
+    proofs:['Corvane Foods went from nine lost handoff notes a week to two in their first month','Setup takes one shift, with no new hardware','Runs in a browser on any shared computer'],
+    competitors:[{name:'Quillmarsh',them:'Bigger product with rota planning built in',us:'Quicker to learn, and priced per site instead of per person'}],updated:at(-6,9)});
+  w.prospects=[
+    {name:'Marisol Quennevick',role:'Head of Operations',company:'Pellgrove Cold Storage',industry:'Cold storage',notes:'Runs two warehouses with three shifts each. Prefers short calls. Asked how open tasks move from one shift to the next.'},
+    {name:'Dev Astrander',role:'Fulfillment Manager',company:'Bramblewick Parcel',industry:'Parcel delivery',notes:'Team changed tools recently and did not enjoy it. Has looked at Quillmarsh.'},
+    {name:'Ingrid Thornquay',role:'Director of Plant Systems',company:'Ollerby Tinworks',industry:'Metal packaging',notes:'Said supervisors lose most of the morning catching up on the overnight shift.'},
+    {name:'Tobias Fennimore',role:'',company:'Harrowgate Bottling',industry:'',notes:''}].map(p=>({id:w.seq++,...p,updated:at(-6,9)}));
+  const mk=(p,type,used,t)=>{const k={id:w.seq++,pid:p.id,type,lead:'',when:t,used,card:build(p,type,'')};w.cards.push(k);return k};
+  const old=DB.mode;DB.mode='sample';
+  const k=mk(w.prospects[0],'discovery',true,at(-2,11));
+  const c={id:w.seq++,pid:w.prospects[0].id,cardId:k.id,type:'discovery',status:'done',started:at(-2,11),secs:1440,card:JSON.parse(JSON.stringify(k.card)),lines:[
+    {w:'them',t:'Right now it is a whiteboard and whoever remembers',q:TOPICS.current.ask},{w:'them',t:'Open tasks get forgotten when a shift ends, maybe 4 times a week'},{w:'me',t:'What happens when one is missed?'},{w:'them',t:'The next shift finds out from a customer'},{w:'them',t:'Price matters, we have been asked to hold spending'},{w:'me',t:'I’ll send pricing for two sites'},{w:'them',t:'Send me a demo invite for next week'}]};
+  c.summary=summarize(c);w.calls.push(c);
+  mk(w.prospects[2],'demo',false,at(1,10));mk(w.prospects[1],'discovery',false,at(2,14));DB.mode=old;
+}
+
+load();dropEdit();render();
 </script>
 </body>
-
 </html>
