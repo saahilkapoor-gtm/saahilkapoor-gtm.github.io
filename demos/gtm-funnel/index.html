@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTM Funnel demo</title>
+<meta name="description" content="Clickable demo of GTM Funnel, a pipeline ledger from first touch to closed. Made-up sample data.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:hsl(42 33% 94%);--ink:hsl(60 6% 10%);--line:hsl(45 14% 78%);--card:hsl(45 45% 97%);--primary:hsl(17 88% 40%);--primary-d:hsl(17 88% 34%);
+--soft:hsl(42 24% 89%);--mute:hsl(50 6% 36%);--input:hsl(45 14% 72%);--danger:#9b2226;--sans:'Instrument Sans',system-ui,sans-serif;--serif:'Fraunces',Georgia,serif;--mono:'IBM Plex Mono',Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+
+h1,h2,p,ol{margin:0;padding:0}
+h1{font:400 2.75rem/1.05 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+h2{font:400 1.5rem/1.2 var(--serif)}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.wrap{max-width:72rem;margin:0 auto;padding:0 24px}
+.eyebrow{font:11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sub{color:var(--mute);font-size:14px;margin-top:6px}
+.small{color:var(--mute);font-size:12px}
+.mono{font-family:var(--mono);font-size:13px}
+.banner{background:var(--ink);color:var(--bg);font-size:13px}
+.banner .wrap{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding-top:6px;padding-bottom:6px}
+.banner p{flex:1 1 280px}
+.banner a,.banner button{background:none;border:0;padding:6px 0;color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+header{border-bottom:2px solid var(--ink)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;column-gap:32px}
+.brand{display:flex;align-items:baseline;gap:12px;padding:16px 0;text-decoration:none}
+.brand b{font:400 1.5rem/1.2 var(--serif);letter-spacing:-.02em}
+nav{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{padding:16px 0 13px;font-size:14px;white-space:nowrap;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a:focus-visible{outline-offset:-2px}
+nav a[aria-current]{color:var(--ink);font-weight:600;border-color:var(--primary)}
+main{padding-top:40px!important;padding-bottom:96px!important}
+.rise{animation:rise .25s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+.btn{background:var(--primary);color:#fff;border:1px solid var(--primary-d);border-radius:2px;padding:9px 16px;font-weight:600;font-size:14px;white-space:nowrap}
+.btn:hover{background:var(--primary-d)}
+
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--input);font-weight:500}
+.btn.ghost:hover{background:var(--soft)}
+.figs{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.figs>div{background:var(--bg);padding:20px;min-width:0}
+.figs>div:first-child{padding-left:0}
+.fig{font:400 3rem/1 var(--serif);font-variant-numeric:lining-nums;margin:10px 0 8px}
+.split{margin-top:48px;display:grid;grid-template-columns:3fr 2fr;gap:48px}
+.bars{margin-top:24px;display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:6rem 1fr 5rem;gap:16px;align-items:center;background:none;border:0;padding:0;text-align:left;font-size:14px;width:100%}
+.bar>span:nth-child(2){height:36px;display:flex;justify-content:center}
+.bar i{display:block;height:100%;background:var(--ink);transition:width .3s ease}
+.bar i.converted{background:var(--primary)}
+.bar i.lost{background:var(--line)}
+.bar:hover>span:first-child{text-decoration:underline;text-underline-offset:3px}
+.bar .mono{text-align:right}
+.latest{list-style:none;margin-top:24px;border-top:1px solid var(--line)}
+
+.latest li{display:grid;grid-template-columns:3.5rem 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.latest .mono{font-size:12px;color:var(--mute);padding-top:1px}
+.tools{display:flex;gap:12px;margin:28px 0 16px}
+.tools input{flex:1;max-width:320px;min-width:0}
+input,select,textarea{background:var(--card);border:1px solid var(--input);border-radius:2px;padding:8px 10px;font-size:14px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+th{text-align:left;padding:12px 16px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);background:hsl(42 24% 89% / .5);border-bottom:1px solid var(--line)}
+td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
+tbody tr:hover{background:hsl(42 24% 89% / .6)}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:32px;height:32px;flex:none;border-radius:2px;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:600}
+.txt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:46ch}
+.badge{background:transparent;border:1px solid currentColor;border-radius:2px;font-size:12px;font-weight:600;padding:4px 6px}
+.badge option{color:var(--ink);background:var(--card)}
+.success{color:#1f4d3a}.warning{color:#8a5a06}.danger{color:#9b2226}.info{color:#2f4b63}.slate{color:#5f5e56}.violet{color:#a83c0b}
+.icp{display:inline-block;padding:2px 9px;border-radius:99px;font-weight:600;background:color-mix(in srgb,currentColor 10%,transparent)}
+
+.acts{display:flex;gap:4px}
+.acts button{background:none;border:0;border-radius:2px;padding:7px 8px;font-size:13px;color:var(--mute)}
+.acts button:hover{background:var(--soft);color:var(--ink)}
+.acts button[data-act=del]:hover{color:var(--danger)}
+.empty{border:1px solid var(--line);background:var(--card);padding:56px 20px;text-align:center}
+dialog{border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink);padding:24px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:0 16px 40px rgba(26,26,23,.14)}
+dialog::backdrop{background:rgba(26,26,23,.45)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.grid label{display:grid;gap:4px;font-size:12px;color:var(--mute);min-width:0;align-content:start}
+.grid .full{grid-column:1/-1}
+.grid input,.grid select,.grid textarea{width:100%;background:var(--bg);color:var(--ink)}
+.grid .check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink)}
+.grid .check input{width:18px;height:18px;accent-color:var(--primary)}
+.err{color:var(--danger);font-size:13px;margin-bottom:12px}
+.err:empty{display:none}
+.row{display:flex;justify-content:flex-end;gap:10px}
+
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:2px;font-size:14px;display:flex;gap:16px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:5;overflow-wrap:anywhere}
+#toast:empty{display:none}
+#toast button{background:none;border:0;padding:4px 0;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:860px){
+  .wrap{padding:0 16px}
+  header .wrap{display:block}
+  .brand{padding:14px 0 0}
+  nav{gap:22px}
+  main{padding-top:28px!important}
+  h1{font-size:2.15rem}
+  .figs{grid-template-columns:1fr 1fr}
+  .figs>div,.figs>div:first-child{padding:16px 12px}
+  .fig{font-size:2.25rem}
+  .split{grid-template-columns:1fr;gap:40px;margin-top:36px}
+  .bar{grid-template-columns:5rem 1fr 4.5rem;gap:10px;min-height:40px}
+
+  .tools input{max-width:none}
+  input,select,textarea{font-size:16px}
+  table,tbody{display:block;border:0;background:none}
+  thead{display:none}
+  tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;background:var(--card);border:1px solid var(--line);padding:14px;margin-bottom:12px}
+  td{padding:0;border:0;min-width:0}
+  td:first-child,td:last-child{grid-column:1/-1}
+  td:not(:first-child):not(:last-child)::before{content:attr(data-l);display:block;font:11px/1.6 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+  td:last-child{border-top:1px solid var(--line);padding-top:8px}
+  .badge{font-size:16px;padding:6px 8px;max-width:100%}
+  .acts button{padding:11px 14px;font-size:14px}
+  .acts button:first-child{margin-left:-14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+
+<body>
+<div class="banner"><div class="wrap">
+  <p>Demo by Saahil Kapoor. Made-up sample data, saved only in your browser.</p>
+  <a href="https://github.com/saahilkapoorr/gtm-funnel" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+  <button data-act="reset">Reset demo</button>
+</div></div>
+<header><div class="wrap">
+  <a class="brand" href="#/overview"><b>GTM Funnel</b><span class="eyebrow">Pipeline ledger</span></a>
+  <nav id="nav" aria-label="Main"></nav>
+</div></header>
+<main class="wrap" id="main"></main>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="wrap">This demo needs JavaScript turned on.</p></noscript>
+<script>
+'use strict';
+
+const KEY='gtm-funnel-demo-v1';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>Number.isFinite(+v)?+v:0;
+const sum=(a,f)=>a.reduce((t,x)=>t+num(f(x)),0);
+const pct=(a,b)=>b>0?+(a/b*100).toFixed(1):0;
+const money=n=>'$'+Math.round(num(n)).toLocaleString('en-US');
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const ago=d=>new Date(Date.now()-d*864e5).toISOString();
+const day=d=>{const t=new Date(Date.now()+d*864e5),z=n=>String(n).padStart(2,'0');return `${t.getFullYear()}-${z(t.getMonth()+1)}-${z(t.getDate())}`;};
+const fmt=s=>{if(!s)return 'Not set';const d=new Date(s.length===10?s+'T12:00':s);return isNaN(d)?'Not set':d.toLocaleDateString('en-US',{month:'short',day:'numeric'});};
+const LABEL={converted:'Won',linkedin:'LinkedIn',linkedin_dm:'LinkedIn DM',linkedin_outbound:'LinkedIn outbound',linkedin_profile_view:'LinkedIn profile view',x:'X'};
+const lab=v=>LABEL[v]||(s=>s.charAt(0).toUpperCase()+s.slice(1))(String(v??'').replace(/_/g,' '));
+const TONE={new:'slate',contacted:'info',replied:'warning',qualified:'violet',converted:'success',lost:'danger',pending:'slate',sent:'info',positive:'success',negative:'danger',draft:'slate',scheduled:'info',published:'success',active:'success',paused:'warning',completed:'violet'};
+const STAGES=['new','contacted','replied','qualified','converted','lost'];
+const SOURCES=['linkedin_profile_view','post_engagement','referral','cold_email','affiliate','ads','quiz'];
+
+
+/* ---------- Sample data: every person and company here is invented ---------- */
+function seed(){
+  const leads=[
+    ['Nadia Vossberg','Tindlewick Software','Head of Growth','qualified',91,'post_engagement','Wants a walkthrough with her ops lead.'],
+    ['Theo Marchetti-Lunn','Mossgate Freightworks','VP Sales','converted',88,'referral','Came in through a partner.'],
+    ['Priyanka Dellwood','Ovalune Analytics','RevOps Manager','replied',84,'cold_email','Asked how scoring works.'],
+    ['Caspian Orrery','Pebblorne Foods','Founder','contacted',72,'linkedin_profile_view',''],
+    ['Imogen Takeda-Rusk','Harrowpine Dental Group','Marketing Director','new',65,'quiz',''],
+    ['Jonah Brackwater','Quortle Robotics','Sales Lead','contacted',79,'post_engagement','Commented on the outbound post.'],
+    ['Selma Finchley-Oyelaran','Larkhollow Studios','COO','converted',93,'affiliate','Signed after a short pilot.'],
+    ['Rufus Quennell','Wexmarrow Insurance','SDR Manager','lost',48,'ads','No budget this year.'],
+    ['Mireille Sandoval-Pike','Fennimoor Supply','Head of Partnerships','qualified',86,'referral','Reviewing internally.'],
+    ['Oskar Thistlewood','Kestrivane Energy','Growth Marketer','new',70,'post_engagement',''],
+    ['Leocadia Brandt-Moss','Dunnover Learning','CEO','replied',77,'cold_email','Prefers a call next month.'],
+    ['Anselm Okoro-Vale','Yarrowbeck Hotels','Commercial Director','contacted',58,'cold_email',''],
+
+    ['Bettina Crowhurst','Saltmarrow Cycles','Owner','new',41,'ads',''],
+    ['Dashiell Imara','Glimmerton Legal','Operations Lead','new',82,'linkedin_profile_view','Viewed the profile twice.']
+  ].map((r,i)=>({id:i+1,name:r[0],email:r[0].split(' ')[0].toLowerCase()+'@'+r[1].split(' ')[0].toLowerCase()+'.example',company:r[1],title:r[2],linkedinUrl:'',stage:r[3],icpScore:r[4],source:r[5],notes:r[6],createdAt:ago(30-i*2)}));
+  const outreach=[
+    [1,'linkedin_dm','Hi Nadia, your comment on handoffs was spot on. Would a two-minute teardown of your signup flow be useful?','positive',1,9],
+    [2,'email','Hi Theo, a mutual contact said your team is rebuilding its pipeline review. Happy to share the template we use.','positive',0,20],
+    [3,'email','Hi Priyanka, saw you are hiring in RevOps. Curious how you decide which leads get a human touch.','replied',1,6],
+    [4,'connection_request','Hi Caspian, fellow snack enthusiast here. Would love to follow what you are building.','sent',0,4],
+    [6,'linkedin_dm','Hi Jonah, thanks for joining the outbound thread. What is your team testing this month?','sent',1,3],
+    [7,'email','Hi Selma, here is the pilot outline we talked about, trimmed to one page.','positive',0,16],
+    [8,'email','Hi Rufus, following up on the ledger demo you requested.','negative',0,12],
+    [9,'follow_up','Hi Mireille, checking whether the partner summary answered your question on revenue share.','positive',0,5],
+    [11,'email','Hi Leocadia, your course launch looked great. Is outbound part of the plan for spring?','replied',1,7],
+    [12,'email','Hi Anselm, quick idea for filling midweek rooms with corporate accounts.','sent',1,2],
+    [14,'linkedin_dm','Hi Dashiell, noticed you stopped by. Anything I can answer?','pending',1,0],
+    [10,'connection_request','Hi Oskar, enjoyed your notes on lifecycle email.','pending',0,0]
+
+  ].map((r,i)=>({id:101+i,leadId:r[0],type:r[1],messageContent:r[2],status:r[3],aiGenerated:!!r[4],sentAt:r[3]==='pending'?null:ago(r[5]),repliedAt:['replied','positive','negative'].includes(r[3])?ago(Math.max(0,r[5]-1)):null,createdAt:ago(r[5])}));
+  const posts=[
+    ['Most outbound fails before the first message. The list was wrong.','linkedin','published','awareness',-14,4200,118,34,12],
+    ['A five-line message template, and the one line people always cut.','linkedin','published','consideration',-8,2900,96,41,9],
+    ['How we score fit without a spreadsheet war.','newsletter','published','consideration',-5,1150,38,7,5],
+    ['Teardown: a signup page that asks for eleven things.','x','scheduled','awareness',2,0,0,0,0],
+    ['Walkthrough of the pipeline ledger, start to finish.','linkedin','scheduled','conversion',5,0,0,0,0],
+    ['What a warm reply actually looks like.','linkedin','draft','consideration',null,0,0,0,0]
+  ].map((r,i)=>({id:201+i,content:r[0],platform:r[1],status:r[2],funnelStage:r[3],scheduledAt:r[4]===null?'':day(r[4]),views:r[5],likes:r[6],comments:r[7],shares:r[8]}));
+  const campaigns=[
+    ['Post engagers, warm DMs','linkedin_outbound','active',-21,14,140,46,6,400,210],
+    ['RevOps cold email, wave two','cold_email','active',-10,20,220,31,3,600,265],
+    ['Fit quiz retargeting','ads','paused',-35,-2,90,8,1,900,520],
+    ['Partner intro sprint','referral','completed',-60,-25,48,22,5,150,140],
+    ['Spring founder series','content','draft',25,55,0,0,0,500,0]
+  ].map((r,i)=>({id:301+i,name:r[0],type:r[1],status:r[2],startDate:day(r[3]),endDate:day(r[4]),totalSent:r[5],replies:r[6],conversions:r[7],budget:r[8],spend:r[9]}));
+
+  const partners=[
+    ['Odalys Fernhollow','ODALYS20',20,'active',9,6400,true],
+    ['Bram Whitlocke-Asari','BRAM15',15,'active',5,3850,false],
+    ['Juniper Castellane','JUNIPER25',25,'active',7,5200,true],
+    ['Tobias Marrowgate','TOBIAS20',20,'pending',0,0,false],
+    ['Henrike Solbakken-Dray','HENRIKE10',10,'paused',2,900,false]
+  ].map((r,i)=>({id:401+i,name:r[0],email:r[0].split(' ')[0].toLowerCase()+'@partners.example',referralCode:r[1],revenueShare:r[2],status:r[3],referrals:r[4],totalEarned:r[5],lifetimePayout:r[6]}));
+  const activities=[['Message sent to Anselm Okoro-Vale',2],['Jonah Brackwater moved to Contacted',3],['Published "How we score fit without a spreadsheet war."',5],['Mireille Sandoval-Pike moved to Qualified',5],['Priyanka Dellwood moved to Replied',6],['Nadia Vossberg moved to Qualified',8],['Rufus Quennell moved to Lost',11],['Selma Finchley-Oyelaran moved to Won',12]].map(a=>({text:a[0],at:ago(a[1])}));
+  return {seq:1000,leads,outreach,posts,campaigns,partners,activities};
+}
+
+/* ---------- State ---------- */
+function load(){
+  try{
+    const d=JSON.parse(localStorage.getItem(KEY));
+    if(d&&num(d.seq)&&['leads','outreach','posts','campaigns','partners','activities'].every(k=>Array.isArray(d[k])))return d;
+
+  }catch(e){}
+  return seed();
+}
+let S=load(),undo=null,timer,editing=null;
+const ui={};
+function commit(msg,snap=null){
+  let note='';
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){note=' (browser storage is off, so this will not survive a reload)';}
+  undo=snap;render();
+  $('#toast').innerHTML=`<span>${esc(msg+note)}</span>${snap?'<button data-act="undo">Undo</button>':''}`;
+  clearTimeout(timer);timer=setTimeout(()=>{$('#toast').innerHTML='';undo=null;},snap?8000:3000);
+}
+const log=text=>{S.activities.unshift({text,at:new Date().toISOString()});S.activities.length=Math.min(S.activities.length,40);};
+const leadOf=o=>S.leads.find(l=>l.id===o.leadId);
+const eng=p=>pct(num(p.likes)+num(p.comments)+num(p.shares),num(p.views));
+const share=a=>num(a.totalEarned)*num(a.revenueShare)/100;
+
+const isSent=o=>o.status!=='pending',isReply=o=>['replied','positive','negative'].includes(o.status);
+const count=(k,f)=>S[k].filter(f).length;
+const clip=s=>s.length>48?s.slice(0,48).trimEnd()+'...':s;
+
+/* ---------- Page definitions ---------- */
+const F=(k,l,t='text',x={})=>({k,l,t,...x});
+const two=(a,b)=>`<div>${esc(a)}</div><div class="small">${esc(b)}</div>`;
+function person(r,line2,line3){
+  const c=['#292524','#134e3a','#9a3412','#0c4a6e','#92400e'][(r.name.charCodeAt(0)||0)%5];
+  const ini=r.name.split(' ').filter(Boolean).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  const link=/^https?:\/\//i.test(r.linkedinUrl||'')?` <a class="small" href="${esc(r.linkedinUrl)}" target="_blank" rel="noopener noreferrer">Profile</a>`:'';
+  return `<div class="who"><span class="av" aria-hidden="true" style="background:${c}">${esc(ini)}</span><div><b>${esc(r.name)}</b>${link}<div class="small">${esc(line2)}</div><div class="small">${esc(line3)}</div></div></div>`;
+}
+const E={
+  leads:{title:'Leads',one:'lead',key:'stage',opts:STAGES,eyebrow:'Who is in play',
+    name:r=>r.name,hay:r=>[r.name,r.company,r.email,r.title],
+
+    fields:()=>[F('name','Name','text',{req:1}),F('email','Email','email',{req:1}),F('company','Company','text',{req:1}),F('title','Title'),
+      F('linkedinUrl','LinkedIn URL','url',{full:1,ph:'https://...'}),F('stage','Stage','select',{o:STAGES}),F('icpScore','ICP score (0 to 100)','number',{max:100,d:50}),
+      F('source','Source','select',{o:SOURCES,d:'post_engagement',full:1}),F('notes','Notes','textarea',{full:1})],
+    stats:()=>[['Leads',S.leads.length,'All stages'],['Fit the ICP',count('leads',l=>l.icpScore>=70),'Score of 70 or more'],['Won',count('leads',l=>l.stage==='converted'),`${pct(count('leads',l=>l.stage==='converted'),S.leads.length)}% of all leads`],['Still open',count('leads',l=>!['converted','lost'].includes(l.stage)),'Not yet won or lost']],
+    cols:[['Lead',r=>person(r,r.email,r.company)],['Title',r=>esc(r.title)||'<span class="small">None</span>'],['Stage',null],
+      ['ICP',r=>`<span class="icp ${r.icpScore>=80?'success':r.icpScore>=60?'warning':'danger'}">${esc(r.icpScore)}</span>`],['Source',r=>`<span class="small">${esc(lab(r.source))}</span>`]]},
+  outreach:{title:'Outreach',one:'message',key:'status',opts:['pending','sent','replied','positive','negative'],eyebrow:'What we said',
+    name:r=>'Message to '+(leadOf(r)?.name||'removed lead'),hay:r=>[leadOf(r)?.name,leadOf(r)?.company,r.messageContent],
+    fields:()=>[F('leadId','Lead','select',{req:1,num:1,full:1,o:S.leads.map(l=>[l.id,`${l.name}, ${l.company}`])}),F('type','Type','select',{o:['linkedin_dm','connection_request','email','follow_up']}),
+      F('status','Status','select',{o:E.outreach.opts}),F('messageContent','Message','textarea',{req:1,full:1}),F('aiGenerated','Drafted with AI','checkbox',{full:1})],
+    stats:()=>{const s=count('outreach',isSent),r=count('outreach',isReply);return [['Sent',s,`${S.outreach.length-s} waiting to go`],['Replies',r,'Any answer at all'],['Reply rate',pct(r,s)+'%','Target 30%'],['Positive',count('outreach',o=>o.status==='positive'),'Warm replies']];},
+    cols:[['Message',r=>`<b>${esc(leadOf(r)?.name||'Removed lead')}</b><div class="txt">${esc(r.messageContent)}</div>`],['Type',r=>two(lab(r.type),r.aiGenerated?'AI draft':'Hand written')],['Status',null],['Sent',r=>`<span class="mono">${esc(r.sentAt?fmt(r.sentAt):'Not yet')}</span>`]]},
+  content:{store:'posts',title:'Content',one:'post',key:'status',opts:['draft','scheduled','published'],eyebrow:'What we published',
+    name:r=>`"${clip(r.content)}"`,hay:r=>[r.content,lab(r.platform),r.funnelStage],
+    fields:()=>[F('content','Post','textarea',{req:1,full:1}),F('platform','Platform','select',{o:['linkedin','x','newsletter']}),F('funnelStage','Funnel stage','select',{o:['awareness','consideration','conversion']}),
+      F('status','Status','select',{o:E.content.opts}),F('scheduledAt','Date','date'),F('views','Views','number'),F('likes','Likes','number'),F('comments','Comments','number'),F('shares','Shares','number')],
+
+    check:v=>v.status==='scheduled'&&!v.scheduledAt?'Pick a date for a scheduled post.':'',
+    stats:()=>{const p=S.posts.filter(x=>x.status==='published');return [['Published',p.length,`${count('posts',x=>x.status==='draft')} in draft`],['Scheduled',count('posts',x=>x.status==='scheduled'),'Ready to go'],['Views',sum(p,x=>x.views).toLocaleString('en-US'),'Published posts'],['Engagement',(p.length?sum(p,eng)/p.length:0).toFixed(1)+'%','Average per post']];},
+    cols:[['Post',r=>`<div class="txt">${esc(r.content)}</div>`],['Where',r=>two(lab(r.platform),lab(r.funnelStage))],['Status',null],['Date',r=>`<span class="mono">${esc(fmt(r.scheduledAt))}</span>`],['Views',r=>`<span class="mono">${num(r.views).toLocaleString('en-US')}</span>`],['Engagement',r=>`<span class="mono">${eng(r)}%</span>`]]},
+  campaigns:{title:'Campaigns',one:'campaign',key:'status',opts:['draft','active','paused','completed'],eyebrow:'Where effort goes',
+    name:r=>r.name,hay:r=>[r.name,lab(r.type)],
+    fields:()=>[F('name','Name','text',{req:1,full:1}),F('type','Type','select',{o:['linkedin_outbound','cold_email','ads','referral','content']}),F('status','Status','select',{o:E.campaigns.opts}),
+      F('startDate','Start','date'),F('endDate','End','date'),F('totalSent','Sent','number'),F('replies','Replies','number'),F('conversions','Conversions','number'),F('budget','Budget ($)','number',{step:'any'}),F('spend','Spend ($)','number',{step:'any'})],
+    check:v=>v.replies>v.totalSent?'Replies cannot be higher than the number sent.':v.conversions>v.totalSent?'Conversions cannot be higher than the number sent.':v.startDate&&v.endDate&&v.endDate<v.startDate?'The end date is before the start date.':'',
+    stats:()=>{const c=S.campaigns,s=sum(c,x=>x.totalSent);return [['Active',count('campaigns',x=>x.status==='active'),`${c.length} in total`],['Reply rate',pct(sum(c,x=>x.replies),s)+'%',`${s.toLocaleString('en-US')} sent`],['Conversions',sum(c,x=>x.conversions),'Across all campaigns'],['Spend',money(sum(c,x=>x.spend)),`of ${money(sum(c,x=>x.budget))} budget`]];},
+    cols:[['Campaign',r=>`<b>${esc(r.name)}</b><div class="small">${esc(lab(r.type))}</div>`],['Dates',r=>`<span class="mono">${esc(fmt(r.startDate))} to ${esc(fmt(r.endDate))}</span>`],['Status',null],['Sent',r=>`<span class="mono">${num(r.totalSent)}</span>`],['Replies',r=>two(num(r.replies),pct(r.replies,r.totalSent)+'%')],['Won',r=>two(num(r.conversions),pct(r.conversions,r.totalSent)+'%')],['Spend',r=>two(money(r.spend),'of '+money(r.budget))]]},
+  partners:{title:'Partners',one:'partner',key:'status',opts:['pending','active','paused'],eyebrow:'Who sends us business',
+    name:r=>r.name,hay:r=>[r.name,r.email,r.referralCode],
+    fields:()=>[F('name','Name','text',{req:1}),F('email','Email','email',{req:1}),F('referralCode','Referral code','text',{req:1}),F('status','Status','select',{o:E.partners.opts}),
+      F('revenueShare','Revenue share (%)','number',{max:100,d:20,step:'any'}),F('referrals','Referrals','number'),F('totalEarned','Revenue brought in ($)','number',{step:'any',full:1}),F('lifetimePayout','Lifetime payout','checkbox',{full:1})],
+    stats:()=>[['Active',count('partners',x=>x.status==='active'),`${S.partners.length} in total`],['Referrals',sum(S.partners,x=>x.referrals),'All partners'],['Revenue',money(sum(S.partners,x=>x.totalEarned)),'Brought in'],['Paid as share',money(sum(S.partners,share)),'From each share rate']],
+    cols:[['Partner',r=>person(r,r.email,'')],['Code',r=>`<span class="mono">${esc(r.referralCode)}</span>`],['Status',null],['Referrals',r=>`<span class="mono">${num(r.referrals)}</span>`],['Revenue',r=>`<span class="mono">${money(r.totalEarned)}</span>`],['Share',r=>two(money(share(r)),`${num(r.revenueShare)}%${r.lifetimePayout?', lifetime':''}`)]]}
+
+};
+const rowsOf=p=>S[E[p].store||p];
+const setRows=(p,a)=>{S[E[p].store||p]=a;};
+
+/* ---------- Rendering ---------- */
+const page=()=>{const h=location.hash.replace(/^#\/?/,'');return Object.hasOwn(E,h)?h:'overview';};
+const figs=a=>`<section class="figs">${a.map(f=>`<div><p class="eyebrow">${esc(f[0])}</p><p class="fig">${esc(f[1])}</p><p class="small">${esc(f[2])}</p></div>`).join('')}</section>`;
+function overview(){
+  const sent=count('outreach',isSent),pos=count('outreach',o=>o.status==='positive'),n=S.leads.length;
+  const c=STAGES.map(s=>count('leads',l=>l.stage===s)),max=Math.max(1,...c);
+  return `<p class="eyebrow">Overview</p><h1 style="margin-top:8px;max-width:42rem">${plural(n,'lead')} in play, ${pos} warm ${pos===1?'reply':'replies'}.</h1>
+  ${figs([['Leads',n,`${count('leads',l=>l.icpScore>=70)} fit the ICP`],['Messages sent',sent,`${pos} positive`],['Reply rate',pct(count('outreach',isReply),sent)+'%','Target 30%'],['Partner revenue','$'+(sum(S.partners,x=>x.totalEarned)/1000).toFixed(1)+'k',money(sum(S.partners,share))+' paid as share']])}
+  <div class="split"><section><h2>The funnel</h2><p class="sub">Leads at each stage right now. Pick a stage to see who is in it.</p><div class="bars">
+  ${STAGES.map((s,i)=>`<button class="bar" data-act="stage" data-id="${s}"><span>${lab(s)}</span><span><i class="${s}" style="width:${Math.max(2,c[i]/max*100)}%"></i></span><span class="mono">${c[i]} <span class="small">${Math.round(pct(c[i],n))}%</span></span></button>`).join('')}
+  </div></section><section><h2>Latest</h2><p class="sub">What moved recently</p><ol class="latest">
+  ${S.activities.slice(0,8).map(a=>`<li><span class="mono">${esc(fmt(a.at))}</span><span>${esc(a.text)}</span></li>`).join('')||'<li><span></span><span>Nothing yet.</span></li>'}</ol></section></div>`;
+
+}
+function listPage(p){
+  const e=E[p],u=ui[p]??={q:'',f:'all'};
+  return `<div class="head"><div><p class="eyebrow">${e.eyebrow}</p><h1 style="margin-top:8px">${e.title}</h1></div><button class="btn" data-act="add">Add ${e.one}</button></div>
+  ${figs(e.stats())}
+  <div class="tools"><input type="search" id="q" aria-label="Search ${e.title}" placeholder="Search" value="${esc(u.q)}">
+  <select id="f" aria-label="Filter by ${e.key}"><option value="all">All ${e.key==='stage'?'stages':'statuses'}</option>${options(e.opts,u.f)}</select></div><div id="rows"></div>`;
+}
+const options=(o,sel)=>o.map(x=>{const [v,l]=Array.isArray(x)?x:[x,lab(x)];return `<option value="${esc(v)}"${String(v)===String(sel)?' selected':''}>${esc(l)}</option>`;}).join('');
+function drawRows(p){
+  const e=E[p],u=ui[p],q=u.q.trim().toLowerCase();
+  const list=rowsOf(p).filter(r=>(u.f==='all'||r[e.key]===u.f)&&(!q||e.hay(r).join(' ').toLowerCase().includes(q)));
+  const move=r=>`<select class="badge ${TONE[r[e.key]]||'slate'}" data-move="${esc(r.id)}" aria-label="Change ${e.key} for ${esc(e.name(r))}">${options(e.opts,r[e.key])}</select>`;
+  $('#rows').innerHTML=list.length?`<table><thead><tr>${e.cols.map(c=>`<th scope="col">${c[0]}</th>`).join('')}<th scope="col"><span class="sr">Actions</span></th></tr></thead><tbody>${list.map(r=>
+    `<tr>${e.cols.map(c=>`<td data-l="${c[0]}">${c[1]?c[1](r):move(r)}</td>`).join('')}<td><div class="acts"><button data-act="edit" data-id="${esc(r.id)}" aria-label="Edit ${esc(e.name(r))}">Edit</button><button data-act="del" data-id="${esc(r.id)}" aria-label="Delete ${esc(e.name(r))}">Delete</button></div></td></tr>`).join('')}</tbody></table>
+    <p class="small" style="margin-top:10px">Showing ${list.length} of ${plural(rowsOf(p).length,e.one)}</p>`
+
+    :`<div class="empty"><p>${rowsOf(p).length?'Nothing matches that search or filter.':`No ${e.one}s yet.`}</p><p class="sub">${rowsOf(p).length?'Try a different word, or show everything.':`Use the Add ${e.one} button to start.`}</p></div>`;
+}
+function render(){
+  const p=page(),m=$('#main');
+  $('#nav').innerHTML=['overview',...Object.keys(E)].map(k=>`<a href="#/${k}"${k===p?' aria-current="page"':''}>${k==='overview'?'Overview':E[k].title}</a>`).join('');
+  m.innerHTML=p==='overview'?overview():listPage(p);
+  if(p!=='overview')drawRows(p);
+  document.title=`${p==='overview'?'Overview':E[p].title} | GTM Funnel demo`;
+  const a=$('#nav [aria-current]');
+  $('#nav').scrollLeft=a.offsetLeft-$('#nav').offsetLeft-60;
+}
+function go(){
+  if($('#dlg').open)$('#dlg').close();
+  render();scrollTo(0,0);
+  const m=$('#main');m.classList.remove('rise');void m.offsetWidth;m.classList.add('rise');
+}
+
+
+/* ---------- Add and edit form ---------- */
+function openForm(p,row){
+  const e=E[p];editing={p,id:row?row.id:null};
+  const field=f=>{
+    const v=row?row[f.k]:f.d??(f.t==='number'?0:''),a=`name="${f.k}"${f.req?' required':''}`;
+    if(f.t==='checkbox')return `<label class="check full"><input type="checkbox" ${a}${v?' checked':''}>${f.l}</label>`;
+    const c=f.t==='select'?`<select ${a}>${f.o.length?options(f.o,v):'<option value="">Add a lead first</option>'}</select>`
+      :f.t==='textarea'?`<textarea rows="3" maxlength="1000" ${a}>${esc(v)}</textarea>`
+      :f.t==='number'?`<input type="number" inputmode="decimal" min="0" max="${f.max??1e9}" step="${f.step||1}" required ${a} value="${esc(v)}">`
+      :`<input type="${f.t}" maxlength="200" ${a} value="${esc(v)}"${f.ph?` placeholder="${f.ph}"`:''}${f.t==='url'?' pattern="https?://.+" title="Start with https://"':''}>`;
+    return `<label class="${f.full?'full':''}">${f.l}${c}</label>`;
+  };
+  $('#dlg').innerHTML=`<form><h2 id="dlgT">${row?'Edit':'Add'} ${e.one}</h2><div class="grid">${e.fields().map(field).join('')}</div>
+    <p class="err" role="alert"></p><div class="row"><button type="button" class="btn ghost" data-act="close">Cancel</button><button class="btn">${row?'Save changes':'Add '+e.one}</button></div></form>`;
+  $('#dlg').showModal();
+
+}
+function stamp(p,r){
+  if(p==='outreach'){
+    r.sentAt=isSent(r)?r.sentAt||new Date().toISOString():null;
+    r.repliedAt=isReply(r)?r.repliedAt||new Date().toISOString():null;
+  }
+  if(p==='content'&&r.status==='published'&&!r.scheduledAt)r.scheduledAt=day(0);
+}
+$('#dlg').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const {p,id}=editing,e=E[p],fd=new FormData(ev.target),v={};
+  let bad='';
+  e.fields().forEach(f=>{
+    const raw=fd.get(f.k);
+    v[f.k]=f.t==='number'?Math.min(f.max??1e9,Math.max(0,num(raw))):f.t==='checkbox'?raw!==null:f.num?num(raw):String(raw??'').trim();
+    if(f.req&&!v[f.k])bad=bad||`${f.l} is needed.`;
+
+  });
+  bad=bad||(e.check?e.check(v):'');
+  if(bad){$('#dlg .err').textContent=bad;return;}
+  let r=rowsOf(p).find(x=>x.id===id),msg;
+  if(r){
+    const moved=r[e.key]!==v[e.key];
+    Object.assign(r,v);msg=moved?`${e.name(r)} moved to ${lab(r[e.key])}`:`${e.name(r)} updated`;
+  }else{
+    r={id:++S.seq,createdAt:new Date().toISOString(),...v};
+    rowsOf(p).unshift(r);msg=`${e.name(r)} added`;
+    ui[p]={q:'',f:'all'};
+  }
+  stamp(p,r);log(msg);$('#dlg').close();commit(msg);
+});
+
+/* ---------- Events ---------- */
+
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-act]');if(!b)return;
+  const act=b.dataset.act,p=page(),row=E[p]&&rowsOf(p).find(r=>String(r.id)===b.dataset.id);
+  if(act==='add')openForm(p);
+  else if(act==='edit'&&row)openForm(p,row);
+  else if(act==='close')$('#dlg').close();
+  else if(act==='stage'){ui.leads={q:'',f:b.dataset.id};location.hash='#/leads';}
+  else if(act==='undo'&&undo){S=JSON.parse(undo);commit('Put back');}
+  else if(act==='reset'){const snap=JSON.stringify(S);S=seed();Object.keys(ui).forEach(k=>delete ui[k]);commit('Demo reset to the sample data',snap);}
+  else if(act==='del'&&row){
+    const snap=JSON.stringify(S);let msg=`${E[p].name(row)} removed`;
+    setRows(p,rowsOf(p).filter(r=>r!==row));
+    if(p==='leads'){
+      const n=count('outreach',o=>o.leadId===row.id);
+      S.outreach=S.outreach.filter(o=>o.leadId!==row.id);
+      if(n)msg+=`, along with ${plural(n,'message')}`;
+
+    }
+    log(msg);commit(msg,snap);
+  }
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target,p=page();
+  if(t.id==='f'){ui[p].f=t.value;drawRows(p);}
+  else if(t.dataset.move){
+    const id=t.dataset.move,r=rowsOf(p).find(x=>String(x.id)===id);if(!r)return;
+    r[E[p].key]=t.value;stamp(p,r);
+    const msg=`${E[p].name(r)} moved to ${lab(t.value)}`;
+    log(msg);commit(msg);
+    [...document.querySelectorAll('[data-move]')].find(x=>x.dataset.move===id)?.focus({preventScroll:true});
+  }
+});
+document.addEventListener('input',ev=>{if(ev.target.id==='q'){const p=page();ui[p].q=ev.target.value;drawRows(p);}});
+
+window.addEventListener('hashchange',go);
+go();
+</script>
+</body>
+</html>
