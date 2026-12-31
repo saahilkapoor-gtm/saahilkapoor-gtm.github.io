@@ -135,6 +135,19 @@ dl.sum dt{font-weight:600}dl.sum dd{white-space:pre-line}
 .letter .body{padding:18px 20px 20px;white-space:pre-wrap;font-size:15px;line-height:1.6}
 mark{background:var(--acc-soft);color:var(--acc);padding:1px 3px;border-radius:3px}
 
+/* Search strings and pre-send check */
+.goal{margin-top:72px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:18px;font-weight:500}
+.strs>li{align-items:flex-start}
+.strs>li>div{flex:1}
+.str{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}
+.flags section+section{margin-top:40px}
+.flags h2{overflow-wrap:anywhere}
+.flag{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:4px 24px;padding:14px 0;border-top:1px solid var(--line);font-size:15px}
+.flag b{font-weight:600}.flag.soft b{font-weight:400;color:var(--mid)}
+.flag p{overflow-wrap:anywhere;max-width:64ch}
+.flag div{display:flex;flex-direction:column;align-items:flex-end}.flag .link{padding:2px 0;text-align:right}
+.sumup{font-size:18px;margin-bottom:40px;max-width:60ch}
+
 /* Run */
 .doc{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:56px;align-items:start}
 .toc{order:2;position:sticky;top:32px;list-style:none;border-left:1px solid var(--line);padding-left:16px}
@@ -193,6 +206,8 @@ dialog h2{margin-bottom:8px}dialog .actions{margin-top:24px;justify-content:flex
   .list>li.stackm{flex-direction:column;align-items:flex-start;gap:12px}
   .touch{grid-template-columns:minmax(0,1fr);gap:8px}.touch .when{padding:0}.touch .when b{display:inline;margin-right:8px}.touch .when br{display:none}
   .pick label{grid-template-columns:18px minmax(0,1fr) auto}.pick label .hidem{display:none}
+  .goal{margin-top:48px;font-size:16px}
+  .flag{grid-template-columns:minmax(0,1fr)}.flag div{flex-direction:row;flex-wrap:wrap;gap:0 24px}.flag .link{padding:6px 0;text-align:left}
   .fun .r{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.fun .bar{grid-row:2;grid-column:1/-1}
   table.resp thead{display:none}table.resp,table.resp tbody,table.resp tr,table.resp td{display:block}
   table.resp{border-top:1px solid var(--line)}
@@ -280,6 +295,8 @@ const COLS = [
   ['region','State or region',['state','state region','billing state province','billing state','region','location','province','territory','city','country region','country']],
   ['signal','Buying signal',['buying signal','signal','trigger','buying trigger','reason to buy','event','recent news']],
   ['signalDate','Signal date',['signal date','trigger date','date of signal','event date']],
+  /* A bare "Source" column is left unmatched: in CRM exports it usually means lead source. */
+  ['source','Where you saw the signal',['where you saw the signal','signal source','fact source','source link','source url']],
   ['renewal','Renewal date',['renewal date','renewal','policy renewal','policy renewal date','renews','expiration date','expiry date','contract end date','contract end']],
   ['tool','Current tool or provider',['current tool','current tool or provider','tool','current provider','provider','current carrier','carrier','incumbent','current software','technology']],
   ['owner','Account owner',['account owner','owner','company owner','contact owner','rep','sales rep','assigned to']],
@@ -365,13 +382,13 @@ const WEIGHTS = {industry:20, size:20, region:10, role:15, timing:25, contact:10
 const blank = () => ({
   company:{name:'', industry:'', site:''},
   offer:{product:'', what:'', problem:'', outcome:'', proof:'', ask:'a 15 minute call'},
-  icp:{industries:'', min:'', max:'', regions:'', strict:false, roles:'', triggers:'', exclude:'', window:'', w:{...WEIGHTS}},
+  icp:{industries:'', min:'', max:'', regions:'', strict:false, roles:'', triggers:'', exclude:'', keywords:'', window:'', w:{...WEIGHTS}},
   team:[{name:'', role:'', email:''}],
   channels:{email:true, linkedin:true, phone:true},
   optout:"If you'd rather not hear from me, reply and I'll stop.", reviewer:'',
   accounts:[], funnel:{period:'30', stages:[]}, runs:[], edits:{}, done:false
 });
-const ACCT = ['company','industry','employees','region','signal','signalDate','renewal','tool','owner','notes'];
+const ACCT = ['company','industry','employees','region','signal','signalDate','source','renewal','tool','owner','notes'];
 const newAccount = (v = {}) => ({id:uid(), ...Object.fromEntries(ACCT.map(k => [k, ''])), include:false, contacts:[], ...v});
 
 /* Rebuilds a workspace from saved or imported JSON, keeping only the shape the app expects. */
@@ -383,7 +400,7 @@ function clean(raw) {
   w.team = arr(raw.team).map(m => ({name:str(m.name), role:str(m.role), email:str(m.email)}));
   w.accounts = arr(raw.accounts).map(a => { const x = newAccount(); if (a.id) x.id = str(a.id); ACCT.forEach(k => x[k] = str(a[k])); ['signalDate','renewal'].forEach(k => x[k] = readDate(x[k]) || ''); x.include = a.include === true; x.contacts = arr(a.contacts).map(c => ({name:str(c.name), title:str(c.title), email:str(c.email)})); return x; }).filter(a => a.company);
   w.funnel = {period:str(raw.funnel && raw.funnel.period) || '30', stages:arr(raw.funnel && raw.funnel.stages).map(s => ({name:str(s.name), n:str(s.n), prev:str(s.prev)}))};
-  w.runs = arr(raw.runs).filter(r => r.id && pb(r.pb) && Array.isArray(r.sections) && r.sections.every(s => s && Array.isArray(s.blocks)) && r.brief && r.brief.offer && r.brief.icp && r.opts).map(r => ({...r, id:str(r.id), name:str(r.name), drafts:arr(r.drafts).filter(d => Array.isArray(d.touches))}));
+  w.runs = arr(raw.runs).filter(r => r.id && pb(r.pb) && Array.isArray(r.sections) && r.sections.every(s => s && Array.isArray(s.blocks)) && r.brief && r.brief.offer && r.brief.icp && r.opts).map(r => ({...r, id:str(r.id), name:str(r.name), drafts:arr(r.drafts).filter(d => Array.isArray(d.touches)), checked:Object.fromEntries(Object.entries(r.checked || {}).filter(x => x[1] === true))}));
   if (raw.edits && typeof raw.edits === 'object') for (const p of PLAYBOOKS) { const e = raw.edits[p.id]; if (!e) continue; w.edits[p.id] = {}; if (typeof e.prompt === 'string') w.edits[p.id].prompt = e.prompt; if (p.touches && Array.isArray(e.touches) && e.touches.length === 5) w.edits[p.id].touches = e.touches.map(t => ({day:Math.max(1, +t.day || 1), ch:CH[t.ch] ? t.ch : 'email', subject:str(t.subject), body:str(t.body)})); }
   return w;
 }
@@ -466,7 +483,7 @@ function fill(text, v) {
   return text.split('\n').filter(l => ![...l.matchAll(/\{(\w+)\}/g)].some(m => FIELDS[m[1]] === '' && !v[m[1]])).join('\n')
     .replace(/\{(\w+)\}/g, (m, k) => v[k] || FIELDS[k] || m).replace(/\n{3,}/g, '\n\n').trim();
 }
-const BLANKS = /\[[^\]\n]+\]|\{\w+\}/g;
+const BLANKS = /\[[^\]\n]+\]|\{\{[^}\n]*\}\}|\{\w+\}|_{3,}|\b(?:TBD|XXX)\b/g;
 /* If a channel is switched off in Setup, its touches move to one that is on. */
 function channelFor(ch) { const c = W.channels; return c[ch] ? ch : ['email','linkedin','phone'].find(k => c[k]) || 'email'; }
 const NOCALL = 'Hi {first_name},\n\nOne question: how do you handle {problem} at {company} today?\n\nA one-line answer is plenty. If it isn\'t yours to answer, who should I ask?' + SIGN;
@@ -485,6 +502,107 @@ function draftFor(p, brief, a, sender, start) {
   });
   return {id:uid(), acct:a ? a.id : '', company:a ? a.company : '', contact:c ? c.name : '', title:c ? c.title : '', email:c ? c.email : '', sender:sender ? sender.name : '', ok:false, touches:list};
 }
+
+/* ==================== Search strings, built from the ideal customer ==================== */
+const quote = t => /^[\w#+.]+$/.test(t) ? t : `"${t.replace(/"/g, '')}"`;
+const orQuote = a => a.map(quote).join(' OR '), orJoin = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' or ' + a[a.length - 1];
+const TOOLS = {nav:'Sales Navigator', apollo:'Apollo', clay:'Clay'};
+const BANDS = [[1, 10], [11, 50], [51, 200], [201, 500], [501, 1000], [1001, 5000], [5001, 10000], [10001, Infinity]];
+/* Each row is [filter name, text to copy, note]. A row with no text says what is missing instead. */
+function searches(tool, i) {
+  const roles = lines(i.roles), inds = lines(i.industries), out = lines(i.exclude), regs = lines(i.regions), kws = lines(i.keywords).length ? lines(i.keywords) : inds;
+  const sz = range(i), low = sz.replace(/^Up/, 'up'), lo = +i.min || 0, hi = +i.max || Infinity, span = sz && `${lo || 1} to ${hi === Infinity ? 'no maximum' : hi}`;
+  const ops = t => { const n = (t.match(/\b(?:AND|OR|NOT)\b/g) || []).length; return n > 15 ? ` This has ${n} operators. Long strings can fail, so split it if you see an error past about 15.` : ''; };
+  const titles = orQuote(roles), kw = [kws.length && `(${orQuote(kws)})`, out.length && `NOT (${orQuote(out)})`].filter(Boolean).join(' ');
+  if (tool === 'nav') {
+    const bands = BANDS.filter(b => sz && b[1] >= lo && b[0] <= hi).map(b => b[1] === Infinity ? '10,001+' : b[0].toLocaleString('en-US') + '-' + b[1].toLocaleString('en-US'));
+    return [['Current job title', titles, 'Paste into the title filter in a lead search.' + ops(titles)], ['Keywords', kw, 'Paste into the main keyword box.' + ops(kw)], ['Company headcount', bands.join(', '), `Tick these bands. They cover ${low}, and may run a little wider.`],
+      ['Industry', inds.join(', '), 'This one is a dropdown. Pick the closest LinkedIn category instead of pasting.'], ['Geography', regs.join(', '), 'Add these one at a time.']];
+  }
+  if (tool === 'apollo') return [['Job titles', titles, 'Switch the filter to its Boolean option first.' + ops(titles)], ['Company keywords', kws.join(', '), 'Add under industry and keywords, one at a time.'], ['# of employees', span, 'Use a custom range.'], ['Location', regs.join(', '), 'Add these one at a time.'],
+    ...(out.length ? [['Keywords to exclude', out.join(', '), 'Add to the exclude side of the keyword filter.']] : [])];
+  return [['Describe your search', roles.length && inds.length ? `Find people with the title ${orJoin(roles)} at companies in ${orJoin(inds)}${sz ? ' with ' + low : ''}${regs.length ? ', located in ' + orJoin(regs) : ''}.${out.length ? ` Leave out companies that mention ${orJoin(out)}.` : ''}` : '', 'Use this if your workspace has the plain-language search.'],
+    ['Job title', roles.join('\n'), 'In Find People, one per line. Set the match to "is similar to".'], ['Company description keywords', kws.join('\n'), 'Often a closer match than industry categories, which are broad.'], ['Company size', span, 'Pick the size options that cover this.'], ['Location', regs.join('\n'), 'One per line.'],
+    ...(out.length ? [['Description keywords to exclude', out.join('\n'), 'One per line.']] : [])];
+}
+
+/* ==================== Pre-send check: fixed rules, run on the messages as they stand now ==================== */
+const CLAIMS = [/\bguarantee\w*/i, /\bbest\b(?=\s+\w)(?!\s+(?:regards|wishes|person|way|time))/i, /#\s?1\b|\bnumber one\b/i, /\b(?:industry|market)[- ]leading\b|\bleading (?:provider|platform|tool)\b/i, /\bproven\b/i, /\brisk[- ]free\b/i, /\b(?:compliant|certified|accredited)\b/i, /\bROI\b/i, /\btrusted by\b|\bour (?:customers|clients)\b|\b(?:customers|clients) like\b/i, /\d+(?:\.\d+)?\s?(?:%|percent\b|x\b|times\b)/i, /[$€£]\s?\d/, /\b(?:double|triple|halve|cut|save)s?\b[^.]*\d/i];
+/* Extra words to watch, by the industries named in setup. */
+const GUARDS = [[/insur/i, /\b(?:coverage|premiums?|lower rates|saved? money|saves money|eligib\w+)\b/i], [/\bbank|credit union/i, /\b(?:FDIC|NCUA|regulator\w*|audit[- ]proof|secure)\b/i], [/clinic|health|medical|therapy/i, /\b(?:HIPAA|clinical\w*|patient outcomes?|cures?)\b/i],
+  [/software|saas/i, /\b(?:seamless|integrates with everything|SOC ?2)\b/i], [/consult|accounting|professional services/i, /\b(?:billable|double your)\b/i], [/manufactur|fabricat/i, /\b(?:zero downtime|ISO ?\d+|zero defects)\b/i]];
+const SEEN = /\b(?:I|we)(?:['’]ve)? (?:just )?(?:saw|seen|noticed|read|heard|see)\b|\bcongrat\w*/i;
+const sentences = t => String(t || '').replace(/([.!?])\s+/g, '$1\n').split(/\n+/).map(x => x.trim()).filter(Boolean);
+const blanksIn = t => [...new Set(String(t).match(BLANKS) || [])];
+const msgText = t => (t.subject ? t.subject + '\n' : '') + t.body;
+const has = (text, x) => !!x && text.toLowerCase().includes(x.toLowerCase());
+const acctOf = d => W.accounts.find(a => a.id === d.acct);
+/* What the run was made with, plus anything setup has gained since. */
+const offerOf = r => Object.fromEntries(Object.keys(W.offer).map(k => [k, r.brief.offer[k] || W.offer[k]]));
+function claimWords(r, text, spoken) {
+  const ins = pb(r.pb).ins, about = [W.company.industry, r.brief.icp.industries, ins ? 'insurance' : ''].join(' '), rules = [...GUARDS.filter(g => g[0].test(about)).map(g => g[1]), ...CLAIMS]; let first;
+  for (const x of rules) if (first = text.match(x)) break;
+  return [...new Set([...(ins && !spoken ? text.match(RISKY) || [] : []), ...(first ? [first[0]] : [])].map(x => x.trim().toLowerCase()))];
+}
+const SETUP_BLANKS = {sender:['team', 'your name'], sender_role:['team', 'your role'], our_company:['company', 'your company name', 'company-name'], product:['offer', 'a product name', 'offer-product'], what_it_does:['offer', 'what it does', 'offer-what'], problem:['offer', 'the problem it solves', 'offer-problem'], ask:['offer', 'what you ask for', 'offer-ask']};
+/* Flags that come from setup, reported once for all the given drafts. */
+function sharedFlags(r, drafts = r.drafts) {
+  const o = offerOf(r), f = [], done = r.checked || {}, texts = drafts.map(d => d.touches.map(msgText).join('\n')), any = x => texts.some(t => has(t, x)), q = l => l.map(x => `"${x}"`).join(', ');
+  for (const k in SETUP_BLANKS) { const b = FIELDS[k], at = texts.findIndex(t => t.includes(b)); if (at < 0) continue; const [step, need, id] = SETUP_BLANKS[k], who = Math.max(0, W.team.findIndex(m => m.name && m.name === drafts[at].sender));
+    f.push({kind:'Unfilled blank', text:`${b} is still in the messages. Setup was missing ${need} when this run was made.`, fix:[['fixsetup', `${step}|#w-${id || `team-${who}-${k === 'sender' ? 'name' : 'role'}`}`, 'Open setup']]}); }
+  const proof = phrase(o.proof), pk = 'proof:' + proof;
+  if (proof && !done[pk] && sentences(proof).some(x => any(phrase(x)))) f.push({kind:'Unverified claim', text:`Your proof point is in these messages: "${proof}." Can you back it up if someone asks?`, fix:[['fixsetup', 'offer|#w-offer-proof', 'Edit in setup']], ok:pk});
+  for (const k of ['product', 'what', 'problem', 'outcome', 'ask']) { const v = phrase(o[k]), w = claimWords(r, v), id = k + ':' + v; if (v && w.length && !done[id] && any(v)) f.push({kind:'Unverified claim', words:w, text:`${q(w)} in "${v}" is a claim. Can you support it?`, fix:[['fixsetup', `offer|#w-offer-${k}`, 'Edit in setup']], ok:id}); }
+  return f;
+}
+/* Flags for one account's messages. */
+function flagsFor(r, d) {
+  const f = [], a = acctOf(d), o = offerOf(r), n = r.drafts.indexOf(d), key = (d.acct || d.id || n) + ':', done = r.checked || {}, fact = a ? sentences(a.signal).map(phrase).filter(Boolean) : [];
+  const push = x => { if (!x.ok || !done[x.ok]) f.push(x); }, open = (k = 0) => ['opendraft', `${r.id}:${n}:${k}`, 'Open draft'];
+  const setup = new Set(Object.keys(SETUP_BLANKS).map(k => FIELDS[k])), where = new Map();
+  d.touches.forEach((t, k) => blanksIn(msgText(t)).filter(b => !setup.has(b)).forEach(b => where.set(b, [...(where.get(b) || []), k])));
+  const places = l => l.length === 5 ? 'all five touches' : l.length === 1 ? 'touch ' + (l[0] + 1) : 'touches ' + join(l.map(k => k + 1)), left = b => where.has(b) ? ` ${b} is still in ${places(where.get(b))}.` : '';
+  const c = a ? Math.max(0, a.contacts.indexOf(bestContact(a, r.brief.icp))) : 0, toAcct = sel => a ? [['fixacct', `${a.id}|${sel}`, 'Add to account']] : [], who = x => a && a.contacts.length ? `#c${c}${x}` : '[data-a="addcontact"]';
+  /* With no account to add it to, a missing fact can only be marked as checked. */
+  const miss = (id, text, short, sel, b) => { push({kind:'Missing fact', text:text + (b ? left(b) : ''), short:b && where.has(b) ? '' : short, fix:[...toAcct(sel), ...(b && where.has(b) ? [open(where.get(b)[0])] : [])], ok:a || (b && where.has(b)) ? '' : key + id}); if (b) where.delete(b); };
+  if (d.company) {
+    if (!d.contact) miss('name', 'No contact name.', 'Add a contact name', who('name'), FIELDS.first_name);
+    if (!d.title) miss('title', 'No job title, so you cannot tell if this is the right person.', 'Add a job title', who('title'), FIELDS.title);
+    if (where.has(FIELDS.trigger)) miss('fact', 'Nothing true to open with.', '', '#a-signal', FIELDS.trigger);
+    if (where.has(FIELDS.renewal_date)) miss('renewal', 'No upcoming renewal date.', '', '#a-renewal', FIELDS.renewal_date);
+  }
+  if (!d.email && d.touches.some(t => t.ch === 'email')) miss('email', 'No email address.', 'Add an email address', who('email'));
+  for (const [b, l] of where) push({kind:'Unfilled blank', text:`${b} is still in ${places(l)}.`, fix:[open(l[0])]});
+  /* Your setup answers are checked once in sharedFlags, so take them out before reading each line. */
+  const known = [o.proof, o.what, o.product, o.problem, o.outcome, o.ask, W.company.name, d.company].flatMap(x => [phrase(x), ...sentences(x).map(phrase)]).concat(fact).filter(Boolean).sort((x, y) => y.length - x.length).map(x => new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')), seen = new Set();
+  d.touches.forEach((t, k) => sentences(msgText(t)).forEach(line => {
+    if (seen.has(line)) return; seen.add(line); const id = key + line;
+    if (SEEN.test(line) && !blanksIn(line).length) {
+      if (!fact.some(x => has(line, x))) return push({kind:'Unverified claim', text:`Touch ${k + 1} says "${line}" That is not a signal you saved for this account.`, fix:[open(k)], ok:id});
+      if (!a.source.trim()) return push({kind:'Unverified claim', text:`Touch ${k + 1} says "${line}" No source is on file.`, fix:[['fixacct', `${a.id}|#a-source`, 'Add a source']], ok:id});
+    }
+    const w = claimWords(r, known.reduce((s, x) => s.replace(x, ' '), line), t.ch === 'phone');
+    if (w.length) push({kind:'Unverified claim', words:w, text:`Touch ${k + 1} says ${w.map(x => `"${x}"`).join(', ')} in "${line}" Can you support it?`, fix:[open(k)], ok:id});
+  }));
+  d.touches.forEach((t, k) => {
+    const n = t.body.split(/\s+/).length;
+    if (t.ch === 'email' && n > 130) push({kind:'Long email', text:`Touch ${k + 1} is ${n} words. Shorter emails are easier to answer.`, fix:[open(k)], ok:key + 'long:' + t.body});
+    if (t.ch === 'linkedin' && t.body.length > 200) push({kind:'Long note', soft:true, text:`Touch ${k + 1} is ${t.body.length} characters. LinkedIn caps connection notes, and the cap is lower on some accounts.`, fix:[open(k)]});
+  });
+  const soft = a ? [!a.industry && 'industry', headcount(a.employees) == null && 'employee count'].filter(Boolean) : [];
+  if (soft.length) push({kind:'Worth adding', soft:true, text:upper(join(soft)) + '.', fix:toAcct(!a.industry ? '#a-industry' : '#a-employees')});
+  return f;
+}
+const hard = f => f.filter(x => !x.soft), openFlags = r => [...sharedFlags(r), ...r.drafts.flatMap(d => hard(flagsFor(r, d)))];
+/* A run is a snapshot. This fills only what is still empty, from setup and accounts as they are now. */
+function refilled(r, d) {
+  const a = acctOf(d), team = W.team.filter(m => m.name), s = d.sender ? team.find(m => m.name === d.sender) : team[0], v = values({offer:offerOf(r), icp:r.brief.icp}, a, s);
+  const c = (a && (d.contact ? a.contacts.find(x => x.name === d.contact) : d.email ? a.contacts.find(x => x.email === d.email) : bestContact(a, r.brief.icp))) || {name:'', title:'', email:''};
+  v.first_name = c.name.trim().split(/\s+/)[0]; v.title = c.title;
+  const put = t => Object.keys(FIELDS).reduce((t, k) => FIELDS[k] && v[k] ? t.split(FIELDS[k]).join(v[k]) : t, t);
+  return {...d, contact:d.contact || c.name, title:d.title || c.title, email:d.email || c.email, sender:d.sender || (s ? s.name : ''), touches:d.touches.map(t => { const x = put(t.subject); return {...t, subject:x === t.subject ? x : upper(x), body:put(t.body)}; })};
+}
+const canRefill = r => r.drafts.filter(d => JSON.stringify(refilled(r, d)) !== JSON.stringify(d)).length;
 
 /* ==================== Runs: each playbook returns sections made of simple blocks ==================== */
 const P = x => ({t:'p', x}), H = x => ({t:'h', x}), U = (items, none) => ({t:'u', items:items.length ? items : [none]}), T = (head, rows) => ({t:'t', head, rows});
@@ -599,7 +717,7 @@ function sampleSize(p, lift) { const q = p * (1 + lift); if (!p || q >= 1) retur
 function createRun(d) {
   const p = pb(d.pb), all = p.rows ? ranked(d.brief.icp) : [], ids = new Set(d.ids), picked = all.filter(s => ids.has(s.a.id)).slice(0, MAXDRAFTS);
   const team = W.team.filter(m => m.name), senderFor = a => (a && a.owner && team.find(m => m.name.toLowerCase() === a.owner.toLowerCase())) || team.find(m => m.name === d.sender) || team[0];
-  const run = {id:uid(), pb:p.id, name:d.name.trim(), at:Date.now(), brief:clone(d.brief), opts:{sender:d.sender, start:d.start, lift:+d.lift || 20}, ids:picked.map(s => s.a.id), drafts:[], sections:[]};
+  const run = {id:uid(), pb:p.id, name:d.name.trim(), at:Date.now(), brief:clone(d.brief), opts:{sender:d.sender, start:d.start, lift:+d.lift || 20}, ids:picked.map(s => s.a.id), drafts:[], sections:[], checked:{}};
   if (p.seq) run.drafts = picked.length ? picked.map(s => draftFor(p, d.brief, s.a, senderFor(s.a), d.start)) : [draftFor(p, d.brief, null, senderFor(), d.start)];
   run.sections = SECTIONS[p.id]({brief:d.brief, all, picked, run, opts:run.opts, senderFor}).map((blocks, k) => ({title:p.steps[k], blocks}));
   return run;
@@ -607,10 +725,9 @@ function createRun(d) {
 /* Recalculated every time a run is shown, so it follows your edits. */
 const RISKY = /\b(guarantee[ds]?|save[sd]?|saving|savings|cheap(?:er|est)?|lowest|best (?:price|rate|cover(?:age)?)|approved?|approval|fully covered|always covered|no risk|risk[- ]free)\b/gi;
 function reviewBlocks(run) {
-  const p = pb(run.pb), rows = run.drafts.map(d => { const text = d.touches.map(t => t.subject + '\n' + t.body).join('\n'), b = [...new Set(text.match(BLANKS) || [])], long = d.touches.filter(t => t.ch === 'email' && t.body.split(/\s+/).length > 130).length;
-    const talk = d.touches.filter(t => t.ch !== 'phone').map(t => t.subject + '\n' + t.body).join('\n'), risk = p.ins ? [...new Set((talk.match(RISKY) || []).map(x => x.toLowerCase()))] : [];
-    return {d, b, long, risk, mail:!d.email && d.touches.some(t => t.ch === 'email')}; });
-  const todo = r => [r.b.length && `Fill in ${r.b.join(', ')}`, r.mail && 'Add an email address', r.risk.length && `Check these words: ${r.risk.join(', ')}`, r.long && `Shorten ${plural(r.long, 'email')} over 130 words`].filter(Boolean).join('. ');
+  const p = pb(run.pb), rows = run.drafts.map(d => { const f = [...sharedFlags(run, [d]), ...hard(flagsFor(run, d))], claims = f.filter(x => x.kind === 'Unverified claim'), listed = x => p.ins && x.words;
+    return {d, b:blanksIn(d.touches.map(msgText).join('\n')), add:[...new Set(f.map(x => x.short).filter(Boolean))], long:f.filter(x => x.kind === 'Long email').length, risk:[...new Set(claims.filter(listed).flatMap(x => x.words))], claims:claims.filter(x => !listed(x)).length}; });
+  const todo = r => [r.b.length && `Fill in ${r.b.join(', ')}`, ...r.add, r.claims && `Confirm ${plural(r.claims, 'claim')}`, r.risk.length && `Check these words: ${r.risk.join(', ')}`, r.long && `Shorten ${plural(r.long, 'email')} over 130 words`].filter(Boolean).join('. ');
   const ready = rows.filter(r => !todo(r)).length, off = Object.keys(CH).filter(k => !W.channels[k]);
   return [P(`${ready} of ${plural(rows.length, 'sequence')} ${ready === 1 ? 'has' : 'have'} nothing left to fix. ${run.drafts.filter(d => d.ok).length} marked as reviewed.`), T(['Account','Left to do','Reviewed'], rows.map(r => [r.d.company || 'Blank draft', todo(r) || 'Nothing', r.d.ok ? 'Yes' : 'No'])),
     H('Before anything goes out'), U([W.reviewer ? `${W.reviewer} approves the messages.` : 'Have a second person read the messages.', 'Confirm each signal is still true. Everything here comes from what you typed or imported.', 'Honor opt-outs and follow the outreach rules where your prospects are.', ...(p.ins ? ['A licensed reviewer checks licensing, privacy and wording. Do not promise coverage, savings or approval.'] : []), ...(off.length ? [`${join(off.map(k => CH[k]))} ${off.length > 1 ? 'are' : 'is'} switched off in Setup, so new runs use your other channels for those touches.`] : [])]),
@@ -626,9 +743,10 @@ function blockHTML(b, run) {
     case 't': return `<table class="resp"><thead><tr>${b.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map((x, k) => `<td data-l="${esc(b.head[k])}">${marked(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     case 'f': { const m = Math.max(1, ...b.stages.map(s => s.n)); return `<div class="fun">${b.stages.map(s => `<div class="r"><span>${esc(s.name)}</span><span class="bar"><i style="width:${s.n / m * 100}%"></i></span><span class="num">${esc((+s.n || 0).toLocaleString())}</span></div>`).join('')}</div>`; }
     case 'seq': return `<div id="seq">${seqHTML(run)}</div>`;
-    case 'review': return `<div id="review">${reviewBlocks(run).map(x => blockHTML(x, run)).join('')}</div>`;
+    case 'review': return `<div id="review">${reviewHTML(run)}</div>`;
   } return '';
 }
+const reviewHTML = r => reviewBlocks(r).map(b => blockHTML(b, r)).join('') + `<p style="margin-top:20px"><a class="btn" href="#/runs/${esc(r.id)}/check">Open the pre-send check</a></p>`;
 const cellMD = x => String(x ?? '').replace(/\|/g, '\\|').replace(/\s*\n\s*/g, ' ');
 function blockMD(b, run) {
   switch (b.t) {
@@ -640,7 +758,7 @@ function blockMD(b, run) {
   } return '';
 }
 const runMD = r => `# ${r.name}\n\n${pb(r.pb).name}, ${new Date(r.at).toLocaleDateString('en-US')}. Written from templates and fixed rules, not by an AI model.\n\n` + r.sections.map((s, k) => `## ${k + 1}. ${s.title}\n\n${s.blocks.map(b => blockMD(b, r)).join('\n\n')}`).join('\n\n') + '\n';
-const runCSV = r => toCSV([['Company','Contact','Job title','Email','Sender','Touch','Date','Channel','Subject','Message','Reviewed'], ...r.drafts.flatMap(d => d.touches.map((t, k) => [d.company, d.contact, d.title, d.email, d.sender, k + 1, t.date, CH[t.ch], t.subject, t.body, d.ok ? 'Yes' : 'No']))]);
+const runCSV = r => toCSV([['Company','Contact','Job title','Email','Sender','Touch','Date','Channel','Subject','Message','Reviewed','Open flags'], ...r.drafts.flatMap(d => { const n = sharedFlags(r, [d]).length + hard(flagsFor(r, d)).length; return d.touches.map((t, k) => [d.company, d.contact, d.title, d.email, d.sender, k + 1, t.date, CH[t.ch], t.subject, t.body, d.ok ? 'Yes' : 'No', n]); })]);
 
 /* ==================== Sample data: every company and person is made up ==================== */
 function sample(kind) {
@@ -652,7 +770,7 @@ function sample(kind) {
     Object.assign(w.icp, {industries:'Regional freight\nWarehousing', min:'50', max:'300', regions:'New York\nPennsylvania\nOhio', roles:'Operations manager\nWarehouse director\nFinance director', triggers:'Opened a second depot\nHiring dispatchers\nNew warehouse lease', exclude:'broker'});
     w.team = [{name:'Imre Castellane', role:'Account executive', email:'imre@loadwren.example.com'}, {name:'Dove Harrowgate', role:'Sales development rep', email:'dove@loadwren.example.com'}]; w.reviewer = 'Imre Castellane';
     w.accounts = [
-      A('Brindlewick Freight', 'Regional freight', '140', 'NY', {signal:'opened a second depot in the fall', signalDate:ago(60), tool:'Shared spreadsheet', owner:'Imre Castellane', contacts:[C('Petra Lindqvane', 'Operations manager', 'petra@brindlewick'), C('Osric Tan', 'Finance director', 'osric@brindlewick')]}),
+      A('Brindlewick Freight', 'Regional freight', '140', 'NY', {signal:'opened a second depot in the fall', signalDate:ago(60), source:'Made-up press page', tool:'Shared spreadsheet', owner:'Imre Castellane', contacts:[C('Petra Lindqvane', 'Operations manager', 'petra@brindlewick'), C('Osric Tan', 'Finance director', 'osric@brindlewick')]}),
       A('Pellmoor Haulage', 'Regional freight', '80', 'PA', {signal:'hiring two dispatchers', signalDate:ago(21), tool:'Phone and paper', owner:'Dove Harrowgate', contacts:[C('Wendeline Marsh', 'Operations manager', 'wendeline@pellmoor')]}),
       A('Quillstead Brokers', 'Regional freight', '60', 'NY', {notes:'Freight broker, owns no trucks', contacts:[C('Tobin Ashgrove', 'Operations manager', 'tobin@quillstead')]}),
       A('Harrowfen Warehousing', 'Warehousing', '210', 'Ohio', {signal:'signed a new warehouse lease', signalDate:ago(35), tool:'Shared spreadsheet', owner:'Dove Harrowgate', contacts:[C('Ingram Vosse', 'Warehouse director', 'ingram@harrowfen')]}),
@@ -660,7 +778,7 @@ function sample(kind) {
       A('Ostrey Cold Storage', 'Warehousing', '95', 'NY', {tool:'Phone and paper', owner:'Imre Castellane', contacts:[C('Bram Eddowes', 'Warehouse director', '')]}),
       A('Millrace Carriers', 'Regional freight', '55', 'NJ', {signal:'hiring dispatchers', signalDate:ago(240), contacts:[C('Sunniva Pell', 'Office administrator', 'sunniva@millrace')]}),
       A('Copperlane Distribution', 'Warehousing', '', 'OH', {signal:'changed its company name', signalDate:ago(14), contacts:[]}),
-      A('Dunmarrow Transport', 'Regional freight', '175', 'Ohio', {signal:'opened a second depot in Dayton', signalDate:ago(12), owner:'Imre Castellane', contacts:[C('Leopold Quist', 'Operations manager', 'leopold@dunmarrow')]})];
+      A('Dunmarrow Transport', 'Regional freight', '175', 'Ohio', {signal:'opened a second depot in Dayton', signalDate:ago(12), source:'Made-up news story', owner:'Imre Castellane', contacts:[C('Leopold Quist', 'Operations manager', 'leopold@dunmarrow')]})];
     w.funnel = {period:'30', stages:[{name:'Site visits', n:'4000', prev:'3800'}, {name:'Trials', n:'200', prev:'247'}, {name:'Activated', n:'90', prev:'105'}, {name:'Paid', n:'27', prev:'30'}]};
   } else {
     w.company = {name:'Fenwillow Brokerage', industry:'Commercial insurance', site:'fenwillow.example.com'};
@@ -668,7 +786,7 @@ function sample(kind) {
     Object.assign(w.icp, {industries:'Manufacturing\nMetal fabrication\nFood production', min:'20', max:'100', regions:'New York\nVermont\nMassachusetts', strict:true, roles:'Owner\nFinance director', triggers:'New site\nBought equipment', exclude:'franchise', window:'120'});
     w.team = [{name:'Maren Oakhollow', role:'Commercial lines broker', email:'maren@fenwillow.example.com'}]; w.reviewer = 'Maren Oakhollow';
     w.accounts = [
-      A('Thistlepin Tooling', 'Metal fabrication', '45', 'NY', {renewal:ahead(48), signal:'bought new cutting equipment', signalDate:ago(70), contacts:[C('Rufina Calder', 'Owner', 'rufina@thistlepin')]}),
+      A('Thistlepin Tooling', 'Metal fabrication', '45', 'NY', {renewal:ahead(48), signal:'bought new cutting equipment', signalDate:ago(70), source:'Made-up company blog', contacts:[C('Rufina Calder', 'Owner', 'rufina@thistlepin')]}),
       A('Larkmere Foods', 'Food production', '80', 'MA', {renewal:ahead(95), contacts:[C('Edric Swale', 'Finance director', 'edric@larkmere')]}),
       A('Greystile Castings', 'Metal fabrication', '62', 'VT', {renewal:ahead(210), contacts:[C('Junia Fairholt', 'Owner', 'junia@greystile')]}),
       A('Pinderwell Plastics', 'Plastics manufacturing', '30', 'New York', {renewal:ago(20), contacts:[C('Alaric Boone-Vey', 'Owner', 'alaric@pinderwell')]}),
@@ -681,7 +799,7 @@ function sample(kind) {
 }
 
 /* ==================== Interface helpers ==================== */
-const ui = {q:'', tier:'all', draft:null, imp:null, msg:'', who:{}, edit:null, shown:{}};
+const ui = {q:'', tier:'all', draft:null, imp:null, msg:'', who:{}, edit:null, shown:{}, tool:'nav', back:'', focus:'', nextEdit:null};
 let toastT;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 4000); }
 const dlg = $('#dlg');
@@ -711,7 +829,8 @@ const icpFields = (r, p) => field(r, p + 'industries', 'Industries', {rows:3, hi
   + field(r, p + 'window', 'Renewal window in days (optional)', {type:'number', hint:'If buyers renew a contract or policy, how early you want to reach them. Accounts inside the window get full timing points.', ph:'120'})
   + field(r, p + 'regions', 'Regions you can sell in (optional)', {rows:2, hint:'One per line. US state names and abbreviations both match.', ph:'New York\nOhio'})
   + box(r, p + 'strict', 'Exclude accounts outside these regions, for example where you need a license')
-  + field(r, p + 'exclude', 'Leave out (optional)', {rows:2, hint:'One word or short phrase per line. An account is excluded when its name, industry, signal or notes contain it.', ph:'broker\nfranchise'});
+  + field(r, p + 'exclude', 'Leave out (optional)', {rows:2, hint:'One word or short phrase per line. An account is excluded when its name, industry, signal or notes contain it.', ph:'broker\nfranchise'})
+  + (r === 'w' ? field(r, p + 'keywords', 'Words these companies use about themselves (optional)', {rows:2, hint:'One per line. Used only in search strings. If empty, your industries are used.', ph:'freight carrier\n3PL'}) : '');
 
 /* ==================== Pages ==================== */
 const uses = () => `<div class="uses">${PLAYBOOKS.map(p => `<div><h3>${p.name}</h3><p>${p.makes}</p></div>`).join('')}</div>`;
@@ -722,7 +841,9 @@ function welcome() {
   return `<div class="hero"><div><h1 tabindex="-1">Know who to contact first, and what to say</h1><p class="lead">Give Relay your product, your ideal customer and your account list. It ranks the accounts, shows why, and drafts five touches for each one you pick.</p>
     <div class="row"><button type="button" class="btn pri" data-a="begin">Set up for your company</button><button type="button" class="btn" data-a="samples">Try sample data</button></div><p class="sm mid" style="margin-top:18px">Have a backup? <label class="link" style="display:inline;font-size:14px;cursor:pointer">Restore it<input type="file" accept=".json,application/json" data-file="backup" style="position:absolute;width:1px;height:1px;opacity:0"></label></p></div>
     <figure><div class="letter"><header>To ${esc(d.contact)}, ${esc(d.title)}<b>${esc(t.subject)}</b></header><div class="body">${marked(t.body)}</div></div><figcaption class="sm mid" style="margin-top:12px">Drafted from sample data. ${esc(s.a.company)} scored ${s.n} of 100. ${esc(because(s))}.</figcaption></figure></div>
-    <section style="margin-top:88px"><h2>Six playbooks, one setup</h2>${uses()}</section>`;
+    <p class="goal">The goal, not yet built: an automated GTM engineer for solo founders and small teams.</p>
+    <section style="margin-top:64px"><h2>Six playbooks, one setup</h2>${uses()}</section>
+    <section><h2>Before and after you write</h2><div class="uses"><div><h3>Search strings</h3><p>Searches for Sales Navigator, Apollo and Clay, built from your ideal customer. Copy them in yourself.</p></div><div><h3>Pre-send check</h3><p>Finds blanks, missing facts and claims you have not confirmed before you export.</p></div></div></section>`;
 }
 const runRow = r => `<li><div><a class="t" href="#/runs/${esc(r.id)}">${esc(r.name)}</a><p class="sm mid">${pb(r.pb).name}, ${new Date(r.at).toLocaleDateString('en-US', {month:'short', day:'numeric', year:'numeric'})}${r.drafts.length ? `, ${plural(r.drafts.length, 'sequence')}, ${r.drafts.filter(d => d.ok).length} reviewed` : ''}</p></div><button type="button" class="link quiet" data-a="delrun" data-v="${esc(r.id)}" aria-label="Delete ${esc(r.name)}">Delete</button></li>`;
 function playbooks() {
@@ -783,8 +904,26 @@ const runs = () => top_('Runs', 'Saved results. A run keeps the data it was made
 function runPage(id) {
   const r = W.runs.find(x => x.id === id); if (!r) return empty('This run is not here', 'It may have been deleted, or it belongs to the other workspace.', '<a class="btn" href="#/runs">All runs</a>');
   return `<a class="crumb" href="#/runs">Runs</a>` + top_(esc(r.name), `${pb(r.pb).name} for ${esc(r.brief.offer.product || W.company.name)}, ${new Date(r.at).toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'})}`)
-    + `<div class="row" style="margin:-14px 0 44px">${r.drafts.length ? `<button type="button" class="btn pri" data-a="csv" data-v="${esc(r.id)}">Download messages as CSV</button>` : ''}<button type="button" class="btn" data-a="md" data-v="${esc(r.id)}">Download as Markdown</button><button type="button" class="link" data-a="copyrun" data-v="${esc(r.id)}">Copy all</button><a class="link" href="#/new/${r.pb}/${esc(r.id)}">Run again</a><button type="button" class="link quiet" data-a="delrun" data-v="${esc(r.id)}">Delete</button></div>
+    + `<div class="row" id="runacts" style="margin:-14px 0 44px">${runActs(r)}</div>
     <div class="doc"><ol class="toc">${r.sections.map((s, k) => `<li><button type="button" data-a="jump" data-v="${k}">${esc(s.title)}</button></li>`).join('')}</ol><div>${r.sections.map((s, k) => `<section id="s${k}"><h2>${k + 1}. ${esc(s.title)}</h2>${s.blocks.map(b => blockHTML(b, r)).join('')}</section>`).join('')}</div></div>`;
+}
+function runActs(r) {
+  const n = r.drafts.length ? openFlags(r).length : 0, id = esc(r.id);
+  return `${r.drafts.length ? `<a class="btn ${n ? 'pri' : ''}" href="#/runs/${id}/check">Pre-send check${n ? `, ${n} to fix` : ''}</a><button type="button" class="btn ${n ? '' : 'pri'}" data-a="csv" data-v="${id}">Download messages as CSV</button>` : ''}<button type="button" class="btn" data-a="md" data-v="${id}">Download as Markdown</button><button type="button" class="link" data-a="copyrun" data-v="${id}">Copy all</button><a class="link" href="#/new/${r.pb}/${id}">Run again</a><button type="button" class="link quiet" data-a="delrun" data-v="${id}">Delete</button>`;
+}
+function checkPage(id) {
+  const r = W.runs.find(x => x.id === id); if (!r) return runPage(id);
+  const crumb = `<a class="crumb" href="#/runs/${esc(id)}">${esc(r.name)}</a>`;
+  if (!r.drafts.length) return crumb + top_('Pre-send check', '') + empty('Nothing to check', 'This run has no messages.', `<a class="btn" href="#/runs/${esc(id)}">Back to the run</a>`);
+  const sh = sharedFlags(r), per = r.drafts.map(d => ({d, f:flagsFor(r, d)})), tot = openFlags(r).length, clear = per.filter(x => !hard(x.f).length && !sharedFlags(r, [x.d]).length).length, can = canRefill(r);
+  const flag = f => `<li class="flag ${f.soft ? 'soft' : ''}"><b>${f.kind}</b><p>${marked(f.text)}</p><div>${f.fix.map(([act, v, l]) => `<button type="button" class="link" data-a="${act}" data-v="${esc(v)}">${l}</button>`).join('')}${f.ok ? `<button type="button" class="link" data-a="okflag" data-v="${esc(id + '|' + f.ok)}">${f.kind === 'Long email' ? 'Keep it' : 'I checked this'}</button>` : ''}</div></li>`;
+  const list = f => `<ul style="list-style:none">${f.map(flag).join('')}</ul>`;
+  return crumb + top_('Pre-send check', 'Looks for blanks, missing facts and claims you have not confirmed. It cannot tell whether a fact is true. Only you can.', `<button type="button" class="btn ${tot ? '' : 'pri'}" data-a="csv" data-v="${esc(id)}">Download messages as CSV</button>`)
+    + (can ? `<div class="msg">Your setup or accounts now have details that ${plural(can, 'sequence')} in this run ${can === 1 ? 'is' : 'are'} missing. <button type="button" class="link" style="padding:0" data-a="refill" data-v="${esc(id)}">Fill them in</button></div>` : '')
+    + `<p class="sumup">${tot ? `${plural(tot, 'thing')} to fix. ${clear ? `${clear} of ${plural(per.length, 'sequence')} ${clear === 1 ? 'is' : 'are'} clear.` : 'No sequence is clear yet.'}` : 'No open flags. Read each message once yourself before you send it.'}</p><div class="flags">
+    ${sh.length ? `<section><h2>From your setup</h2><p class="mid sm" style="margin:4px 0 14px;max-width:64ch">These affect more than one message. If you reword a claim in setup, start a new run to use the new wording.</p>${list(sh)}</section>` : ''}
+    ${per.map(({d, f}) => `<section><div class="sec"><h2>${esc(d.company || 'Blank draft')}</h2><span class="sm mid" style="white-space:nowrap">${hard(f).length ? `${hard(f).length} to fix` : 'Nothing to fix here'}</span></div>${f.length ? list(f) : ''}</section>`).join('')}</div>
+    ${Object.keys(r.checked || {}).length ? `<p style="margin-top:40px"><button type="button" class="link quiet" data-a="unok" data-v="${esc(id)}">Bring back what you marked as checked</button></p>` : ''}`;
 }
 function seqHTML(r) {
   const n = Math.min(ui.who[r.id] || 0, r.drafts.length - 1), d = r.drafts[n]; if (!d) return '';
@@ -793,7 +932,19 @@ function seqHTML(r) {
     ${d.touches.map((t, k) => { const v = `${r.id}:${n}:${k}`, open = ui.edit === v; return `<div class="touch"><div class="when"><b>${nice(t.date).replace(/, \d{4}$/, '')}</b>${CH[t.ch]}</div><div>${open
       ? `<form data-edit="${esc(v)}">${t.ch === 'email' ? `<div><label for="es">Subject</label><input id="es" name="subject" value="${esc(t.subject)}"></div>` : ''}<div><label for="eb">Message</label><textarea id="eb" name="body" rows="${t.body.split('\n').length + 3}">\n${esc(t.body)}</textarea></div><div class="row"><button class="btn pri">Save message</button><button type="button" class="link quiet" data-a="canceledit">Cancel</button></div></form>`
       : `<div class="letter">${t.subject ? `<header>Subject<b>${marked(t.subject)}</b></header>` : ''}<div class="body">${marked(t.body)}</div></div><div class="row"><button type="button" class="link" data-a="editmsg" data-v="${esc(v)}" aria-label="Edit touch ${k + 1}">Edit</button><button type="button" class="link" data-a="copymsg" data-v="${esc(v)}" aria-label="Copy touch ${k + 1}">Copy</button></div>`}</div></div>`; }).join('')}
-    <label class="check" style="margin-top:24px"><input type="checkbox" data-ok="${esc(r.id)}:${n}" ${d.ok ? 'checked' : ''}><span>I have reviewed all five messages for ${esc(d.company || 'this draft')}</span></label>`;
+    <label class="check" style="margin-top:24px"><input type="checkbox" data-ok="${esc(r.id)}:${n}" ${d.ok ? 'checked' : ''}><span>I have reviewed all five messages for ${esc(d.company || 'this draft')}</span></label>
+    <p class="sm" style="margin-top:12px"><a href="#/runs/${esc(r.id)}/check">Pre-send check</a>: ${(x => x ? `${x} to fix for ${esc(d.company || 'this draft')}.` : 'nothing to fix here.')(sharedFlags(r, [d]).length + hard(flagsFor(r, d)).length)}</p>`;
+}
+
+/* Search strings */
+function searchPage() {
+  const i = W.icp, none = !lines(i.roles).length && !lines(i.industries).length, head = top_('Search strings', 'Built from your ideal customer. Copy each one into the matching filter yourself. Relay is not connected to these tools, and they rename filters now and then, so look for the closest name.', none ? '' : '<a class="btn" href="#/setup/customer">Edit ideal customer</a>');
+  if (none) return head + empty('No ideal customer yet', 'Name at least one buyer role or industry and your searches appear here.', '<a class="btn pri" href="#/setup/customer">Describe your ideal customer</a>');
+  const row = ([l, x, note], html) => `<li><div><h3>${html || l}</h3>${x ? `<p class="str">${esc(x)}</p><p class="sm mid">${note}</p>` : '<p class="sm mid">Not set in your ideal customer, so there is nothing to copy.</p>'}</div>${x ? `<button type="button" class="btn" data-a="copystr" data-v="${esc(x)}" aria-label="Copy ${esc(l)}">Copy</button>` : ''}</li>`;
+  const trig = lines(i.triggers), todo = ranked(i).filter(s => s.tier !== 'X' && !s.a.signal.trim()).slice(0, 10);
+  return head + `<div class="seg" role="group" aria-label="Tool" style="margin-bottom:20px">${Object.keys(TOOLS).map(k => `<button type="button" data-a="tool" data-v="${k}" aria-pressed="${ui.tool === k}">${TOOLS[k]}</button>`).join('')}</div>
+    <ul class="list strs">${searches(ui.tool, i).map(x => row(x)).join('')}</ul>
+    ${todo.length ? `<section style="margin-top:56px"><h2>Find one true thing about each account</h2><p class="mid" style="margin:6px 0 16px;max-width:64ch">These accounts have no buying signal, so there is nothing to open an email with. Paste a line into a web search, then save what you find on the account.</p><ul class="list strs">${todo.map(({a}) => row([a.company, quote(a.company).replace(/^([^"].*)$/, '"$1"') + (trig.length ? ` (${orQuote(trig)})` : ' news'), 'For a web search.'], `<a class="t" href="#/accounts/${esc(a.id)}">${esc(a.company)}</a>`)).join('')}</ul></section>` : ''}`;
 }
 
 /* Accounts */
@@ -805,7 +956,7 @@ function accountRows() {
 function accounts() {
   const act = '<a class="btn" href="#/accounts/new">Add account</a><a class="btn pri" href="#/accounts/import">Import CSV</a>', all = ranked(W.icp), n = t => all.filter(s => s.tier === t).length;
   const msg = ui.msg ? `<div class="msg" role="status">${ui.msg}</div>` : ''; ui.msg = '';
-  if (!all.length) return top_('Accounts', 'The companies you want to sell to.') + msg + empty('No accounts yet', 'Import a CSV exported from your CRM or a spreadsheet, or add companies one at a time.', `<div class="row"><a class="btn pri" href="#/accounts/import">Import CSV</a><a class="btn" href="#/accounts/new">Add account</a></div>`);
+  if (!all.length) return top_('Accounts', 'The companies you want to sell to.') + msg + empty('No accounts yet', 'Import a CSV exported from your CRM or a spreadsheet, or add companies one at a time.', `<div class="row"><a class="btn pri" href="#/accounts/import">Import CSV</a><a class="btn" href="#/accounts/new">Add account</a><a class="link" href="#/searches">Build a search to find some</a></div>`);
   return top_('Accounts', 'Scored against your ideal customer with fixed points. Open an account to see each point and fill in what is missing.', act) + msg
     + `<div class="row between" style="margin-bottom:20px"><div class="seg" role="group" aria-label="Tier">${[['all', 'All', all.length], ['A', 'A', n('A')], ['B', 'B', n('B')], ['C', 'C', n('C')], ['X', 'Excluded', n('X')]].map(([v, l, c]) => `<button type="button" data-a="tier" data-v="${v}" aria-pressed="${ui.tier === v}">${l} ${c}</button>`).join('')}</div><input id="q" type="search" aria-label="Search accounts" placeholder="Search accounts" value="${esc(ui.q)}" style="max-width:260px;margin:0"></div>
     <div id="rows">${accountRows()}</div><details style="margin-top:32px" id="points"><summary>How points work</summary><p class="mid" style="max-width:68ch;margin-bottom:16px">Each criterion you set adds its points. The total is scaled to 100. Missing data scores zero, so filling gaps raises scores. A is 75 or more, B is 50 or more.</p><div class="fields" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));max-width:760px">${Object.keys(CRIT).map(k => field('w', 'icp.w.' + k, CRIT[k].label, {type:'number'})).join('')}</div></details>`;
@@ -816,7 +967,7 @@ function account(id) {
   const f = (k, label, o = {}) => `<div><label for="a-${k}">${label}</label>${o.hint ? `<span class="hint">${o.hint}</span>` : ''}${o.rows ? `<textarea id="a-${k}" data-acct="${k}" rows="${o.rows}">\n${esc(a[k])}</textarea>` : `<input id="a-${k}" data-acct="${k}" type="${o.type || 'text'}" value="${esc(a[k])}" ${o.list ? `list="${o.list}"` : ''}>`}<div class="err" id="a-${k}-e"></div></div>`;
   return `<a class="crumb" href="#/accounts">Accounts</a>` + top_(isNew ? 'Add account' : esc(a.company), '', isNew ? '' : `<a class="btn pri" href="#/new/sequence-writer/acct:${esc(id)}">Write outreach</a>`)
     + `<div class="split"><div class="fields">${f('company', 'Company')}<div class="cols">${f('industry', 'Industry')}${f('employees', 'Employees')}</div><div class="cols">${f('region', 'State or region')}${f('owner', 'Account owner', {list:'team'})}</div><datalist id="team">${W.team.map(m => `<option value="${esc(m.name)}">`).join('')}</datalist>
-      ${f('signal', 'Buying signal', {hint:'Something true and recent. Finishes "I noticed this about them: ...".'})}<div class="cols">${f('signalDate', 'Signal date', {type:'date'})}${f('renewal', 'Renewal date', {type:'date'})}</div>${f('tool', 'Current tool or provider')}
+      ${f('signal', 'Buying signal', {hint:'Something true and recent. Finishes "I noticed this about them: ...".'})}${f('source', 'Where you saw it (optional)', {hint:'A link or a page name. Without it, the pre-send check asks you to confirm the signal.'})}<div class="cols">${f('signalDate', 'Signal date', {type:'date'})}${f('renewal', 'Renewal date', {type:'date'})}</div>${f('tool', 'Current tool or provider')}
       <div><h3 style="margin-bottom:10px">Contacts</h3><div class="rows">${a.contacts.map((c, k) => `<div class="person">${[['name', 'Name'], ['title', 'Job title'], ['email', 'Email']].map(([x, l]) => `<div><label for="c${k}${x}">${l}</label><input id="c${k}${x}" ${x === 'email' ? 'type="email"' : ''} data-contact="${k}:${x}" value="${esc(c[x])}"></div>`).join('')}<button type="button" class="link quiet" data-a="delcontact" data-v="${k}" aria-label="Remove contact ${k + 1}">Remove</button></div>`).join('')}</div><button type="button" class="link" data-a="addcontact">Add a contact</button></div>
       ${f('notes', 'Notes', {rows:3})}</div><div class="stick" id="scorebox">${scoreBox(a)}</div></div>
     <div class="actions">${isNew ? '<button type="button" class="btn pri" data-a="saveacct">Add account</button><a class="link quiet" href="#/accounts">Cancel</a>' : `<a class="btn" href="#/accounts">Done</a><button type="button" class="link quiet" data-a="delacct" data-v="${esc(id)}">Delete account</button><span class="mid sm">Changes save as you type.</span>`}</div>`;
@@ -908,36 +1059,51 @@ const missing = () => empty('Page not found', 'That address does not match anyth
 const path = () => location.hash.slice(1) || '/';
 function render(moved) {
   const [, a = '', b = '', c = ''] = path().split('/').map(x => { try { return decodeURIComponent(x); } catch (e) { return x; } }), m = $('#main'), bare = !W;
-  if (!(a === 'new')) ui.draft = null; if (!(a === 'accounts' && b === 'new')) ui.newAcct = null; if (!(a === 'accounts' && b === 'import')) ui.imp = null; if (moved) ui.edit = null;
+  if (!(a === 'new')) ui.draft = null; if (!(a === 'accounts' && b === 'new')) ui.newAcct = null; if (!(a === 'accounts' && b === 'import')) ui.imp = null; if (moved) { ui.edit = ui.nextEdit; ui.nextEdit = null; }
+  if (!(a === 'accounts' || a === 'setup' || (a === 'runs' && b && c !== 'check'))) ui.back = '';
   let html, tab = a;
   if (bare) html = welcome();
   else if (!a) html = W.done || W.runs.length ? playbooks() : (tab = 'setup', setupHome());
   else if (a === 'playbooks') { html = customize(b); tab = ''; }
   else if (a === 'new') { html = newRun(b, c); tab = ''; }
-  else if (a === 'runs') html = b ? runPage(b) : runs();
+  else if (a === 'runs') html = !b ? runs() : c === 'check' ? checkPage(b) : runPage(b);
+  else if (a === 'searches') html = searchPage();
   else if (a === 'accounts') html = !b ? accounts() : b === 'import' ? importPage() : account(b);
   else if (a === 'setup') html = b ? setup(b) : setupHome();
   else html = missing();
+  if (ui.back) html = `<div class="msg">When you are done here, go <a href="${esc(ui.back)}">back to the pre-send check</a>.</div>` + html;
   m.innerHTML = html; $('#app').classList.toggle('bare', bare);
   if (!bare) {
-    $('#links').innerHTML = [['', 'Playbooks'], ['accounts', 'Accounts'], ['runs', 'Runs'], ['setup', 'Setup']].map(([k, l]) => `<a href="#/${k}" ${k === tab ? 'aria-current="page"' : ''}>${l}</a>`).join('');
+    $('#links').innerHTML = [['', 'Playbooks'], ['accounts', 'Accounts'], ['searches', 'Searches'], ['runs', 'Runs'], ['setup', 'Setup']].map(([k, l]) => `<a href="#/${k}" ${k === tab ? 'aria-current="page"' : ''}>${l}</a>`).join('');
     $('#who').innerHTML = `<b>${esc(W.company.name || 'Your company')}</b>${S.active === 'sample' ? `<span class="mid">Sample data</span> <button type="button" class="link" data-a="mine">${S.own ? 'Back to yours' : 'Set up yours'}</button>` : ''}`;
   }
   const h = $('#main h1'); document.title = (bare ? '' : (h ? h.textContent : 'Relay') + ' | ') + 'Relay';
   if (moved && moved !== 'first') { scrollTo(0, 0); (h || m).focus({preventScroll:true}); }
+  const f = ui.focus && $(ui.focus); ui.focus = ''; if (f) { f.focus({preventScroll:true}); f.scrollIntoView({block:'center'}); }
 }
 const go = h => { if (location.hash === h) render('nav'); else location.hash = h; };
 function redo(sel) { const y = scrollY; render(); scrollTo(0, y); const f = sel && $(sel); if (f) f.focus({preventScroll:true}); }
 
 /* ==================== Actions ==================== */
-async function copy(btn, text) {
+async function copy(btn, text, note = 'Copied.') {
   let ok = true;
   try { await navigator.clipboard.writeText(text); } catch (e) { const x = document.createElement('textarea'); x.value = text; document.body.append(x); x.select(); try { ok = document.execCommand('copy'); } catch (_) { ok = false; } x.remove(); }
-  toast(ok ? 'Copied.' : 'This browser blocked copying. Select the text and copy it yourself.');
+  toast(ok ? note : 'This browser blocked copying. Select the text and copy it yourself.');
+}
+/* Exports go through the pre-send check first. Open flags are shown, never hidden, and the choice stays with you. */
+const EXPORTS = {
+  csv:r => download(slug(r.name) + '-messages.csv', runCSV(r), 'text/csv'),
+  md:r => download(slug(r.name) + '.md', runMD(r), 'text/markdown'),
+  copyrun:r => copy(null, runMD(r))
+};
+function exportRun(kind, id) {
+  const r = findRun(id), f = r.drafts.length ? openFlags(r) : [], n = {}; if (!f.length) return EXPORTS[kind](r);
+  f.forEach(x => n[x.kind] = (n[x.kind] || 0) + 1);
+  ask(`${plural(f.length, 'thing')} to fix first`, `The pre-send check found ${join(Object.entries(n).map(([k, c]) => plural(c, k.toLowerCase())))}.`, `<div class="actions"><button type="button" class="btn" data-a="close">Cancel</button><button type="button" class="btn" data-a="exportyes" data-v="${esc(kind + ':' + id)}">${kind === 'copyrun' ? 'Copy' : 'Export'} anyway</button><button type="button" class="btn pri" data-a="opencheck" data-v="${esc(id)}">Open the check</button></div>`);
 }
 const findRun = id => W.runs.find(r => r.id === id);
 const touchAt = v => { const [id, n, k] = v.split(':'); return findRun(id).drafts[n].touches[k]; };
-function redrawRun(id, sel) { const r = findRun(id), s = $('#seq'), v = $('#review'); if (s) s.innerHTML = seqHTML(r); if (v) v.innerHTML = reviewBlocks(r).map(b => blockHTML(b, r)).join(''); const f = sel && $(sel); if (f) f.focus({preventScroll:true}); }
+function redrawRun(id, sel) { const r = findRun(id), s = $('#seq'), v = $('#review'); if (s) s.innerHTML = seqHTML(r); if (v) v.innerHTML = reviewHTML(r); const k = $('#runacts'); if (k) k.innerHTML = runActs(r); const f = sel && $(sel); if (f) f.focus({preventScroll:true}); }
 const byV = (a, v) => `[data-a="${a}"][data-v="${CSS.escape(v)}"]`;
 const A = {
   skip(v, b, e) { e.preventDefault(); $('#main').focus(); },
@@ -954,10 +1120,21 @@ const A = {
   who(v) { const [id, n] = v.split(':'); ui.who[id] = +n; ui.edit = null; redrawRun(id, '#who-d'); $('#seq').scrollIntoView({block:'start'}); },
   editmsg(v) { ui.edit = v; redrawRun(v.split(':')[0], '#eb'); },
   canceledit() { const v = ui.edit; ui.edit = null; redrawRun(v.split(':')[0], byV('editmsg', v)); },
-  copymsg(v, b) { const t = touchAt(v); copy(b, (t.subject ? `Subject: ${t.subject}\n\n` : '') + t.body); },
-  copyrun(v, b) { copy(b, runMD(findRun(v))); },
-  md(v) { const r = findRun(v); download(slug(r.name) + '.md', runMD(r), 'text/markdown'); },
-  csv(v) { const r = findRun(v); download(slug(r.name) + '-messages.csv', runCSV(r), 'text/csv'); },
+  copymsg(v, b) { const t = touchAt(v); copy(b, (t.subject ? `Subject: ${t.subject}\n\n` : '') + t.body, blanksIn(msgText(t)).length ? 'Copied. It still has blanks to fill in.' : 'Copied.'); },
+  copyrun(v) { exportRun('copyrun', v); },
+  md(v) { exportRun('md', v); },
+  csv(v) { exportRun('csv', v); },
+  exportyes(v) { const at = v.indexOf(':'); dlg.close(); EXPORTS[v.slice(0, at)](findRun(v.slice(at + 1))); },
+  /* pre-send check and search strings */
+  opencheck(v) { dlg.close(); go(`#/runs/${v}/check`); },
+  okflag(v) { const at = v.indexOf('|'), r = findRun(v.slice(0, at)); (r.checked ||= {})[v.slice(at + 1)] = true; save(); toast('Marked as checked for this run.'); redo('#main h1'); },
+  unok(v) { findRun(v).checked = {}; save(); redo('#main h1'); },
+  refill(v) { const r = findRun(v), n = canRefill(r); r.drafts = r.drafts.map(d => { const x = refilled(r, d); return JSON.stringify(x) === JSON.stringify(d) ? d : {...x, ok:false}; }); save(); toast(`Filled in ${plural(n, 'sequence')}. Read ${n === 1 ? 'it' : 'them'} again before you send.`); redo('#main h1'); },
+  opendraft(v) { const [id, n] = v.split(':'); ui.back = location.hash; ui.who[id] = +n; ui.nextEdit = v; ui.focus = '#eb'; go('#/runs/' + id); },
+  fixacct(v) { const [id, sel] = v.split('|'); ui.back = location.hash; ui.focus = sel; go('#/accounts/' + id); },
+  fixsetup(v) { const [step, sel] = v.split('|'); ui.back = location.hash; ui.focus = sel; go('#/setup/' + step); },
+  tool(v) { ui.tool = v; redo(byV('tool', v)); },
+  copystr(v, b) { copy(b, v); },
   delrun(v) { confirmBox('Delete this run?', `"${esc(findRun(v).name)}" and any edits you made to its messages will be gone.`, 'delrunyes', v, 'Delete run'); },
   delrunyes(v) { W.runs = W.runs.filter(r => r.id !== v); save(); dlg.close(); toast('Run deleted.'); if (path().startsWith('/runs/')) go('#/runs'); else redo(); },
   /* playbooks */
@@ -975,7 +1152,7 @@ const A = {
   readpaste() { const t = $('#paste').value; if (!t.trim()) { $('#file-e').textContent = 'Choose a file or paste some rows first.'; return; } $('#file-e').textContent = ''; readImport(t); $('#impbody').innerHTML = importBody(); $('#impbody').scrollIntoView({block:'start'}); },
   template() { download('relay-accounts-template.csv', toCSV([COLS.map(c => c[1])]), 'text/csv'); },
   doimport() { const p = planImport(); W.accounts = p.list; const ok = save(); if (!ok) return; ui.msg = `Imported. ${plural(p.add, 'new account')}, ${p.upd} updated, ${plural(p.skipped, 'row')} skipped.`; if (W.done) go('#/accounts'); else { toast(ui.msg); ui.msg = ''; go('#/setup/accounts'); } },
-  acctcsv() { download(slug(W.company.name || 'relay') + '-accounts.csv', toCSV([[...COLS.map(c => c[1]), 'Score', 'Tier'], ...ranked(W.icp).flatMap(({a, n, tier}) => (a.contacts.length ? a.contacts : [{}]).map(c => [...COLS.slice(0, 10).map(([k]) => a[k]), c.name, '', c.title, c.email, n, tier === 'X' ? 'Excluded' : tier]))]), 'text/csv'); },
+  acctcsv() { download(slug(W.company.name || 'relay') + '-accounts.csv', toCSV([[...COLS.map(c => c[1]), 'Score', 'Tier'], ...ranked(W.icp).flatMap(({a, n, tier}) => (a.contacts.length ? a.contacts : [{}]).map(c => [...COLS.slice(0, ACCT.length).map(([k]) => a[k]), c.name, '', c.title, c.email, n, tier === 'X' ? 'Excluded' : tier]))]), 'text/csv'); },
   /* setup */
   addmember() { W.team.push({name:'', role:'', email:''}); save(); redo(`#w-team-${W.team.length - 1}-name`); },
   delmember(k) { W.team.splice(k, 1); save(); redo('[data-a="addmember"]'); },
