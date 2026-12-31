@@ -610,122 +610,89 @@ body{font-size:15px;line-height:1.55}
 <style>
   #intro { display: none; }
   #intro.on {
+    --w: min(56vw, 50vh, 420px); /* width of one print; everything scales from this */
     display: block; position: fixed; inset: 0; z-index: 99999; overflow: hidden;
     background: var(--paper, #fff); cursor: pointer;
-    font-family: "Funnel Sans", system-ui, sans-serif;
-    animation: in-lift .5s cubic-bezier(.75, 0, .2, 1) 2.6s forwards;
   }
-  #intro .beat {
-    --bg: var(--paper, #fff); --fg: var(--ink, #111); --hi: var(--sea, #17677a);
-    position: absolute; inset: 0; visibility: hidden;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    gap: clamp(20px, 5vh, 56px); background: var(--bg); color: var(--fg);
-    animation: in-show .7s linear var(--t) forwards;
+  #intro.go { animation: in-lift .45s cubic-bezier(.75, 0, .2, 1) 2.25s forwards; }
+  #intro .pile { position: absolute; inset: 0; }
+  #intro.go .pile { animation: in-jolt .18s linear .1s 6; }
+  #intro .print, #intro .stick {
+    --at: translate(-50%, -50%) translate(calc(var(--x) * var(--w)), calc(var(--y) * var(--w))) rotate(var(--r));
+    position: absolute; left: 50%; top: 50%; box-sizing: border-box; margin: 0;
+    opacity: 0; transform: var(--at);
   }
 
-  #intro .b1 { --t: 0s; }
-  #intro .b2 { --t: .65s; --bg: var(--ink, #111); --fg: var(--paper, #fff); --hi: var(--paper, #fff); }
-  #intro .b3 { --t: 1.3s; }
-  #intro .b4 { --t: 1.95s; --bg: var(--sea, #17677a); --fg: var(--paper, #fff); --hi: var(--paper, #fff);
-    animation-duration: 9s; }
-  #intro .word {
-    font-size: min(19vw, 34vh, 250px); font-weight: 700; line-height: 1;
-    letter-spacing: -.045em; white-space: nowrap;
-    animation: in-hit .28s cubic-bezier(.15, 1, .3, 1) var(--t) both;
+  #intro.go .print { animation: in-slap .2s linear var(--d) both; }
+  #intro.go .stick { animation: in-slap .17s linear var(--d) both; }
+  #intro .print {
+    width: var(--w); padding: calc(var(--w) * .05) calc(var(--w) * .05) calc(var(--w) * .17);
+    background: #fff; border-radius: 3px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .3), 0 10px 28px rgba(0, 0, 0, .24);
   }
-  #intro svg {
-    display: block; width: min(80vw, 76vh, 680px); height: auto; overflow: visible;
-    fill: none; stroke: var(--fg); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round;
+  #intro .print img {
+    display: block; width: 100%; height: calc(var(--w) * .9); max-width: none; margin: 0;
+    border: 0; border-radius: 0; object-fit: cover; background: #ddd;
   }
-  #intro .solid { fill: var(--fg); stroke: none; }
-  #intro .hi { stroke: var(--hi); }
+  #intro .stick {
+    --bg: var(--sea, #17677a); --fg: var(--paper, #fff);
+    width: calc(var(--w) * .32); height: calc(var(--w) * .32); border-radius: 50%;
+    border: calc(var(--w) * .016) solid #fff; background: var(--bg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 4px 12px rgba(0, 0, 0, .25);
 
-  #intro .hi-solid { fill: var(--hi); stroke: none; }
-  /* football: flies an arc while the laces roll around the ball */
-  #intro .fly-x { animation: in-fly-x .66s linear both; }
-  #intro .fly-y { animation: in-fly-y .66s both; }
-  #intro .tilt { animation: in-tilt .66s linear both; }
-  #intro .laces { stroke: var(--bg); stroke-width: 5; animation: in-roll .2s linear infinite; }
-  /* sales: funnel stacks up, one drops out the bottom */
-  #intro .bar { transform-box: fill-box; transform-origin: center;
-    animation: in-bar .2s cubic-bezier(.2, 1.3, .4, 1) calc(var(--t) + var(--d)) both; }
-  #intro .drop { animation: in-drop .26s cubic-bezier(.4, 0, .6, 1.4) calc(var(--t) + .28s) both; }
-  /* ai: network wipes in, then one path fires */
-  #intro .net { animation: in-wipe .28s ease-out var(--t) both; }
-  #intro .draw { stroke-dasharray: 1 2; animation: in-draw .3s ease-in-out calc(var(--t) + var(--d, 0s)) both; }
-  #intro .pop { transform-box: fill-box; transform-origin: center;
-    animation: in-pop .22s cubic-bezier(.2, 1.6, .4, 1) calc(var(--t) + var(--d, 0s)) both; }
+  }
+  #intro .ink { --bg: var(--ink, #111); }
+  #intro .pap { --bg: var(--paper, #fff); --fg: var(--sea, #17677a); }
+  #intro .stick svg {
+    display: block; width: 100%; height: 100%; fill: none; stroke: var(--fg);
+    stroke-width: 6; stroke-linecap: round; stroke-linejoin: round;
+  }
+  #intro .f { fill: var(--fg); stroke: none; }
+  #intro .cut { stroke: var(--bg); stroke-width: 3.5; }
+  #intro .hole { fill: var(--bg); stroke: none; }
   #intro .in-skip {
-
     position: absolute; right: max(16px, env(safe-area-inset-right));
     bottom: max(16px, env(safe-area-inset-bottom)); min-height: 44px; margin: 0; padding: 0 18px;
     border: 0; border-radius: 99px; background: var(--paper, #fff); color: var(--ink, #111);
     font: 500 15px/1 "Funnel Sans", system-ui, sans-serif; cursor: pointer;
   }
-  #intro .in-skip:focus-visible { outline: 3px solid var(--sea, #17677a); outline-offset: 2px; }
-  @keyframes in-show { from, to { visibility: visible; } }
-  @keyframes in-lift { to { transform: translateY(-100%); visibility: hidden; } }
-  @keyframes in-hit { from { transform: scale(1.14); } to { transform: none; } }
-  @keyframes in-fly-x { from { transform: translateX(-60px); } to { transform: translateX(440px); } }
-  @keyframes in-fly-y {
-    0% { transform: translateY(170px); animation-timing-function: cubic-bezier(.3, .6, .6, 1); }
-    50% { transform: translateY(70px); animation-timing-function: cubic-bezier(.4, 0, .7, .4); }
-    100% { transform: translateY(170px); }
-  }
-  @keyframes in-tilt { from { transform: rotate(-32deg); } to { transform: rotate(32deg); } }
 
-  @keyframes in-roll { from { transform: translateY(-52px); } to { transform: translateY(52px); } }
-  @keyframes in-bar { from { transform: scaleX(0); } to { transform: none; } }
-  @keyframes in-drop { from { transform: translateY(-50px); opacity: 0; } to { transform: none; opacity: 1; } }
-  @keyframes in-wipe { from { clip-path: inset(-20px 100% -20px -20px); } to { clip-path: inset(-20px); } }
-  @keyframes in-draw { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
-  @keyframes in-pop { from { transform: scale(0); } to { transform: none; } }
+  #intro .in-skip:focus-visible { outline: 3px solid var(--sea, #17677a); outline-offset: 2px; }
+  @keyframes in-slap {
+    0% { opacity: 0; transform: var(--at) scale(1.7); animation-timing-function: cubic-bezier(.5, 0, 1, .6); }
+    25% { opacity: 1; }
+    55% { opacity: 1; transform: var(--at) scale(.94); animation-timing-function: ease-out; }
+    100% { opacity: 1; transform: var(--at) scale(1); }
+  }
+  @keyframes in-jolt { 0%, 60%, 100% { transform: none; } 20% { transform: translateY(3px) scale(.988); } }
+  @keyframes in-lift { to { transform: translateY(-100%); visibility: hidden; } }
   @media (prefers-reduced-motion: reduce) { #intro.on { display: none; } }
 </style>
 
 <div id="intro">
-  <div class="beat b1" aria-hidden="true">
-    <svg viewBox="0 0 400 200">
-      <clipPath id="in-ball"><path d="M-92 0Q0-104 92 0Q0 104-92 0Z"/></clipPath>
-      <g class="fly-x"><g class="fly-y"><g class="tilt">
-        <path class="hi-solid" d="M-92 0Q0-104 92 0Q0 104-92 0Z"/>
-        <g clip-path="url(#in-ball)">
+  <div class="pile" aria-hidden="true">
+    <div class="print" style="--x:-.3;--y:-.24;--r:-13deg;--d:0s"><img alt="" data-src="photos/morocco.jpg"></div>
+    <div class="print" style="--x:.32;--y:-.2;--r:10deg;--d:.18s"><img alt="" data-src="photos/milano-cortina.jpg"></div>
 
-          <path class="laces" d="M-34 0H34M-24-9V9M-8-9V9M8-9V9M24-9V9"/>
-          <path class="laces" style="stroke-width:7;animation:none" d="M-60-60Q-48 0-60 60M60-60Q48 0 60 60"/>
-        </g>
-      </g></g></g>
-    </svg>
-    <div class="word">football</div>
-  </div>
-  <div class="beat b2" aria-hidden="true">
-    <svg viewBox="0 0 400 200">
-      <path class="solid bar" style="--d:0s" d="M70 0H330L302 44H98Z"/>
-      <path class="solid bar" style="--d:.08s" d="M105 55H295L267 99H133Z"/>
-      <path class="solid bar" style="--d:.16s" d="M140 110H260L232 154H168Z"/>
-      <circle class="hi-solid drop" cx="200" cy="184" r="16"/>
-    </svg>
-    <div class="word">sales</div>
-  </div>
+    <div class="print" style="--x:-.28;--y:.27;--r:8deg;--d:.36s"><img alt="" data-src="photos/edinburgh.jpg"></div>
+    <div class="print" style="--x:.3;--y:.28;--r:-9deg;--d:.54s"><img alt="" data-src="photos/prague.jpg"></div>
+    <div class="print" style="--x:-.06;--y:-.1;--r:6deg;--d:.72s"><img alt="" data-src="photos/new-york.jpg"></div>
+    <div class="print" style="--x:0;--y:0;--r:-2deg;--d:.92s"><img alt="" data-src="photos/headshot.jpg"></div>
+    <!-- football -->
+    <div class="stick" style="--x:-.52;--y:-.5;--r:-10deg;--d:1.24s"><svg viewBox="0 0 100 100"><g transform="rotate(-32 50 50)"><path class="f" d="M12 50Q50 6 88 50Q50 94 12 50Z"/><path class="cut" d="M36 50H64M42 45V55M50 45V55M58 45V55M27 33Q32 50 27 67M73 33Q68 50 73 67"/></g></svg></div>
+    <!-- funnel -->
+    <div class="stick ink" style="--x:.54;--y:-.44;--r:9deg;--d:1.35s"><svg viewBox="0 0 100 100"><path class="f" d="M18 22H82L74 37H26ZM29 42H71L63 57H37ZM40 62H60L55 72H45Z"/><circle class="f" cx="50" cy="82" r="5"/></svg></div>
+    <!-- network -->
+    <div class="stick pap" style="--x:-.62;--y:.1;--r:7deg;--d:1.46s"><svg viewBox="0 0 100 100"><path style="stroke-width:3" d="M22 35L50 21M22 35L50 50M22 35L50 79M22 65L50 21M22 65L50 50M22 65L50 79M50 21L79 50M50 50H79M50 79L79 50"/><path class="f" d="M15 35a7 7 0 1 0 14 0a7 7 0 1 0-14 0M15 65a7 7 0 1 0 14 0a7 7 0 1 0-14 0M43 21a7 7 0 1 0 14 0a7 7 0 1 0-14 0M43 50a7 7 0 1 0 14 0a7 7 0 1 0-14 0M43 79a7 7 0 1 0 14 0a7 7 0 1 0-14 0M70 50a9 9 0 1 0 18 0a9 9 0 1 0-18 0"/></svg></div>
+    <!-- rising line -->
+    <div class="stick" style="--x:.62;--y:.14;--r:-6deg;--d:1.57s"><svg viewBox="0 0 100 100"><path style="stroke-width:7" d="M18 72L38 52L52 62L80 32M62 30H81V49"/></svg></div>
+    <!-- golf -->
+    <div class="stick pap" style="--x:.5;--y:.62;--r:10deg;--d:1.68s"><svg viewBox="0 0 100 100"><path d="M44 78V18"/><path class="f" d="M44 16L76 29L44 42Z"/><path d="M22 78H78"/><circle class="f" cx="65" cy="68" r="7"/></svg></div>
+    <!-- padel -->
+    <div class="stick ink" style="--x:-.48;--y:.62;--r:-8deg;--d:1.79s"><svg viewBox="0 0 100 100"><g transform="rotate(35 50 50)"><path class="f" d="M50 10C70 10 76 24 74 38C72 52 60 58 56 64H44C40 58 28 52 26 38C24 24 30 10 50 10Z"/><path style="stroke-width:10" d="M50 64V86"/><path class="hole" d="M37 27h6v6h-6zM47 27h6v6h-6zM57 27h6v6h-6zM37 38h6v6h-6zM47 38h6v6h-6zM57 38h6v6h-6zM47 17h6v6h-6z"/></g><circle class="f" cx="25" cy="30" r="7"/></svg></div>
 
-  <div class="beat b3" aria-hidden="true">
-    <svg viewBox="0 0 400 200">
-      <g class="net">
-        <path style="stroke-width:4" d="M60 45L200 15M60 45L200 100M60 45L200 185M60 155L200 15M60 155L200 100M60 155L200 185M200 15L340 100M200 100H340M200 185L340 100"/>
-        <g class="solid"><circle cx="60" cy="45" r="17"/><circle cx="60" cy="155" r="17"/><circle cx="200" cy="15" r="17"/><circle cx="200" cy="100" r="17"/><circle cx="200" cy="185" r="17"/><circle cx="340" cy="100" r="17"/></g>
-      </g>
-      <path class="hi draw" style="--d:.2s" pathLength="1" d="M60 155L200 15L340 100"/>
-      <g class="hi-solid"><circle class="pop" style="--d:.2s" cx="60" cy="155" r="20"/><circle class="pop" style="--d:.32s" cx="200" cy="15" r="20"/><circle class="pop" style="--d:.42s" cx="340" cy="100" r="28"/></g>
-    </svg>
-    <div class="word">ai</div>
-  </div>
-  <div class="beat b4" aria-hidden="true">
-    <svg viewBox="0 0 400 200">
-      <path class="draw" style="stroke-width:13" pathLength="1" d="M20 185L110 120L170 152L255 70L300 98L380 10"/>
-      <path class="pop" style="--d:.26s;stroke-width:13" d="M326 10H380V64"/>
-    </svg>
-
-    <div class="word">investing</div>
+    <!-- lifting -->
+    <div class="stick" style="--x:.02;--y:.7;--r:-12deg;--d:1.9s"><svg viewBox="0 0 100 100"><path d="M12 50H88"/><path style="stroke-width:10" d="M34 30V70M66 30V70"/><path style="stroke-width:8" d="M21 39V61M79 39V61"/></svg></div>
   </div>
   <button class="in-skip" type="button" aria-label="skip intro">skip</button>
 </div>
@@ -734,20 +701,31 @@ body{font-size:15px;line-height:1.55}
 (function () {
   var el = document.getElementById('intro'), evs = ['click', 'keydown', 'wheel', 'touchmove', 'scroll'];
   if (!el) return;
-  var opts = { capture: true, passive: true };
+  var opts = { capture: true, passive: true }, done = false, timer;
   function end() {
+    done = true; clearTimeout(timer);
     evs.forEach(function (e) { window.removeEventListener(e, end, opts); });
     el.remove();
   }
+
   try {
     if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches ||
-
         sessionStorage.getItem('intro')) return end();
     sessionStorage.setItem('intro', '1'); // throws if storage is blocked: no intro, page shows
-    setTimeout(end, 3500);                // hard stop, whatever happens
+    timer = setTimeout(end, 1500);        // photos not ready in time: drop the intro
     evs.forEach(function (e) { window.addEventListener(e, end, opts); });
     el.addEventListener('animationend', function (e) { if (e.target === el) end(); });
-    el.classList.add('on');
+    el.classList.add('on');               // blank paper while the photos load
+    Promise.all([].map.call(el.querySelectorAll('img'), function (img) {
+      img.src = img.getAttribute('data-src'); // only downloaded when the intro really plays
+      return img.decode();
+    })).then(function () {
+      if (done) return;
+      clearTimeout(timer);
+      timer = setTimeout(end, 3000);      // hard stop, whatever happens
+      el.classList.add('go');
+
+    }).catch(end);
   } catch (err) { end(); }
 })();
 </script>
@@ -772,12 +750,12 @@ body{font-size:15px;line-height:1.55}
 <p>most of all, i want to learn from the salespeople: what they do, how and why they do it, and how they got into their roles.</p></div></div>
 <div class="pin"><div class="frame"><div class="slot card on" style="--r:1"><ol class="stops"><li>california</li><li>seattle, six years</li><li>california</li></ol></div><div class="slot card" style="--r:2"><p class="ask">why should we choose you?</p></div><div class="slot card" style="--r:3"><ul class="stops"><li>new york</li><li>london</li><li>japan</li></ul></div><div class="slot card" style="--r:4"><ul class="stops"><li>sdr</li><li>series b to c</li><li>20 to 30 people<small>in the sales org</small></li></ul></div></div></div></div></section>
 <footer data-turn><a class="next" href="#work"><span>next</span><strong>work</strong></a></footer></article>
-<article class="view " id="work" data-title="work, saahil kapoor"><header class="open"><h1>work</h1><p>six roles. open any row for details.</p></header>
+<article class="view " id="work" data-title="work, saahil kapoor"><header class="open"><h1>work</h1><p>seven roles. open any row for details.</p></header>
 <section data-turn><div class="roles"><details open><summary><h2>redrob</h2><p>gtm intern</p><p class="soft">june to december 2026</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><dl class="tally"><div><dt>cold calls</dt><dd>4,000+</dd></div><div><dt>sqls</dt><dd>68</dd></div><div><dt>partnership meetings</dt><dd>20</dd></div></dl>
 <div class="did"><div class="prose"><p>i worked on university partnerships. redrob set out to bring micro-credentials to students in india, with a proctored portal and certifications in robotics, cybersecurity, data science, computer science, ai and machine learning. i reached out to universities and built relationships with them.</p>
 <p>in the summer the intern cohort booked 25 meetings. i booked 13, more than all the other interns combined.</p></div>
 <div><ul><li>ranked as the #1 intern</li><li>received a return offer</li><li>automated outbound cold email</li></ul><p style="margin-top:22px"><span class="soft">tools i used</span><br>clay, apollo and its dialer, lemlist, salesforce, neverbounce, claude</p></div></div>
-<div class="race" role="img" aria-label="summer meetings booked: 13 by me, 12 by all the other interns combined"><p><span>me</span><i style="--n:13"></i><b>13</b></p><p class="rest"><span>all other interns combined</span><i style="--n:12"></i><b>12</b></p></div></div></details><details ><summary><h2>replit</h2><p>campus ambassador</p><p class="soft">2026 to 2027 school year</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><div class="did"><div class="prose"><p class="soft">what replit does</p><p>replit lets you describe an app or website in plain language, and its ai agent builds and publishes it.</p></div><div class="prose"><p class="soft">what i do</p><p>i'm expanding replit on campus. i show students how they can use it, and i set up events on campus and with my high school.</p></div></div></div></details><details ><summary><h2>clay</h2><p>campus ambassador</p><p class="soft">2026 to 2027 school year</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><div class="did"><div class="prose"><p class="soft">what clay does</p><p>clay helps companies find the right customers and reach them, using their own data and outside signals.</p></div><div class="prose"><p class="soft">what i do</p><p>i show students how they can use clay, and i set up events on campus and with my high school.</p></div></div></div></details><details ><summary><h2>chex.ai</h2><p>gtm intern</p><p class="soft">summer 2025</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><div class="did"><div class="prose"><p class="soft">what chex.ai does</p><p>chex.ai uses ai to inspect vehicles. you take photos with a phone, and it detects damage and writes the report.</p></div><div class="prose"><p class="soft">what i did</p><p>i was the only sdr, in charge of presenting the product to prospects.</p></div></div></div></details><details ><summary><h2>venture</h2><p>intern, commercial real estate brokerage, dallas</p><p class="soft">summer 2025</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><div class="did"><div class="prose"><p class="soft">what venture does</p><p>venture commercial real estate is a dallas firm focused on retail and mixed-use projects. it represents landlords and tenants, manages property and handles investment sales.</p></div><div class="prose"><p class="soft">what i did</p><p>i made cold calls and learned commercial real estate.</p></div></div></div></details><details ><summary><h2>deque systems</h2><p>gtm intern</p><p class="soft">summer 2024</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><div class="did"><div class="prose"><p class="soft">what deque does</p><p>deque makes tools, training and audits that help teams build accessible websites and apps. it also hosts axe-con, a digital accessibility conference.</p></div><div class="prose"><p class="soft">what i did</p><p>i worked on the marketing side: taking deque's product to market through social media, and promoting axe-con.</p></div></div></div></details></div></section><footer data-turn><a class="next" href="#projects"><span>next</span><strong>projects</strong></a></footer></article>
+<div class="race" role="img" aria-label="summer meetings booked: 13 by me, 12 by all the other interns combined"><p><span>me</span><i style="--n:13"></i><b>13</b></p><p class="rest"><span>all other interns combined</span><i style="--n:12"></i><b>12</b></p></div></div></details><details ><summary><h2>replit</h2><p>campus ambassador</p><p class="soft">2026 to 2027 school year</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><div class="did"><div class="prose"><p class="soft">what replit does</p><p>replit lets you describe an app or website in plain language, and its ai agent builds and publishes it.</p></div><div class="prose"><p class="soft">what i do</p><p>i'm expanding replit on campus. i show students how they can use it, and i set up events on campus and with my high school.</p></div></div></div></details><details ><summary><h2>clay</h2><p>campus ambassador</p><p class="soft">2026 to 2027 school year</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><div class="did"><div class="prose"><p class="soft">what clay does</p><p>clay helps companies find the right customers and reach them, using their own data and outside signals.</p></div><div class="prose"><p class="soft">what i do</p><p>i show students how they can use clay, and i set up events on campus and with my high school.</p></div></div></div></details><details ><summary><h2>chex.ai</h2><p>gtm intern</p><p class="soft">summer 2025</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><div class="did"><div class="prose"><p class="soft">what chex.ai does</p><p>chex.ai uses ai to inspect vehicles. you take photos with a phone, and it detects damage and writes the report.</p></div><div class="prose"><p class="soft">what i did</p><p>i was the only sdr, in charge of presenting the product to prospects.</p></div></div></div></details><details ><summary><h2>venture</h2><p>intern, commercial real estate brokerage, dallas</p><p class="soft">summer 2025</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><div class="did"><div class="prose"><p class="soft">what venture does</p><p>venture commercial real estate is a dallas firm focused on retail and mixed-use projects. it represents landlords and tenants, manages property and handles investment sales.</p></div><div class="prose"><p class="soft">what i did</p><p>i made cold calls and learned commercial real estate.</p></div></div></div></details><details ><summary><h2>deque systems</h2><p>gtm intern</p><p class="soft">summer 2024</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><div class="did"><div class="prose"><p class="soft">what deque does</p><p>deque makes tools, training and audits that help teams build accessible websites and apps. it also hosts axe-con, a digital accessibility conference.</p></div><div class="prose"><p class="soft">what i did</p><p>i worked on the marketing side: taking deque's product to market through social media, and promoting axe-con.</p></div></div></div></details><details ><summary><h2>lefty sports cards</h2><p>card sales, local card shop</p><p class="soft">september 2022 to february 2023</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><div class="did"><div class="prose"><p class="soft">what i did</p><p>this is where i started selling: baseball cards, at a local card shop. i left when my high school baseball season started.</p></div></div></div></details></div></section><footer data-turn><a class="next" href="#projects"><span>next</span><strong>projects</strong></a></footer></article>
 <article class="view " id="projects" data-title="projects, saahil kapoor"><header class="open"><h1>projects</h1><p>seven things i've built around sales, go-to-market and security, and my first venture.</p></header>
 <section data-turn><ul class="works"><li><a href="https://saahilkapoor-gtm.github.io/projects/vex.html"><span class="screen" data-rise><img src="images/vex-pitch.png" data-live="https://saahilkapoor-gtm.github.io/images/vex-pitch.png" alt="screenshot of vex" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>vex</h2><p>turns an actively exploited cve into a personal pitch for someone on a security team. try it with an example company.</p><b class="link">open vex</b></span></a></li><li><a href="https://saahilkapoor-gtm.github.io/projects/gtm-funnel.html"><span class="screen" data-rise><img src="images/gtm-funnel.png" data-live="https://saahilkapoor-gtm.github.io/images/gtm-funnel.png" alt="screenshot of gtm funnel" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>gtm funnel</h2><p>tracks leads from first touch to closed, with outreach, content, campaigns and partners.</p><b class="link">open gtm funnel</b></span></a></li><li><a href="https://saahilkapoor-gtm.github.io/projects/gtm-agent-console.html"><span class="screen" data-rise><img src="images/gtm-agent-console.png" data-live="https://saahilkapoor-gtm.github.io/images/gtm-agent-console.png" alt="screenshot of gtm agent console" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>gtm agent console</h2><p>describe what you sell and who buys it, and five steps rank your accounts and draft the emails.</p><b class="link">open gtm agent console</b></span></a></li><li><a href="https://saahilkapoor-gtm.github.io/projects/relay.html"><span class="screen" data-rise><img src="images/relay.png" data-live="https://saahilkapoor-gtm.github.io/images/relay.png" alt="screenshot of relay" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>relay</h2><p>playbooks that turn a product and ideal customer profile into a prospecting plan and draft outreach.</p><b class="link">open relay</b></span></a></li><li><a href="https://saahilkapoor-gtm.github.io/projects/cadence.html"><span class="screen" data-rise><img src="images/cadence.png" data-live="https://saahilkapoor-gtm.github.io/images/cadence.png" alt="screenshot of cadence" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>cadence</h2><p>rehearse a cold call, then see what you did well and what to fix before dialing a real lead.</p><b class="link">open cadence</b></span></a></li><li><a href="https://saahilkapoor-gtm.github.io/projects/deal-desk.html"><span class="screen" data-rise><img src="images/deal-desk.png" data-live="https://saahilkapoor-gtm.github.io/images/deal-desk.png" alt="screenshot of deal desk" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>deal desk</h2><p>battle cards, live call prompts and follow-up summaries for sales calls.</p><b class="link">open deal desk</b></span></a></li><li><a href="https://saahilkapoor-gtm.github.io/projects/stackyard.html"><span class="screen" data-rise><img src="images/stackyard.png" data-live="https://saahilkapoor-gtm.github.io/images/stackyard.png" alt="screenshot of stackyard" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>stackyard</h2><p>a prototype that shows a startup which ai tools earn their price.</p><b class="link">open stackyard</b></span></a></li></ul><div class="venture"><h2>chpr</h2><p class="when">my first venture · london, spring 2026</p>
 <p>it started in an entrepreneurship class. a friend and i had to write a 35-page business plan and pitch the idea. we took it further: we talked to our professor, incorporated as a delaware c corp and built it on the balcony of my room, looking out over london.</p>
