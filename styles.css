@@ -481,3 +481,10 @@ h3 {
 }
 /* hero intro */
 .story .lead { font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 2.4vw, 1.9rem); line-height: 1.25; }
+
+/* Products used at Redrob */
+.stack { margin-top: 3rem; }
+.stack h3 { margin: 0 0 0.9rem; font: 600 0.95rem var(--display); color: var(--quiet); }
+.stack ul { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin: 0; padding: 0; list-style: none; }
+.stack li { display: flex; align-items: center; gap: 0.5rem; font: 500 0.95rem var(--display); white-space: nowrap; }
+.stack img { width: 20px; height: 20px; object-fit: contain; }
