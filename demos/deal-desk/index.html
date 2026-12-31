@@ -118,6 +118,16 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--acc);outline-off
 .cue .link{color:#fff;font-size:14px}
 .cue :focus-visible{outline-color:#fff}
 
+/* AI: always labelled, always optional */
+.ai{border:1px solid var(--rule);border-left:4px solid var(--acc);border-radius:8px;padding:14px 18px;margin-top:16px;font-size:15px}
+.ai:empty{display:none}
+.ai p+p{margin-top:8px}
+.ai .tag{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600;color:var(--acc)}
+.ai .tag .link{padding:0;font-size:14px;font-weight:400}
+.ai .line{font-size:18px;line-height:1.4;font-weight:600}
+.ai h3{margin-top:14px}
+.ai pre{white-space:pre-wrap;font:inherit;background:var(--wash);border-radius:6px;padding:12px 14px;margin:8px 0 12px}
+
 /* Setup */
 .steps{display:flex;gap:28px;border-bottom:1px solid var(--rule);margin-bottom:36px;overflow-x:auto}
 .steps a{color:var(--soft);text-decoration:none;font-weight:500;padding:0 0 12px;border-bottom:3px solid transparent;white-space:nowrap}
@@ -223,7 +233,7 @@ dialog p{margin:10px 0 24px}
 <nav class="nav" id="nav" aria-label="Main"><a href="#/prospects">Prospects</a><a href="#/calls">Calls</a><a href="#/setup/1">Setup</a></nav></div></header>
 <div class="strip" id="strip" hidden></div>
 <main><div class="wrap" id="app"></div></main>
-<footer><div class="wrap"><p>This is a browser demo. Battle cards, prompts, summaries and emails are filled in from templates and simple keyword rules, using only what you enter. No AI model is called and nothing is sent. Your entries are saved in this browser only.</p><p>Built by Saahil Kapoor. <a href="https://github.com/saahilkapoor-gtm/deal-desk">View the code</a></p></div></footer>
+<footer><div class="wrap"><p>This is a browser demo. Battle cards, the instant prompts and the first summary and email come from templates and keyword rules. Anything labelled AI is written by an AI model run on Cloudflare, which receives your setup, call notes and the prospect’s name, role and company to write it. It can be wrong. Use made-up details, not real customer data. Nothing is emailed to anyone. Your entries are saved in this browser.</p><p>Built by Saahil Kapoor. <a href="https://github.com/saahilkapoor-gtm/deal-desk">View the code</a></p></div></footer>
 <dialog id="dlg" aria-labelledby="dlgt"></dialog>
 <div id="toast" role="status"></div>
 <noscript><p style="padding:20px">Deal Desk needs JavaScript to run.</p></noscript>
@@ -326,6 +336,96 @@ const live=()=>W()&&W().calls.find(c=>c.status==='live');
 const doneCalls=pid=>W().calls.filter(c=>c.status==='done'&&(pid==null||c.pid===pid)).sort((a,b)=>b.started-a.started);
 let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',2800)}
 const go=u=>location.hash===u?render(true):location.hash=u;
+
+/* ---------- AI (a small Cloudflare Worker; every answer has a rule-based fallback) ---------- */
+const AI_URL='https://demos-ai.saahilkapoor.workers.dev/';
+const DISCLOSE='Sends your setup, call notes and the prospect’s name, role and company to an AI model run on Cloudflare. Use made-up details, not real customer data.';
+const aiOn=()=>DB.mode==='sample'?DB.aiSample!==false:DB.aiOwn===true;
+const str=(v,n=600)=>typeof v==='string'?v.trim().slice(0,n):'';
+const strs=(v,n=6)=>(Array.isArray(v)?v:[]).map(x=>str(x,300)).filter(Boolean).slice(0,n);
+async function askAI(task,data,list){
+  const d=JSON.parse(JSON.stringify(data));let body=JSON.stringify(d);
+  while(body.length>5800&&list&&d[list].length>1){d[list].shift();body=JSON.stringify(d)}
+  if(body.length>5800)throw new Error('long');
+  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),15000);
+  try{
+    const r=await fetch(AI_URL+task,{method:'POST',headers:{'Content-Type':'application/json'},body,signal:ctl.signal});
+    if(!r.ok)throw Object.assign(new Error('ai'),{status:r.status});
+    const j=await r.json();if(!j.ai||!j.result)throw new Error('empty');return j.result;
+  }finally{clearTimeout(t)}
+}
+const why=e=>e&&e.status===429?'The AI is getting a lot of requests. Give it a minute.':'The AI isn’t available right now.';
+const noteLine=l=>(l.w==='me'?'Rep: ':'Buyer: ')+l.t;
+const clip=(a,n=220)=>a.slice(0,5).map(x=>String(x).slice(0,n));
+function callData(c){
+  const p=get('prospects',c.pid),w=W().ws,K=c.card;
+  return{we_sell:clip([w.sells],300)[0],sold_to:clip([w.buyers],200)[0]||'',rep_name:w.seller||'',rep_company:w.company,
+    buyer:{name:p.name,role:p.role,company:p.company},call_type:TYPES[c.type].label,
+    pains_we_solve:K.pains.slice(0,4).map(x=>({pain:x.pain.slice(0,160),we_help_by:(x.help||'').slice(0,160)})),proof_points:clip(K.proofs.slice(0,3))};
+}
+
+/* Live call: one suggestion for the latest thing the buyer said */
+let coach={},coachN=0;
+async function coachLine(c,l){
+  const n=++coachN,i=c.lines.indexOf(l);coach={id:c.id,t:l.t,state:'wait'};paintAI();
+  await new Promise(r=>setTimeout(r,1200));if(n!==coachN)return; // quick notes only send the latest
+  try{
+    const r=await askAI('coach',{...callData(c),notes_so_far:c.lines.slice(Math.max(0,i-12),i).map(noteLine),buyer_just_said:l.t},'notes_so_far');
+    if(n!==coachN)return;const say=str(r.say,400);if(!say)throw new Error('empty');
+    l.ai={for:l.t,say,ask:str(r.ask,300),why:str(r.why,200)};coach={};save();
+  }catch(e){if(n!==coachN)return;coach={id:c.id,t:l.t,state:'err',msg:why(e)}}
+  paintAI();
+}
+function paintAI(){
+  const c=live(),e=$('#aibox');if(!c||!e)return;
+  const first_=first(get('prospects',c.pid)),l=[...c.lines].reverse().find(x=>x.w==='them');
+  const tag=(t,btn)=>h`<p class="tag"><span>${t}</span>${btn||''}</p>`,off=h`<button type="button" class="link" data-act="ai-toggle">Turn off</button>`;
+  let v;
+  if(!aiOn())v=h`${tag('AI suggestions are off')}<p class="soft">${DISCLOSE}</p><p><button type="button" class="btn" data-act="ai-toggle">Turn on AI suggestions</button></p>`;
+  else if(!l)v=h`${tag('AI suggestion',off)}<p class="soft">Add something ${first_} said and the AI will suggest what to say next. ${DISCLOSE}</p>`;
+  else if(coach.id===c.id&&coach.t===l.t&&coach.state==='wait')v=h`${tag('AI suggestion',off)}<p class="soft">Reading the call…</p>`;
+  else if(l.ai&&l.ai.for===l.t)v=h`${tag('AI suggestion',off)}<p class="line">${l.ai.say}</p>${l.ai.ask?h`<p><span class="soft">Then ask:</span> ${l.ai.ask}</p>`:''}${l.ai.why?h`<p class="small soft">${l.ai.why}. Written by AI, so check it before you say it.</p>`:''}`;
+  else v=h`${tag('AI suggestion',off)}<p class="soft">${coach.id===c.id&&coach.t===l.t&&coach.msg?coach.msg+' The prompt above still works.':'None for the last note yet.'} <button type="button" class="link" data-act="ai-coach">Ask the AI</button></p>`;
+  if(e.innerHTML!==v.s)e.innerHTML=v.s;
+}
+
+/* After the call: a second write-up next to the rule-based one */
+const sumState={};
+async function aiSummary(c){
+  const k=DB.mode+c.id,s=c.summary;if(sumState[k]==='wait')return;sumState[k]='wait';paintSum(c);
+  try{
+    const r=await askAI('summary',{...callData(c),minutes:Math.max(1,Math.round((c.secs||0)/60)),notes:c.lines.map(noteLine)},'notes');
+    const a={summary:str(r.summary,900),next_steps:strs(r.next_steps),missed:strs(r.missed),email:str(r.email,2000)};
+    if(!a.summary)throw new Error('empty');
+    delete sumState[k];
+    if(c.summary!==s){if(c.status==='done'&&aiOn())aiSummary(c);return}
+    s.ai=a;save();
+  }catch(e){sumState[k]=why(e)}
+  paintSum(c);
+}
+function paintSum(c){
+  const e=$('#aisum');if(!e||e.dataset.id!==String(c.id))return;
+  const a=c.summary.ai,st=sumState[DB.mode+c.id],tag=h`<p class="tag"><span>AI write-up</span></p>`;
+  let v;
+  if(st==='wait')v=h`${tag}<p class="soft">Writing it from your notes…</p>`;
+  else if(a)v=h`${tag}<p>${a.summary}</p>${a.next_steps.length?h`<h3>Next steps</h3>${items(a.next_steps)}`:''}${a.missed.length?h`<h3>What you didn’t find out</h3>${items(a.missed)}`:''}${a.email?h`<h3>Follow-up email</h3><pre>${a.email}</pre><div class="btns noprint"><button type="button" class="btn" data-act="ai-use" data-id="${c.id}">Use as my draft</button><button type="button" class="link" data-act="ai-sum" data-id="${c.id}">Write again</button></div>`:''}<p class="small soft">Written by AI from your notes. It can get things wrong or add things you didn’t say, so read it before you use it.</p>`;
+  else v=h`${tag}<p class="soft">${st||DISCLOSE}</p><p class="noprint"><button type="button" class="btn" data-act="ai-sum" data-id="${c.id}">${st?'Try again':'Write it with AI'}</button></p>`;
+  e.innerHTML=v.s;
+}
+
+/* Front page: one line in, one suggestion out */
+let tryN=0;
+async function aiTry(){
+  const i=$('#tryin'),e=$('#tryai');if(!i||!e||!i.value.trim())return;const n=++tryN;
+  e.innerHTML=h`<p class="tag"><span>AI suggestion</span></p><p class="soft">Thinking…</p>`.s;
+  let v;
+  try{
+    const r=await askAI('coach',{we_sell:'a shared handoff log for teams that work in shifts (a made-up example product)',buyer:{role:'Operations lead'},notes_so_far:[],buyer_just_said:i.value.trim().slice(0,300)});
+    const say=str(r.say,400);if(!say)throw new Error('empty');
+    v=h`<p class="tag"><span>AI suggestion</span></p><p class="line">${say}</p>${str(r.ask)?h`<p><span class="soft">Then ask:</span> ${str(r.ask,300)}</p>`:''}<p class="small soft">For a made-up product, a shift handoff log. Written by AI.</p>`;
+  }catch(err){v=h`<p class="tag"><span>AI suggestion</span></p><p class="soft">${why(err)} The prompt above still works.</p>`}
+  if(n===tryN&&$('#tryai'))$('#tryai').innerHTML=v.s;
+}
 
 /* ---------- Building a battle card ---------- */
 const rank=(arr,text,f)=>arr.map((x,i)=>({x,i,m:shared(f(x),text)})).sort((a,b)=>b.m.length-a.m.length||a.i-b.i);
@@ -507,10 +607,10 @@ function welcome(){
     <p class="lede">Tell Deal Desk what you sell and who you’re calling. You get a battle card to prepare with, prompts that react to your notes on the call, and a summary with a follow-up email when you hang up.</p>
     <div class="btns"><button class="btn main" data-act="own">${part?'Continue setup':'Set up for your company'}</button><button class="btn" data-act="sample">Try sample data</button></div></div>
     <div class="try"><label>Type something a buyer might say<input id="tryin" autocomplete="off" value="The budget is tight this year"></label>
-    <div class="eg"><button class="link" data-act="eg">My boss has to approve it</button><button class="link" data-act="eg">We lose hours every week to this</button></div><div class="cue" id="trycue" aria-live="polite"></div></div></div>`;
+    <div class="eg"><button class="link" data-act="eg">My boss has to approve it</button><button class="link" data-act="eg">We lose hours every week to this</button></div><div class="cue" id="trycue" aria-live="polite"></div><p style="margin-top:14px"><button type="button" class="btn" data-act="ai-try">Ask the AI too</button><span class="small soft" style="display:block;margin-top:6px">Sends only the line above to an AI model run on Cloudflare.</span></p><div class="ai" id="tryai" aria-live="polite"></div></div></div>`;
 }
 function paintTry(){
-  const i=$('#tryin');if(!i)return;
+  const i=$('#tryin');if(!i)return;tryN++;if($('#tryai'))$('#tryai').innerHTML='';
   const real=DB.mode,o=DB.own;DB.mode='own';DB.own=blank();DB.own.prospects=[{id:1,name:'Buyer'}];
   const q=analyze({w:'them',t:i.value},{pid:1,card:{competitors:[],pains:[],proofs:[],objections:OBJECTIONS()}})[0];DB.mode=real;DB.own=o;if(q&&q.kind==='objection')q.tip='A starting answer. In setup you rewrite it in your own words.';
   $('#trycue').innerHTML=cueHTML(q||{label:'Nothing to react to yet',say:'How do you handle this today?',tip:'When nothing matches, you get the next question worth asking.'});
@@ -625,6 +725,7 @@ function liveCall(c){
   <div class="call"><div><div class="stage"><div class="cue" id="cue" aria-live="polite"></div>
     <form class="composer" data-form="note"><div class="bar"><div class="seg" role="radiogroup" aria-label="Who said it">${[['them',first(p)],['me','Me']].map(([v,t])=>h`<label><input type="radio" name="w" value="${v}" ${(c.draftW||'them')===v?'checked':''}><span>${t}</span></label>`)}</div>${DB.mode==='sample'&&SAMPLE_LINES[c.step||0]?h`<button type="button" class="link" id="play" data-act="play" style="padding:4px 0">Add a sample line</button>`:''}</div>
     <div id="about"></div><div style="display:flex;gap:10px;align-items:flex-end;"><textarea name="t" id="note" rows="1" maxlength="600" enterkeyhint="done" aria-label="Note" placeholder="Type what you hear">${c.draft||''}</textarea><button class="btn main" id="addnote">Add</button></div></form></div>
+    <div class="ai" id="aibox" aria-live="polite"></div>
     <ol class="log" id="log" aria-label="Notes, newest first"></ol></div>
   <aside class="side"><details open><summary>To ask</summary><div class="in" id="ask"></div></details>
     <details><summary>Objections and answers</summary><div class="in">${K.objections.length?items(K.objections,o=>h`<h3>“${o.q}”</h3><p>${o.a||'No answer written yet.'}</p>`,true):'None on this card.'}</div></details>
@@ -654,6 +755,7 @@ function paintCall(){
   const open=openQuestions(c),t=topicHits(c),done=c.card.questions.filter(q=>!open.includes(q));
   $('#ask').innerHTML=h`<p class="small soft" style="margin-bottom:8px">Pick one to note the answer against it.</p><div>${open.map(q=>h`<button class="ask" data-act="ask" data-q="${q.q}">${q.q}</button>`)}</div>${open.length?'':h`<p>Everything on your list has come up.</p>`}${done.length?h`<h3 style="margin:18px 0 6px">Came up</h3>${items(done,q=>{const l=c.lines.find(l=>l.q===q.q)||t[topicOf(q.q)];return h`<span class="soft">${q.q}</span>${l?h`<br>${l.t}`:''}`})}`:''}`.s;
   const pl=$('#play');if(pl)pl.hidden=!SAMPLE_LINES[c.step||0];
+  paintAI();
 }
 function tick(){const c=live(),e=$('#clock');if(c&&e)e.textContent=clock((Date.now()-c.started)/1000)}
 setInterval(tick,1000);
@@ -668,6 +770,7 @@ function summary(c,mode){
     ${sec('Still to find out',h`<textarea name="gaps" aria-label="Still to find out" rows="3">${s.gaps.join('\n')}</textarea>`,'One per line')}<div class="btns formend"><button class="btn main">Done</button></div></form>`;
   return h`${head(title,h`${when(c.started)}, <a href="#/prospects/${p.id}">${p.company||'view prospect'}</a>`,h`<button class="btn main" data-act="copy-sum" data-id="${c.id}">Copy summary</button><a class="btn" href="#/calls/${c.id}/edit">Edit</a><button class="btn" data-act="print">Print</button>`)}
   ${sec('Overview',h`<p>${s.overview}</p>`)}
+  <div class="ai" id="aisum" data-id="${c.id}" aria-live="polite"></div>
   ${sec('Next steps',s.steps.length?h`<ul class="items">${s.steps.map((x,i)=>h`<li><label class="check"><input type="checkbox" data-act="step-done" data-c="${c.id}" data-i="${i}" ${x.done?'checked':''}><span>${x.t}</span></label></li>`)}</ul>`:h`<p class="soft">None.</p>`)}
   ${s.heard.length?sec('What they said',h`<dl class="facts" style="grid-template-columns:minmax(0,1fr);gap:0">${s.heard.map(x=>h`<dt class="small">${x.label}</dt><dd style="margin-bottom:14px">${x.text}</dd>`)}</dl>`,'From your notes, word for word'):''}
   ${s.raised.length?sec('Possible objections',items(s.raised,r=>h`<h3>“${r.q}”</h3><p class="soft">Your note: ${r.text}</p>`,true),'Matched by the words in your notes'):''}
@@ -695,6 +798,7 @@ function render(focus){
   st.hidden=!(ready()&&(smp||L&&!on));
   st.innerHTML=h`<div class="wrap">${L&&!on?h`<span>Call in progress with ${get('prospects',L.pid).name}. <a href="#/calls/${L.id}">Return to call</a></span>`:h`<span>Sample data. Every company and person here is made up.</span>`}${smp?h`<button class="link" style="padding:2px 0;font-size:14px" data-act="own">${DB.own&&DB.own.setupDone?'Back to '+(DB.own.ws.company||'your company'):'Set up for your company'}</button>`:''}</div>`.s;
   $$('textarea').forEach(grow);paintTry();paintSell();paintCall();tick();
+  const done=a==='calls'&&b&&!c&&ready()&&get('calls',b);if(done&&done.status==='done'&&done.lines.length){paintSum(done);if(aiOn()&&Date.now()-done.started-(done.secs||0)*1000<60000&&!done.summary.ai&&!sumState[DB.mode+done.id])aiSummary(done)}
   const t=$('h1');document.title=(t&&ready()?t.textContent+' | ':'')+'Deal Desk';
   if(focus){scrollTo(0,0);if(on&&matchMedia('(min-width:821px)').matches)$('#note').focus();else if(t)t.focus({preventScroll:true})}
 }
@@ -706,9 +810,12 @@ function ask(title,text,yes,act,data={}){
 const shut=()=>{if($('#dlg').open)$('#dlg').close()};
 const dropEdit=()=>{const c=live();if(c&&c.editing){c.editing=false;c.draft=''}};
 const fresh=()=>ui={pin:null,alt:0,edit:null,about:null};
+let ending=false;
 function addLine(c,w,t){
-  if(ui.edit!=null&&c.lines[ui.edit])Object.assign(c.lines[ui.edit],{w,t,q:ui.about||undefined});else c.lines.push({w,t,q:ui.about&&w==='them'?ui.about:undefined});
+  let l;
+  if(ui.edit!=null&&c.lines[ui.edit])l=Object.assign(c.lines[ui.edit],{w,t,q:ui.about||undefined});else c.lines.push(l={w,t,q:ui.about&&w==='them'?ui.about:undefined});
   fresh();c.draft='';c.editing=false;save();paintCall();
+  if(w==='them'&&l===[...c.lines].reverse().find(x=>x.w==='them')&&c.status==='live'&&aiOn()&&!ending&&!(l.ai&&l.ai.for===t))coachLine(c,l);
 }
 const ACT={
   own(){DB.mode='own';if(!DB.own)DB.own=blank();save();go(DB.own.setupDone?'#/prospects':'#/setup/1')},
@@ -734,7 +841,14 @@ const ACT={
     const k=get('cards',d.id),c={id:nid(),pid:k.pid,cardId:k.id,type:k.type,status:'live',started:Date.now(),lines:[],draft:'',draftW:'them',step:0,card:JSON.parse(JSON.stringify(k.card))};
     k.used=true;W().calls.push(c);fresh();save();go('#/calls/'+c.id)},
   goto(d){shut();go(d.u)},
-  end(d){const c=get('calls',d.id);if((c.draft||'').trim())addLine(c,c.draftW||'them',c.draft.trim());
+  'ai-toggle'(){if(DB.mode==='sample')DB.aiSample=!aiOn();else DB.aiOwn=!aiOn();coachN++;coach={};save();paintAI()},
+  'ai-coach'(){const c=live(),l=c&&[...c.lines].reverse().find(x=>x.w==='them');if(l)coachLine(c,l)},
+  'ai-sum':d=>aiSummary(get('calls',d.id)),
+  'ai-use'(d){const s=get('calls',d.id).summary;if(s.edited&&s.email.body!==s.ai.email)ask('Replace your draft?','You edited this email. The AI draft will replace your text.','Replace draft','ai-use-go',{id:d.id});else ACT['ai-use-go'](d)},
+  'ai-use-go'(d){const s=get('calls',d.id).summary;shut();if(!s.ai||!s.ai.email)return;s.email.body=s.ai.email;s.edited=true;save();render();toast('Draft replaced with the AI email');$('#body').scrollIntoView({block:'center'})},
+  'ai-try':aiTry,
+  end(d){const c=get('calls',d.id);if((c.draft||'').trim()){ending=true;addLine(c,c.draftW||'them',c.draft.trim());ending=false}
+    coachN++;coach={};
     c.secs=Math.round((Date.now()-c.started)/1000);c.status='done';c.summary=summarize(c);fresh();save();render(true)},
   'ask-reopen'(d){get('calls',d.id).summary.edited?ask('Reopen this call?','You edited the summary or email. They will be written again when you end the call.','Reopen call','reopen',{id:d.id}):ACT.reopen(d)},
   reopen(d){shut();if(live()){toast('End your other call first.');return}const c=get('calls',d.id);c.status='live';c.started=Date.now()-(c.secs||0)*1000;fresh();save();render(true)},
