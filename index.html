@@ -438,138 +438,174 @@ html:not(.js) .theme{display:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{.dock,.scrim,.route{display:none}}
 </style>
-<style id="compact">
-:root{--gut:clamp(22px,7vw,112px);--air:clamp(40px,7vh,68px)}
-body{font-size:16px;line-height:1.55}
-.open{min-height:0;padding-top:8vh;padding-bottom:20px}
-.open h1{font-size:clamp(44px,6.4vw,92px)}
-.open p{font-size:clamp(18px,1.6vw,22px);margin-top:18px}
-.hero{min-height:82svh;grid-template-columns:minmax(0,1fr) clamp(170px,17vw,240px);padding-block:5vh calc(var(--dock) + 8px)}
-.hero h1{font-size:clamp(60px,10vw,148px)}
-.hero p{font-size:clamp(19px,2vw,28px);margin-top:24px}
-.facts li{font-size:clamp(24px,3.2vw,44px);line-height:1.15;padding-block:.2em}
-.two h2,.h2{font-size:clamp(28px,3vw,42px)}
-.say{font-size:clamp(20px,2vw,28px)}
-.hire h2{font-size:clamp(30px,3.8vw,54px)}
-.hire p{margin-top:20px;font-size:18px}
-.step h2{font-size:clamp(30px,3.4vw,50px)}
-.step h2+p{font-size:clamp(18px,1.5vw,21px);margin-bottom:18px}
-.step>p:not(h2+p){margin-bottom:14px}
-.pinned .step{min-height:64svh}.pinned .step:first-child{min-height:58svh}
-.live .frame{height:min(62svh,34vw)}
-.ask{font-size:clamp(28px,3vw,44px)}
-.stops li{font-size:clamp(22px,2.2vw,32px);padding-block:8px}.stops li::before{top:calc(8px + .4em)}.stops li+li::after{bottom:calc(100% - 8px - .4em)}
-.roles summary{padding:16px 0}
-.roles h2{font-size:clamp(28px,2.8vw,42px)}
-.in{padding:6px 0 30px}
-.tally{margin-bottom:22px}
-.tally dd{font-size:clamp(40px,4.6vw,66px)}
-.did{margin-bottom:6px;gap:16px clamp(24px,5vw,72px)}
-.names{margin-top:8px}
-.names a{padding:16px 0}
-.names h2,.names h3{font-size:clamp(26px,2.8vw,40px)}
-.cases h2{font-size:clamp(30px,3.4vw,50px)}
-.cases .amt{font-size:clamp(20px,1.9vw,28px)}
-.follow li{font-size:clamp(19px,1.7vw,25px);padding:5px 0}
-.mini{font-size:clamp(24px,2.2vw,32px)!important}
-.season.live{height:calc(var(--n)*50vh)}
-.season h3{font-size:clamp(24px,2.5vw,36px)}
-.season ol{gap:36px}.season.live ol{gap:0}
-.season.live li{width:clamp(260px,29vw,400px)}
-.tell{font-size:16px;margin-top:12px}
-.season.live .tell{margin-top:30px}.season.live .top{padding-bottom:32px}
-.team,.teamline{font-size:clamp(44px,6.4vw,92px)}
-.season.live .team{font-size:clamp(30px,3.2vw,46px)}
-.guys>div{padding:15px 0}
-.guys dd{font-size:clamp(21px,2.1vw,30px)}
-.guys .xl{font-size:clamp(32px,4vw,58px)}
-.guys .sm{font-size:clamp(19px,1.7vw,24px)}
-.guys dd p{font-size:16px;margin-top:8px}
-.ball9 h3{font-size:clamp(26px,2.9vw,40px);margin-bottom:12px}
-.ball9 .step>p:last-child{font-size:16px}
-.pinned.ball9 .step{min-height:52svh}
-.diamond{width:min(100%,50svh)}
-.diamond strong{font-size:clamp(34px,4.2vw,62px)}.diamond strong.w{font-size:clamp(20px,2.4vw,34px)}
-.places li{font-size:clamp(28px,3.8vw,54px);line-height:1.3}
-.album{height:min(64svh,560px)}
-.pair{max-width:760px}.pair>div+div{margin-top:48px}
-.also{max-width:860px}
-.ph figcaption{font-size:14px}
-.peek{margin-top:28px;max-width:1100px}
-.works{gap:clamp(40px,7vh,68px);max-width:1040px;margin-inline:auto}
-.works h2{font-size:clamp(26px,2.8vw,40px)}
-.works p{font-size:16px;margin:10px 0 12px}
-.view>footer{padding-block:36px calc(var(--dock) + 30px)}
-.next strong{font-size:clamp(34px,4.4vw,64px)}
-.hook h1{font-size:clamp(24px,2.3vw,34px)}
-.slide.hook .q{font-size:clamp(32px,4.4vw,70px)}
-.num strong{font-size:clamp(80px,19vw,300px)}
-.num p{font-size:clamp(18px,1.7vw,25px)}
-.slide h2,.live .slide h2{font-size:clamp(28px,3vw,46px)}
-.what .lead{font-size:clamp(22px,2.2vw,34px)}
-.what ol li{font-size:16px}
-.fund li strong{font-size:clamp(34px,4.6vw,72px)}
-.ppl li{min-height:min(32svh,280px)}
-.ppl h3{font-size:clamp(23px,2vw,30px)}
-.sell li strong{font-size:clamp(24px,2.3vw,36px)}
-.sell blockquote p{font-size:clamp(23px,2.3vw,36px)}
-.take .in>div p,.weeks .in>div p{font-size:clamp(19px,1.6vw,25px)}
-.take.short .in>div p,.weeks .in>div p{font-size:clamp(22px,2.2vw,34px)}
-.srcs .next strong{font-size:clamp(36px,4.4vw,66px)}
+<style id="minimal">
+:root{--gut:max(22px,calc(50vw - 380px));--air:36px}
+body{font-size:15px;line-height:1.55}
+.home{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 22px calc(var(--dock) + 16px)}
+.home h1{font-size:34px;line-height:1.1;letter-spacing:-.03em}
+.home .tag{margin-top:8px;font-size:17px}
+.home .now{margin-top:14px;color:var(--soft);line-height:1.7}
+.home .side{margin-top:10px;color:var(--soft);font-style:italic}
+.home .peek{display:flex;justify-content:center;align-items:center;gap:10px;margin:26px 0 0;width:min(100%,520px)}
+.home .peek span,.home .peek span:nth-child(2){flex:1;min-width:0;order:0;grid-column:auto}
+.home .peek img{border-radius:8px}
+.home .peek span:nth-child(1){transform:rotate(-4deg)}.home .peek span:nth-child(3){transform:rotate(4deg)}
+.home .hi{margin-top:24px;max-width:30em;text-wrap:balance}
+.open{min-height:0;padding-top:56px;padding-bottom:4px}
+.open h1{font-size:32px;line-height:1.1;letter-spacing:-.03em;margin-left:0}
+.open p{font-size:16px;margin-top:8px}
+.two{grid-template-columns:1fr;gap:10px}
+.two h2,.h2,.mini,.teamline,.team{font-size:22px!important;letter-spacing:-.02em;margin-left:0}
+.teamline{margin-bottom:8px}
+.step h2{font-size:24px}
+.step h2+p{font-size:16px;margin-bottom:12px}
+.step>p:not(h2+p){margin-bottom:10px}
+.step{padding-block:2vh 5vh}
+.pinned .step,.pinned .step:first-child{min-height:42svh;padding-block:0}
+.pinned .step:first-child{min-height:38svh}
+.pinned .pin{height:calc(100svh - 96px)}
+.live .frame{height:min(44svh,360px)}
+.ask{font-size:24px;letter-spacing:-.02em}
+.stops li,.rounds.live .stops li{font-size:18px;letter-spacing:-.01em;padding-block:5px}
+.stops li::before,.rounds.live .stops li::before{top:calc(5px + .4em);width:7px;height:7px}.stops li+li::after,.rounds.live .stops li+li::after{bottom:calc(100% - 5px - .4em)}
+.stops small{font-size:13px}
+.pair{max-width:460px;margin-inline:auto;grid-template-columns:1fr 1fr;gap:14px}.pair>div+div{margin-top:28px;width:auto}
+.ph figcaption{font-size:13px;margin-top:6px}
+.roles summary{padding:12px 0}
+.roles h2{font-size:22px;letter-spacing:-.02em}
+.in{padding:2px 0 22px}
+.tally,.did{margin-bottom:14px}
+.tally dd,.tally div:first-child dd{font-size:34px;letter-spacing:-.03em}
+.tally{grid-template-columns:repeat(3,1fr);gap:16px}.tally div:first-child{grid-column:auto}
+.tally dt{font-size:13px;margin-top:2px}
+.did{gap:14px 32px}.did li{padding-block:2px}
+.did p[style]{margin-top:12px!important}
+.race p{padding:3px 0}.race i{height:8px}.race b{font-size:17px}
+.works{grid-template-columns:1fr 1fr;gap:30px 22px;max-width:none}
+.works a,.works li:nth-child(even) a{display:block}
+.works h2{font-size:20px;letter-spacing:-.02em;margin-top:10px}
+.works p{font-size:14px;margin:4px 0 6px}
+.works b{font-size:14px}
+.names{margin-top:4px}
+.names a{padding:12px 0}
+.names h2,.names h3,.cases h2{font-size:22px;letter-spacing:-.02em}
+.names p{font-size:14px}
+.cases .amt{font-size:18px}.cases .amt small{font-size:12px}
+.follow li{font-size:17px;padding:2px 0;letter-spacing:-.01em}
+.season .team{padding-top:var(--air)}
+.season ol{gap:22px;padding-block:16px}
+.season.live{height:calc(var(--n)*34vh)}
+.season.live ol{padding-top:0;padding-bottom:90px;gap:0}
+.season.live li{width:270px;padding-right:28px}
+.season.live .team{font-size:22px!important;top:9vh}
+.season.live .top{padding-bottom:28px}.season.live .tell{margin-top:24px}
+.season h3{font-size:20px;letter-spacing:-.02em}
+.season .when,.ball9 .when{font-size:13px;margin-bottom:4px}
+.tell{font-size:14px;margin-top:6px}
+.guys{margin-top:12px}
+.guys>div{padding:10px 0;grid-template-columns:8em 1fr}
+.guys dd,.guys .xl,.guys .sm{font-size:18px;line-height:1.3;letter-spacing:-.01em}
+.guys .xl{font-size:24px}
+.guys dd p{font-size:14px;margin-top:4px}
+.ball9 h3{font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
+.ball9 .step>p:last-child{font-size:14px}
+.pinned.ball9 .step{min-height:36svh}
+.diamond{width:min(100%,280px);height:auto}
+.diamond strong,.diamond strong.w{font-size:30px}.diamond span{font-size:13px}
+.facts li{font-size:18px;letter-spacing:-.01em;line-height:1.4;padding-block:.1em}
+.places{margin-top:14px}
+.places li{font-size:22px;line-height:1.55;letter-spacing:-.02em}
+.places .pin{height:calc(100svh - 160px)}
+.album{height:min(50svh,420px)}
+.also{max-width:none;grid-template-columns:1fr 1fr}.also .ph{max-width:220px}
+.view>footer{padding-block:28px calc(var(--dock) + 24px)}
+.next strong{font-size:22px;letter-spacing:-.02em}.next span{font-size:13px}
+.hook h1{font-size:20px}
+.slide.hook .q{font-size:36px;line-height:1.12;letter-spacing:-.03em;max-width:16em}
+.num strong{font-size:96px}
+.num p{font-size:17px;margin-top:10px}
+.slide h2,.live .slide h2{font-size:24px}
+.what .lead{font-size:22px;line-height:1.3;letter-spacing:-.02em}
+.what ol li{font-size:14px}
+.what .in,.sell .in,.weeks .in,.take .in,.srcs .in{grid-template-columns:minmax(0,1fr);gap:16px}
+.srcs .next{grid-column:1}
+.fund li strong{font-size:30px;letter-spacing:-.02em}
+.ppl ul,.ppl ul[data-n]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ppl li,.ppl ul[data-n] li{min-height:0;padding:14px;font-size:14px}
+.ppl h3,.ppl ul[data-n] h3{font-size:18px;letter-spacing:-.01em}
+.ppl .role+p{margin-top:10px}.ppl ul{margin-top:16px}
+.sell li strong{font-size:21px;letter-spacing:-.02em;margin-bottom:4px}
+.sell li p,.fund li p,.ppl li p{font-size:14px}
+.sell blockquote p{font-size:22px;letter-spacing:-.02em}
+.take .in>div p,.weeks .in>div p,.take.short .in>div p{font-size:18px;line-height:1.5;letter-spacing:-.01em}
+.srcs .next strong{font-size:32px}
+.src{font-size:13px}
 @media (max-width:760px){
-  :root{--air:40px}
-  body{font-size:16px}
-  .hero{grid-template-columns:1fr;min-height:0;padding-top:6vh}
-  .hero h1{font-size:19vw}
-  .hero .head{width:52%;margin-top:24px}
-  .open h1{font-size:13vw}
-  .team,.teamline{font-size:13vw}
-  .cases h2{font-size:9vw}
-  .tally dd{font-size:44px}.tally div:first-child dd{font-size:15vw}
-  .pinned .step,.pinned .step:first-child{min-height:48svh;padding-top:5vh}
-  .pinned.ball9 .step{min-height:44svh}
-  .pinned .pin{height:34svh}
-  .diamond{width:auto;height:29svh}
-  .places li{font-size:8.6vw}
-  .places .pin{height:34svh}
-  .rounds.live .stops li{font-size:22px;padding-block:5px}.rounds.live .stops li::before{top:calc(5px + .4em)}.rounds.live .stops li+li::after{bottom:calc(100% - 5px - .4em)}
-  .pair>div+div{margin-top:0}.pair{grid-template-columns:1fr 1fr;gap:12px}.pair>div+div{width:auto}
-  .also .ph{max-width:240px}
-  .works{gap:44px}
-  .ph.head{max-width:200px}
-  .slide.hook,.slide.num,.slide.take{min-height:56svh}
-  .slide{padding-block:40px}
-  .slide.hook .q{font-size:8.4vw}.num strong{font-size:24vw}
-  .fund li strong{font-size:11vw}
-  .ppl li{min-height:0}
+  :root{--air:28px;--gut:30px}
+  body{font-size:15px}
+  .home h1{font-size:30px}
+  .home .tag{font-size:16px}
+  .open{padding-top:36px}
+  .pinned .pin{height:28svh}
+  .pinned .step,.pinned .step:first-child,.pinned.ball9 .step{min-height:36svh;padding-top:3vh}
+  .live .frame{height:100%}
+  .diamond{width:auto;height:26svh}
+  .works{grid-template-columns:1fr;gap:18px}
+  .works a,.works li:nth-child(even) a{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:start}
+  .works li:nth-child(even) .screen{order:0}
+  .works h2{margin-top:0;font-size:18px}
+  .names a,.cases a{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+  .names a p:not(.amt){grid-column:1/-1;grid-row:2}
+  .cases .amt{text-align:right}.cases .amt small{display:none}
+  .places .pin{height:30svh}
+  .places li{font-size:20px}
+  .slide.hook,.slide.num,.slide.take{min-height:46svh}
+  .slide{padding-block:28px}
+  .slide.hook .q{font-size:28px}.num strong{font-size:72px}
+  .fund li strong{font-size:28px}
+  .ppl ul,.ppl ul[data-n]{grid-template-columns:1fr}
+  .what ol{margin:16px 0}
 }
 </style>
-<style id="cover">
-.hero{grid-template-columns:minmax(0,1fr) min(36vw,440px,56svh);align-content:center}
-.hero .head{grid-column:2;grid-row:1/span 2;align-self:center}
-.hero h1{grid-column:1;grid-row:1;align-self:end;font-size:clamp(60px,10vw,148px)}
-.hero p{grid-column:1;grid-row:2;align-self:start}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&amp;display=swap">
+<style id="prints">
+.home{display:grid;grid-template-columns:minmax(0,360px) minmax(0,520px);gap:40px;justify-content:center;align-content:center;align-items:center;text-align:left}
+.home .hi{margin-top:18px}
+.prints{min-width:0;touch-action:pan-y}
+.fan{position:relative;height:390px}
+.print{position:absolute;left:50%;top:14px;width:250px;margin-left:-125px;padding:10px 10px 0;background:#fdfcf8;color:#20242c;border-radius:3px;box-shadow:0 14px 30px -14px rgba(4,16,31,.45),0 1px 3px rgba(4,16,31,.14);transition:transform .5s var(--ease),opacity .4s;cursor:pointer}
+.print img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#dde3e8}
+.print figcaption{font:500 21px/1 "Caveat",cursive;text-align:center;padding:12px 0 14px;white-space:nowrap;overflow:hidden}
+.flip{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--soft);font-size:13px;font-variant-numeric:tabular-nums}
+.flip button{width:44px;height:44px;font-size:18px}
+.trip{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:14px}
+.trip li{border:1px solid var(--rule);border-radius:99px;padding:3px 12px;font-size:14px}
+.also{grid-template-columns:1fr}
 @media (max-width:760px){
-  .hero{grid-template-columns:1fr}
-  .hero h1,.hero p,.hero .head{grid-column:1;grid-row:auto}
-  .hero .head{width:100%;max-width:none;justify-self:stretch;margin-top:22px}
-  .hero .head img{aspect-ratio:4/5;max-height:56svh;object-fit:cover;object-position:50% 25%}
+  .home{grid-template-columns:minmax(0,1fr);gap:14px;text-align:center;align-content:start;padding:28px 22px calc(var(--dock) + 16px)}
+  .home .side,.home .hi{margin-top:8px}
+  .home .now{margin-top:8px}
+  .prints{order:-1;overflow:hidden;margin-inline:-22px}
+  .who{order:0}
+}
+@media (max-width:760px) and (max-height:720px){
+  .home{gap:8px;padding-top:16px}.fan{height:232px}.print{width:138px;margin-left:-69px}.print figcaption{font-size:15px;padding:6px 0 8px}.flip button{height:32px}.home .now{line-height:1.5}
+  .fan{height:292px}
+  .print{width:180px;margin-left:-90px;padding:8px 8px 0;top:8px}
+  .print figcaption{font-size:18px;padding:8px 0 10px}
 }
 </style>
 </head>
 <body>
 <a class="skip" href="#main">skip to content</a>
 <main id="main">
-<article class="view " id="home" data-title="saahil kapoor">
-<header class="hero"><h1><span data-drift="-.05">saahil</span><span data-drift=".09">kapoor</span></h1>
-<figure class="ph head"><img src="photos/hero.jpg" alt="saahil kapoor" width="1200" height="1500" fetchpriority="high" decoding="async"></figure>
-<p>part seller, part engineer. i&nbsp;build go-to-market.</p></header>
-<section data-turn><h2 class="sr">right now</h2><ul class="facts">
-<li data-lit>syracuse senior, graduating may 2027</li><li data-lit>gtm intern at redrob, june to december 2026</li><li data-lit>looking for sdr roles</li></ul></section>
-<section data-turn><div class="two"><h2 data-rise>current sidequest</h2><p class="say" data-rise>getting really good at golf and padel, and lifting a lot.</p></div></section>
-<section data-turn><div class="teaser"><h2 class="h2" data-rise>seven projects around sales, go-to-market and security</h2><p data-rise><a class="link" href="#projects">see all seven</a></p></div>
-<a class="peek" href="#projects" aria-label="see all projects"><span data-drift=".05"><img src="images/gtm-agent-console.png" data-live="https://saahilkapoor-gtm.github.io/images/gtm-agent-console.png" alt="screenshot of gtm agent console" width="1440" height="900" loading="lazy" decoding="async"></span><span data-drift=".15"><img src="images/vex-pitch.png" data-live="https://saahilkapoor-gtm.github.io/images/vex-pitch.png" alt="screenshot of vex" width="1440" height="900" loading="lazy" decoding="async"></span><span data-drift=".09"><img src="images/cadence.png" data-live="https://saahilkapoor-gtm.github.io/images/cadence.png" alt="screenshot of cadence" width="1440" height="900" loading="lazy" decoding="async"></span></a></section>
-<section class="hire" data-turn><h2 data-rise>if you're hiring sdrs, i&nbsp;would value a chat.</h2><p data-rise><a class="link" href="mailto:sakapoor@syr.edu">sakapoor@syr.edu</a></p></section><footer data-turn><a class="next" href="#about"><span>next</span><strong>about</strong></a></footer></article>
+<article class="view " id="home" data-title="saahil kapoor"><div class="home"><div class="who"><h1>saahil kapoor</h1>
+<p class="tag">part seller, part engineer. i&nbsp;build go-to-market.</p>
+<ul class="now"><li>syracuse senior, graduating may 2027</li><li>gtm intern at redrob, june to december 2026</li><li>looking for sdr roles</li></ul>
+<p class="side">current sidequest: getting really good at golf and padel, and lifting a lot.</p>
+<p class="hi">if you're hiring sdrs, i&nbsp;would value a chat.<br><a class="link" href="mailto:sakapoor@syr.edu">sakapoor@syr.edu</a></p></div>
+<div class="prints" role="region" aria-roledescription="carousel" aria-label="photos"><div class="fan"><figure class="print"><img src="photos/headshot.jpg" alt="that's me" width="800" height="1000" decoding="async" style="object-position:50% 25%"><figcaption>that's me</figcaption></figure><figure class="print"><img src="photos/warm-trip.jpg" alt="mexico" width="800" height="1000" decoding="async" style="object-position:50% 70%"><figcaption>mexico</figcaption></figure><figure class="print"><img src="photos/dinner.jpg" alt="my 21st birthday dinner" width="800" height="1000" decoding="async" style="object-position:60% 70%"><figcaption>my 21st birthday dinner</figcaption></figure><figure class="print"><img src="photos/syracuse.jpg" alt="syracuse" width="800" height="1000" decoding="async" style="object-position:50% 70%"><figcaption>syracuse</figcaption></figure><figure class="print"><img src="photos/new-york.jpg" alt="new york, when my dad visited" width="800" height="1000" decoding="async" style="object-position:50% 60%"><figcaption>new york, when my dad visited</figcaption></figure><figure class="print"><img src="photos/milano-cortina.jpg" alt="milano cortina 2026" width="800" height="1000" decoding="async" style="object-position:50% 60%"><figcaption>milano cortina 2026</figcaption></figure><figure class="print"><img src="photos/prague.jpg" alt="prague" width="800" height="1000" decoding="async" style="object-position:50% 70%"><figcaption>prague</figcaption></figure><figure class="print"><img src="photos/sicily.jpg" alt="sicily" width="800" height="1000" decoding="async" style="object-position:28% 50%"><figcaption>sicily</figcaption></figure><figure class="print"><img src="photos/edinburgh.jpg" alt="arthur's seat, edinburgh, 6am" width="800" height="1000" decoding="async" style="object-position:50% 45%"><figcaption>arthur's seat, edinburgh, 6am</figcaption></figure><figure class="print"><img src="photos/morocco.jpg" alt="morocco" width="800" height="1000" decoding="async" style="object-position:50% 40%"><figcaption>morocco</figcaption></figure></div>
+<p class="flip"><button type="button" data-d="-1" aria-label="previous photo">&larr;</button><span aria-live="polite"></span><button type="button" data-d="1" aria-label="next photo">&rarr;</button></p></div></div></article>
 <article class="view " id="about" data-title="about, saahil kapoor"><header class="open"><h1>about</h1><p>my story so far, told as funding rounds.</p></header>
 <section data-turn><div class="chapters rounds"><div class="steps"><div class="step" style="--r:1"><h2>pre-seed</h2><p>growing up</p><p>i was born in california, moved to seattle for six years, then moved back to california. my love for the seahawks and mariners started in seattle.</p>
 <p>as a kid i wanted to do broadcast and digital journalism, so i made <a class="link" href="https://www.youtube.com/@thehawkalert5602">the hawk alert</a>, a seahawks podcast on youtube.</p>
@@ -579,8 +615,8 @@ body{font-size:16px;line-height:1.55}
 <p>i also cold called at a commercial real estate brokerage in dallas. real estate runs in the family on my dad's side.</p></div><div class="step" style="--r:3"><h2>series a</h2><p>redrob, and a big 2026</p><p>i interned at redrob, with the summer in new york city.</p>
 <p>i also studied abroad in london for half the year and visited my dad in japan. four continents in one year.</p></div><div class="step" style="--r:4"><h2>what's next</h2><p>the role i want</p><p>i want an sdr role at a series b or series c company with a lean sales team of about 20 to 30 people, booking meetings for account executives under a leader with a record of good exits.</p>
 <p>most of all, i want to learn from the salespeople: what they do, how and why they do it, and how they got into their roles.</p></div></div>
-<div class="pin"><div class="frame"><div class="slot card on" style="--r:1"><ol class="stops"><li>california</li><li>seattle, six years</li><li>california</li></ol></div><div class="slot card" style="--r:2"><p class="ask">why should we choose you?</p></div><div class="slot pic" style="--r:3"><figure class="ph "><img src="photos/new-york.jpg" alt="new york, with my dad" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>new york, when my dad came to visit during my internship</figcaption></figure></div><div class="slot card" style="--r:4"><ul class="stops"><li>sdr</li><li>series b to c</li><li>20 to 30 people<small>in the sales org</small></li></ul></div></div></div></div></section>
-<section data-turn><h2 class="sr">photos</h2><div class="pair"><div data-rise><figure class="ph "><img src="photos/syracuse.jpg" alt="syracuse" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>syracuse</figcaption></figure></div><div data-rise><figure class="ph "><img src="photos/dinner.jpg" alt="my 21st birthday dinner" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>my 21st birthday dinner</figcaption></figure></div></div></section><footer data-turn><a class="next" href="#work"><span>next</span><strong>work</strong></a></footer></article>
+<div class="pin"><div class="frame"><div class="slot card on" style="--r:1"><ol class="stops"><li>california</li><li>seattle, six years</li><li>california</li></ol></div><div class="slot card" style="--r:2"><p class="ask">why should we choose you?</p></div><div class="slot card" style="--r:3"><ul class="stops"><li>new york</li><li>london</li><li>japan</li></ul></div><div class="slot card" style="--r:4"><ul class="stops"><li>sdr</li><li>series b to c</li><li>20 to 30 people<small>in the sales org</small></li></ul></div></div></div></div></section>
+<footer data-turn><a class="next" href="#work"><span>next</span><strong>work</strong></a></footer></article>
 <article class="view " id="work" data-title="work, saahil kapoor"><header class="open"><h1>work</h1><p>six roles. open any row for details.</p></header>
 <section data-turn><div class="roles"><details open><summary><h2>redrob</h2><p>gtm intern</p><p class="soft">june to december 2026</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><dl class="tally"><div><dt>cold calls</dt><dd>4,000+</dd></div><div><dt>sqls</dt><dd>68</dd></div><div><dt>partnership meetings</dt><dd>20</dd></div></dl>
 <div class="did"><div class="prose"><p>i worked on university partnerships. redrob set out to bring micro-credentials to students in india, with a proctored portal and certifications in robotics, cybersecurity, data science, computer science, ai and machine learning. i reached out to universities and built relationships with them.</p>
@@ -612,8 +648,8 @@ body{font-size:16px;line-height:1.55}
 <div data-rise><dt>right now</dt><dd>jsn and ernest jones<p>ernest is the green dot captain of the defense. he keeps his head down, loves his team and embodies a tough, under-the-radar seattle.</p></dd></div>
 <div data-rise><dt>still obsessed</dt><dd class="sm">my roommates and i break down plays and watch film.</dd></div></dl></section>
 <section data-turn><h2 class="teamline" data-rise>mariners</h2><div class="chapters pinned ball9"><div class="steps"><div class="step"><p class="when">where it started</p><h3>my first trip to safeco field</h3><p>i fell in love with the mariners there.</p></div><div class="step"><p class="when">july 2021</p><h3>dylan moore's grand slam</h3><p>it completed a comeback from 7-0 down against the astros.</p></div><div class="step"><p class="when">september 30, 2022</p><h3>cal raleigh's walk-off</h3><p>with the game tied in the ninth against the a's, it ended the playoff drought.</p></div><div class="step"><p class="when">october 2025</p><h3>jorge polanco in the 15th</h3><p>his walk-off single against the tigers sent us to the alcs. my favorite.</p></div><div class="step hurt"><p class="when">alcs game 7, october 2025</p><h3>george springer</h3><p>springer's three-run homer off bazardo. my worst mariners heartbreak. i still think we should have left the previous pitcher in.</p></div></div><div class="pin"><div class="diamond" data-legs="0,0.25,0.5,0.75,0.93" aria-hidden="true"><svg viewBox="0 0 200 200"><path class="u" d="M100 186L186 100L100 14L14 100Z"/><path class="d" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0.07" d="M100 186L186 100L100 14L14 100Z"/><rect class="hit" x="95" y="181" width="10" height="10" transform="rotate(45 100 186)"/><rect class="hit" x="181" y="95" width="10" height="10" transform="rotate(45 186 100)"/><rect class="hit" x="95" y="9" width="10" height="10" transform="rotate(45 100 14)"/><rect class="hit" x="9" y="95" width="10" height="10" transform="rotate(45 14 100)"/></svg><div class="call on"><strong class=w>safeco field</strong><span></span></div><div class="call"><strong>11-8</strong><span>from 7-0 down</span></div><div class="call"><strong>1-1</strong><span>in the ninth</span></div><div class="call"><strong>15th</strong><span>inning</span></div><div class="call"><strong>game 7</strong><span></span></div></div></div></div></section>
-<section data-turn><h2 class="sr">also</h2><div class="also"><ul class="facts"><li data-lit>golf</li><li data-lit>padel</li><li data-lit>lifting</li></ul><div data-rise><figure class="ph "><img src="photos/warm-trip.jpg" alt="mexico" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>mexico</figcaption></figure></div></div></section>
-<section data-turn><h2 class="h2" data-rise>2026, on a map</h2><div class="places"><ul class="steps"><li class="step">new york</li><li class="step">london</li><li class="step">edinburgh</li><li class="step">dublin</li><li class="step">amsterdam</li><li class="step">brussels</li><li class="step">prague</li><li class="step">copenhagen</li><li class="step">milan</li><li class="step">rome</li><li class="step">sicily</li><li class="step">malta</li><li class="step">barcelona</li><li class="step">lisbon</li><li class="step">morocco</li><li class="step">japan</li><li class="step">mexico</li></ul><div class="pin"><div class="album"><figure class="ph on" data-from="0"><img src="photos/new-york.jpg" alt="new york, with my dad" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>new york, when my dad came to visit during my internship</figcaption></figure><figure class="ph " data-from="2"><img src="photos/edinburgh.jpg" alt="arthur's seat, edinburgh, 6am" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>arthur's seat, edinburgh, 6am</figcaption></figure><figure class="ph " data-from="6"><img src="photos/prague.jpg" alt="prague" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>prague</figcaption></figure><figure class="ph " data-from="8"><img src="photos/milano-cortina.jpg" alt="milano cortina 2026" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>milano cortina 2026</figcaption></figure><figure class="ph " data-from="10"><img src="photos/sicily.jpg" alt="sicily" width="1600" height="1200" loading="lazy" decoding="async"><figcaption>sicily</figcaption></figure><figure class="ph " data-from="14"><img src="photos/morocco.jpg" alt="morocco" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>morocco</figcaption></figure></div></div></div></section><footer data-turn><a class="next" href="#home"><span>next</span><strong>home</strong></a></footer></article>
+<section data-turn><h2 class="sr">also</h2><div class="also"><ul class="facts"><li data-lit>golf</li><li data-lit>padel</li><li data-lit>lifting</li></ul></div></section>
+<section data-turn><h2 class="h2" data-rise>2026, on a map</h2><ul class="trip"><li>new york</li><li>london</li><li>edinburgh</li><li>dublin</li><li>amsterdam</li><li>brussels</li><li>prague</li><li>copenhagen</li><li>milan</li><li>rome</li><li>sicily</li><li>malta</li><li>barcelona</li><li>lisbon</li><li>morocco</li><li>japan</li><li>mexico</li></ul></section><footer data-turn><a class="next" href="#home"><span>next</span><strong>home</strong></a></footer></article>
 </main>
 <div class="scrim" aria-hidden="true"></div>
 <div class="dock">
@@ -836,6 +872,28 @@ if(still.addEventListener)still.addEventListener('change',mode);
 addEventListener('beforeprint',stopMotion);
 mode();show();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){placePuck();safely(function(){measure(cur);wake()})});
+})();
+</script>
+<script>
+(function(){
+var box=document.querySelector('.prints');if(!box)return;
+var c=[].slice.call(box.querySelectorAll('.print')),n=c.length,i=0,out=box.querySelector('.flip span'),x=0,last=0;
+function draw(){var step=window.innerWidth>760?92:62;c.forEach(function(e,j){
+  var o=((j-i)%n+n)%n;if(o>n/2)o-=n;var a=Math.abs(o),s=e.style;
+  s.transform='translate('+(o*step)+'px,'+(a*a*6)+'px) rotate('+(o*6)+'deg) scale('+(1-a*.09)+')';
+  s.opacity=a>2?0:1;s.visibility=a>2?'hidden':'visible';s.zIndex=10-a;e.setAttribute('aria-hidden',o?'true':'false')});
+  out.textContent=(i+1)+' / '+n}
+function go(d){i=((i+d)%n+n)%n;draw()}
+box.addEventListener('click',function(e){var b=e.target.closest('button'),p=e.target.closest('.print');
+  if(b)go(+b.dataset.d);else if(p){var j=c.indexOf(p);if(j===i)go(1);else{i=j;draw()}}});
+box.addEventListener('touchstart',function(e){x=e.touches[0].clientX},{passive:true});
+box.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-x;if(Math.abs(d)>35)go(d<0?1:-1)},{passive:true});
+box.addEventListener('wheel',function(e){
+  var side=Math.abs(e.deltaX)>Math.abs(e.deltaY),d=side?e.deltaX:e.deltaY;
+  if(!side&&document.documentElement.scrollHeight>window.innerHeight+4)return;
+  e.preventDefault();var t=Date.now();if(Math.abs(d)<8)return;if(t-last>260){go(d>0?1:-1);last=t}},{passive:false});
+document.addEventListener('keydown',function(e){if(!box.offsetParent)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+window.addEventListener('resize',draw);draw();
 })();
 </script>
 </body>
