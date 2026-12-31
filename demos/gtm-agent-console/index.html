@@ -3,539 +3,870 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GTM Agent Console: online demo</title>
-<meta name="description" content="Clickable demo of GTM Agent Console. Made-up data, saved only in your browser.">
+<title>GTM Agent Console</title>
+<meta name="description" content="Plan an outbound campaign without a GTM engineer: target profile, search strings, ranked accounts, emails and a pre-send check.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232346C7'/%3E%3Crect x='7' y='20' width='18' height='3' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap">
 <style>
-:root { --bg:#F1F3EC; --side:#E8ECE1; --ink:#101A14; --muted:#53625A; --line:#C9D1C2; --soft:#EDF0E7; --accent:#14513D; --accent-soft:#E3F0C4; --lime:#C8E64A; --warn:#8A5A00; --warn-soft:#FBF1DC; --bad:#B3261E; --bad-soft:#FBE8E6;
-  --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif; --body:"IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif; --code:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace; }
-html { color-scheme:light; }
+/* One accent: pen blue. It marks what is yours to fill in, or your next move. Everything else is ink on white. */
+:root {
+  --ink:#1C2230; --muted:#596273; --line:#DCE0E8; --field:#8A93A5; --rail:#F5F6F9; --accent:#2346C7; --accent-dark:#1A369E; --accent-soft:#E8EDFC;
+  --font:"Schibsted Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
 * { box-sizing:border-box; }
 [hidden] { display:none !important; }
-
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.55 var(--body); -webkit-font-smoothing:antialiased; }
-h1,h2,h3,h4,p { margin:0; }
-h1,h2,h3 { text-wrap:balance; }
-button,select,input,textarea { font:inherit; color:inherit; }
+html { color-scheme:light; -webkit-text-size-adjust:100%; }
+body { margin:0; background:#fff; color:var(--ink); font:400 16px/1.55 var(--font); -webkit-font-smoothing:antialiased; }
+h1,h2,h3,p,ul,ol,dl,dd,pre { margin:0; padding:0; }
+ul,ol { list-style:none; }
+h1 { font-size:32px; line-height:1.15; font-weight:700; letter-spacing:-.02em; text-wrap:balance; }
+h1:focus { outline:none; }
+h2 { font-size:20px; line-height:1.3; font-weight:650; letter-spacing:-.01em; }
+h3 { font-size:16px; line-height:1.4; font-weight:650; }
+a { color:var(--accent); text-underline-offset:3px; }
+button,input,textarea,select { font:inherit; color:inherit; }
+button { cursor:pointer; }
 :focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-/* banner and masthead */
-.banner { background:var(--ink); color:#fff; font-size:13.5px; text-align:center; padding:9px 16px; }
-.banner a { color:var(--lime); font-weight:600; margin-left:6px; }
-.side { display:flex; flex-wrap:wrap; align-items:center; gap:14px 36px; padding:14px max(20px,calc((100% - 1160px) / 2)); background:var(--accent); color:#fff; }
-.side :focus-visible, .banner :focus-visible { outline-color:var(--lime); }
-.brand { display:flex; align-items:center; gap:12px; }
-.mark { width:38px; height:38px; flex:none; }
-.brand strong { display:block; font:700 22px/1 var(--display); letter-spacing:-.02em; }
-.brand span { display:block; margin-top:4px; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--lime); }
-.side nav { display:flex; gap:6px; }
+.sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.muted { color:var(--muted); }
+.small { font-size:14px; line-height:1.5; }
+.blank { color:var(--accent); background:var(--accent-soft); border-bottom:2px solid var(--accent); padding:0 4px; overflow-wrap:anywhere; }
+.val { color:var(--accent); overflow-wrap:anywhere; }
 
-.navbtn { padding:8px 16px; border:1px solid transparent; border-radius:4px; background:none; color:#D5E3DA; font-weight:500; font-size:15px; cursor:pointer; }
-.navbtn:hover { background:rgba(255,255,255,.1); color:#fff; }
-.navbtn.on { background:var(--lime); color:var(--ink); font-weight:600; }
-.reset { margin-left:auto; border-color:rgba(255,255,255,.4); color:#fff; }
-.topbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px; max-width:1160px; margin:0 auto; padding:44px 0 20px; border-bottom:2px solid var(--ink); }
-.topbar h1 { font:800 64px/.95 var(--display); letter-spacing:-.04em; }
-.topbar p { color:var(--muted); font-size:14.5px; margin-top:8px; max-width:52em; }
-.content { display:grid; grid-template-columns:minmax(0,1fr); gap:24px; max-width:1160px; margin:0 auto; padding:28px 0 96px; }
-.about { border-left:4px solid var(--accent); background:var(--accent-soft); padding:12px 16px; font-size:14.5px; }
-/* panels, fields, buttons */
-.panel { background:#fff; border:1.5px solid var(--ink); border-radius:4px; padding:26px; display:grid; grid-template-columns:minmax(0,1fr); gap:22px; min-width:0; }
-.panel.flush { padding:0; gap:0; overflow:hidden; }
-.head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:16px; }
-.head > div:first-child { flex:1 1 240px; min-width:0; }
-.head h2 { font:700 24px/1.2 var(--display); letter-spacing:-.02em; }
-.head h3 { font:400 30px/1.1 var(--display); }
+/* shell */
+.head { position:fixed; inset:0 auto auto 0; width:248px; padding:28px 16px 0; }
+body::before { content:""; position:fixed; inset:0 auto 0 0; width:248px; background:var(--rail); border-right:1px solid var(--line); }
+.brand { display:inline-block; margin:0 12px 28px; padding:0; border:0; background:none; font-weight:700; font-size:17px; letter-spacing:-.01em; text-align:left; }
+.nav { display:grid; gap:2px; }
+.nav button { display:flex; align-items:center; gap:12px; width:100%; min-height:42px; padding:8px 12px; border:0; border-radius:6px; background:none; text-align:left; font-size:15px; color:var(--muted); }
+.nav button:hover { color:var(--ink); background:#EBEDF2; }
+.nav button[aria-current] { color:var(--ink); font-weight:650; background:#fff; box-shadow:inset 0 0 0 1px var(--line); }
+.nav .n { width:12px; font-variant-numeric:tabular-nums; }
+.nav button[aria-current] .n { color:var(--accent); }
+.nav .long { flex:1; } .nav .short { display:none; }
+.nav .c { font-size:13px; font-weight:400; color:var(--muted); font-variant-numeric:tabular-nums; }
+.foot { position:fixed; inset:auto auto 0 0; width:248px; padding:0 28px 24px; display:grid; gap:14px; font-size:13px; line-height:1.5; color:var(--muted); }
+.foot .links { display:flex; flex-wrap:wrap; gap:6px 16px; }
+main { margin-left:248px; padding:56px 56px 96px; }
+.page { max-width:760px; display:grid; grid-template-columns:minmax(0,1fr); gap:40px; }
+.page.wide { max-width:1000px; }
+.top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:20px; }
+.top > div:first-child { flex:1 1 300px; min-width:0; display:grid; gap:10px; }
+.top p { color:var(--muted); max-width:60ch; }
+.next { display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; }
 
-.head p { color:var(--muted); font-size:14.5px; margin-top:4px; max-width:44em; }
-.count,.pill { border-radius:4px; background:var(--soft); color:var(--muted); font-size:12.5px; font-weight:600; padding:3px 10px; white-space:nowrap; }
-.pill.hi { background:var(--accent-soft); color:var(--accent); } .pill.mid { background:var(--warn-soft); color:var(--warn); } .pill.lo { background:var(--bad-soft); color:var(--bad); }
-.lbl { display:block; font-size:13.5px; font-weight:600; margin-bottom:8px; }
-textarea,input[type=text] { width:100%; background:#fff; border:1px solid var(--line); border-radius:4px; padding:11px 14px; }
-textarea { resize:vertical; min-height:104px; }
-textarea:focus,input[type=text]:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
-.btn { border:1px solid var(--line); background:#fff; border-radius:4px; padding:10px 18px; cursor:pointer; font-weight:600; font-size:15px; }
-.btn:hover:not(:disabled) { border-color:var(--accent); color:var(--accent); }
-.btn.primary { background:var(--ink); border-color:var(--ink); color:#fff; }
-.btn.primary:hover:not(:disabled) { background:var(--accent); color:#fff; }
-.btn.big { padding:14px 24px; font-size:16px; } .btn.grow { flex:0 1 320px; } .btn.sm { padding:7px 13px; font-size:14px; }
-.btn.danger:hover:not(:disabled) { border-color:var(--bad); color:var(--bad); }
-button:disabled { opacity:.45; cursor:not-allowed; }
-.actions,.seg { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
-.seg button { border:1px solid var(--line); background:#fff; border-radius:4px; padding:8px 16px; cursor:pointer; font-size:14.5px; }
+/* buttons */
+.btn { min-height:44px; padding:10px 18px; border:1px solid var(--field); border-radius:6px; background:#fff; font-weight:600; font-size:15px; line-height:1.4; }
+.btn:hover { border-color:var(--ink); }
+.btn.go { background:var(--accent); border-color:var(--accent); color:#fff; }
+.btn.go:hover { background:var(--accent-dark); border-color:var(--accent-dark); }
+.btn.sm { min-height:36px; padding:6px 12px; font-size:14px; flex:none; }
+.btn:disabled { background:var(--rail); border-color:var(--line); color:var(--muted); cursor:not-allowed; }
+.txt { min-height:32px; padding:4px 0; border:0; background:none; color:var(--accent); font-weight:600; font-size:14px; text-align:left; text-decoration:underline; text-decoration-color:transparent; text-underline-offset:3px; }
+.txt:hover { text-decoration-color:currentColor; }
+.foot .txt { min-height:24px; padding:0; font-size:13px; }
 
-.seg button:hover:not(:disabled) { border-color:var(--accent); }
-.seg button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:#fff; font-weight:600; }
-.note { color:var(--muted); font-size:14px; }
-.iconbtn { min-width:38px; height:36px; padding:0 8px; border:0; border-radius:4px; background:none; color:var(--muted); cursor:pointer; font-size:13px; font-weight:600; }
-.iconbtn:hover:not(:disabled),.iconbtn.warn { background:var(--bad-soft); color:var(--bad); }
-/* agent steps */
-.vsteps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); border-top:1.5px solid var(--ink); border-bottom:1.5px solid var(--ink); }
-.vstep + .vstep { border-left:1px solid var(--line); }
-.vstep button { display:grid; align-content:start; gap:10px; width:100%; height:100%; padding:16px 14px; border:0; background:none; text-align:left; cursor:pointer; }
-.vstep button:hover { background:var(--soft); }
-.vstep.done button { background:var(--accent-soft); }
-.dot { width:30px; height:30px; border-radius:4px; display:grid; place-items:center; font-size:13px; font-weight:600; background:#fff; border:2px solid var(--line); color:var(--muted); }
-.running .dot { border-color:var(--accent); } .done .dot { background:var(--accent); border-color:var(--accent); color:#fff; }
-.vstep strong { display:block; font-size:15.5px; }
-.vstep small { display:block; color:var(--muted); font-size:13.5px; line-height:1.45; margin-top:2px; }
-.spin { width:14px; height:14px; border-radius:50%; border:2px solid var(--accent-soft); border-top-color:var(--accent); animation:spin .8s linear infinite; }
+/* home */
+body.home::before { display:none; }
+body.home .head { position:static; width:auto; max-width:1008px; margin:0 auto; padding:28px 24px 0; }
+body.home .brand { margin:0; } body.home .nav { display:none; }
+body.home main { margin:0 auto; max-width:1008px; padding:72px 24px 64px; }
+body.home .foot { position:static; width:auto; max-width:1008px; margin:0 auto; padding:0 24px 40px; }
+body.home .foot .notice { display:none; }
+.homepage { display:grid; grid-template-columns:minmax(0,1fr); gap:36px; }
+.homepage h1 { font-size:20px; line-height:1.4; font-weight:650; letter-spacing:-.01em; }
+.homepage .sub { color:var(--muted); max-width:58ch; margin-top:4px; }
+.say { font-size:46px; line-height:1.35; font-weight:700; letter-spacing:-.03em; overflow-wrap:anywhere; }
+.say .val, .say .blank { font-weight:700; }
+.say .blank { background:none; border-bottom-width:3px; }
+.say input { width:var(--w,8ch); min-width:4ch; max-width:100%; padding:0 2px; border:0; border-bottom:3px solid var(--accent); border-radius:0; background:none; color:var(--accent); font:inherit; line-height:1.15; letter-spacing:inherit; }
+@supports (field-sizing:content) { .say input { field-sizing:content; width:auto; } }
+.say .end { white-space:nowrap; } .say .end input { max-width:calc(100% - .35em); }
+.say input::placeholder { color:var(--muted); opacity:1; font-weight:400; }
+.say input:focus { outline:none; background:var(--accent-soft); }
+.acts { display:flex; flex-wrap:wrap; gap:12px; }
+.gets { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:24px; padding-top:32px; border-top:1px solid var(--line); }
+.gets li { display:grid; gap:4px; align-content:start; } .gets .n { color:var(--accent); font-weight:650; }
+.later { max-width:64ch; }
 
-@keyframes spin { to { transform:rotate(360deg); } }
-/* accounts */
-.addform { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; padding:22px; background:var(--side); border:1px solid var(--line); border-radius:4px; }
-.wide { grid-column:1 / -1; }
-.tbl { margin:0 -26px -26px; border-top:1px solid var(--line); }
-table { width:100%; border-collapse:collapse; }
-th { font-size:12.5px; font-weight:600; letter-spacing:.03em; text-transform:uppercase; text-align:left; padding:12px 16px; background:var(--ink); color:#fff; }
-td { padding:16px; border-bottom:1px solid var(--line); }
-th:first-child,td:first-child { padding-left:26px; }
-tbody tr:last-child td { border-bottom:0; } tbody tr:hover { background:var(--soft); }
-.link { border:0; background:none; padding:0; font-weight:700; font-size:15.5px; text-align:left; cursor:pointer; overflow-wrap:anywhere; text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:3px; }
-.link:hover { color:var(--accent); text-decoration-color:currentColor; }
-.why { display:block; color:var(--muted); font-size:13.5px; max-width:46ch; margin-top:2px; overflow-wrap:anywhere; }
-.contact { font-size:14.5px; color:var(--muted); overflow-wrap:anywhere; }
-.fit { display:flex; align-items:center; gap:10px; min-width:110px; } .fit b { font-size:14.5px; }
-.bar { flex:1; height:6px; border-radius:4px; background:var(--line); overflow:hidden; } .bar i { display:block; height:100%; }
+/* setup */
+.tabs { display:flex; gap:28px; border-bottom:1px solid var(--line); overflow-x:auto; scrollbar-width:none; }
+.tabs::-webkit-scrollbar { display:none; }
+.tabs button { flex:none; min-height:44px; padding:8px 0; border:0; border-bottom:2px solid transparent; margin-bottom:-1px; background:none; color:var(--muted); font-size:15px; }
+.tabs button:hover { color:var(--ink); }
+.tabs button:focus-visible { outline-offset:-2px; }
+.tabs [aria-current], .tabs [aria-selected=true] { color:var(--ink); font-weight:650; border-bottom-color:var(--accent); }
+.choices { border:0; margin:-40px 0 0; padding:0; min-width:0; }
+.choice { display:grid; grid-template-columns:20px minmax(0,1fr); gap:2px 14px; padding:16px 0; border-bottom:1px solid var(--line); cursor:pointer; }
+.choice input { width:18px; height:18px; margin:3px 0 0; accent-color:var(--accent); }
+.choice b { font-weight:650; } .choice span { grid-column:2; color:var(--muted); font-size:14px; line-height:1.5; }
+.form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 20px; }
+.form > h2, .full { grid-column:1 / -1; }
+.form > h2:not(:first-child) { padding-top:28px; border-top:1px solid var(--line); margin-top:8px; }
+.f { display:grid; gap:6px; align-content:start; min-width:0; }
+.f label, .f .lab { font-weight:600; font-size:15px; } .f label i { font-style:normal; font-weight:400; color:var(--muted); }
+.f .hint { color:var(--muted); font-size:14px; line-height:1.45; }
+.f input, .f textarea, .csv { width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--field); border-radius:6px; background:#fff; line-height:1.4; }
+.f textarea, .csv { resize:vertical; min-height:88px; }
+.f input:focus, .f textarea:focus, .csv:focus, .ed textarea:focus, .subj input:focus { outline:2px solid var(--accent); outline-offset:-1px; border-color:var(--accent); }
+.f .err { color:var(--ink); font-weight:600; font-size:14px; } .f .err::before { content:"! "; color:var(--accent); font-weight:800; }
+.f [aria-invalid=true] { border:2px solid var(--ink); }
+.range { display:grid; grid-template-columns:1fr auto 1fr; gap:10px; align-items:center; }
+.readback { padding:24px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:20px; line-height:1.6; font-weight:500; }
+.target .readback { padding:0; border:0; }
+.readback .blank { background:none; padding:0 2px; }
+.csv { min-height:150px; font-size:14px; line-height:1.6; white-space:pre; overflow:auto; }
+.stack { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.sechead { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:8px 16px; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9em; overflow-wrap:anywhere; }
 
-.bar .hi { background:var(--accent); } .bar .mid { background:#9DB82F; } .bar .lo { background:var(--bad); }
-.sel { border:1px solid transparent; border-radius:4px; padding:6px 10px; font-size:13.5px; font-weight:500; background:var(--soft); cursor:pointer; max-width:100%; }
-.sel.sent { background:var(--accent-soft); color:var(--accent); } .sel.reply { background:var(--warn-soft); color:var(--warn); } .sel.won { background:var(--accent); color:#fff; } .sel option { background:#fff; color:var(--ink); }
-.empty { padding:24px 26px; color:var(--muted); font-size:14.5px; }
-/* results */
-.tabs { position:relative; display:flex; gap:4px; padding:0 16px; border-bottom:1px solid var(--line); overflow-x:auto; background:var(--side); }
-.tab { display:inline-flex; align-items:center; gap:9px; padding:15px 14px; border:0; border-bottom:2px solid transparent; background:none; color:var(--muted); font-size:14.5px; font-weight:500; white-space:nowrap; cursor:pointer; }
-.tab:hover { color:var(--ink); }
-.tab:focus-visible { outline-offset:-3px; }
-.tab[aria-selected=true] { color:var(--accent); border-bottom-color:var(--accent); font-weight:600; background:#fff; border-radius:4px 4px 0 0; }
-.tdot,.sdot { width:8px; height:8px; border-radius:50%; background:var(--line); flex:none; }
-.tdot.done,.sdot.sent,.sdot.won { background:var(--accent); } .tdot.running,.sdot.reply { background:#C98A1B; } .sdot.won { box-shadow:0 0 0 3px var(--accent-soft); } .sdot.none { background:#7D8A82; }
-.tabpanel { padding:28px 26px 30px; display:grid; grid-template-columns:minmax(0,1fr); gap:22px; }
-.out { overflow-wrap:anywhere; max-width:44em; line-height:1.65; }
-.out h4 { font-size:16px; margin:24px 0 6px; } .out p { margin:8px 0; } .out ul { margin:6px 0 12px; padding-left:22px; } .out li { margin:4px 0; }
-mark { background:var(--warn-soft); color:var(--warn); padding:1px 8px; border-radius:4px; font-size:14px; }
+/* rows */
+.rows { border-top:1px solid var(--line); }
+.row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 20px; align-items:start; padding:16px 0; border-bottom:1px solid var(--line); }
+.row p, .row h3 { overflow-wrap:anywhere; }
+.row .acts { gap:0 16px; }
+.prof { border-top:1px solid var(--line); }
+.prof > div { display:grid; grid-template-columns:180px minmax(0,1fr) auto; gap:4px 20px; padding:16px 0; border-bottom:1px solid var(--line); align-items:start; }
+.prof dt { color:var(--muted); font-size:15px; } .prof dd { overflow-wrap:anywhere; }
+.str { padding:18px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 20px; align-items:start; }
+.str code { display:block; white-space:pre-wrap; line-height:1.6; font-size:14px; }
+.str .small { margin-top:6px; }
 
-summary { cursor:pointer; font-size:14px; color:var(--muted); } summary:hover { color:var(--accent); }
-pre { white-space:pre-wrap; overflow-wrap:anywhere; font:12.5px/1.6 var(--code); background:var(--soft); border-radius:4px; padding:18px; margin:14px 0 0; max-height:320px; overflow:auto; color:var(--muted); }
-.emptystate { display:grid; justify-items:center; text-align:center; gap:10px; padding:36px 0; }
-.emptystate h3 { font:400 28px/1.15 var(--display); } .emptystate p { color:var(--muted); max-width:34em; }
-.later p { margin-top:12px; font-size:14.5px; color:var(--muted); max-width:46em; }
-/* pipeline */
-.kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
-.kpi { background:#fff; border:1.5px solid var(--ink); border-radius:4px; padding:22px 24px; display:grid; gap:6px; }
-.kpi b { font:800 48px/1 var(--display); letter-spacing:-.03em; color:var(--accent); } .kpi span { color:var(--muted); font-size:14px; }
-.board { display:grid; grid-template-columns:repeat(4,minmax(228px,1fr)); gap:16px; overflow-x:auto; align-items:start; padding-bottom:6px; }
-.col { background:var(--side); border:1px solid var(--line); border-radius:4px; padding:16px; display:grid; gap:12px; align-content:start; min-height:240px; }
-.col h3 { display:flex; align-items:center; gap:9px; font-size:14.5px; } .col .count { margin-left:auto; background:#fff; } .col .empty { padding:14px 4px; text-align:center; }
-.kcard { background:#fff; border:1px solid var(--line); border-radius:4px; padding:16px; display:grid; gap:10px; }
-.kcard .foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
-dialog { width:min(620px,calc(100% - 32px)); max-height:85vh; overflow:auto; border:1.5px solid var(--ink); border-radius:4px; padding:26px; color:var(--ink); }
-dialog::backdrop { background:rgba(16,26,20,.55); }
+/* rank */
+.rank { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:0 8px; padding:20px 0; border-bottom:1px solid var(--line); }
+.rank .pos { font-size:24px; line-height:1.2; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; }
+.rank .body { display:grid; gap:8px; overflow-wrap:anywhere; }
+.rank .score { text-align:right; font-variant-numeric:tabular-nums; } .rank .score b { font-size:20px; line-height:1.2; }
+summary { cursor:pointer; color:var(--accent); font-weight:600; font-size:14px; padding:4px 0; width:fit-content; }
+.pts { width:100%; border-collapse:collapse; font-size:14px; margin-top:6px; }
+.pts th { font-weight:400; text-align:left; color:var(--muted); width:110px; } .pts th,.pts td { padding:7px 12px 7px 0; border-top:1px solid var(--line); vertical-align:top; }
+.pts td:last-child { text-align:right; white-space:nowrap; padding-right:0; font-variant-numeric:tabular-nums; }
 
-.stack { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; }
-.stack h4 { font-size:13.5px; margin-bottom:4px; } .stack p { overflow-wrap:anywhere; }
-@media (max-width:1200px) { .topbar { padding-left:20px; padding-right:20px; } .content { padding-left:20px; padding-right:20px; } }
-@media (max-width:800px) {
-  .vsteps { grid-template-columns:minmax(0,1fr); } .vstep + .vstep { border-left:0; border-top:1px solid var(--line); }
-  .vstep button { grid-template-columns:30px minmax(0,1fr); }
-  .topbar { padding-top:28px; } .topbar h1 { font-size:40px; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); }
+/* write */
+.write { display:grid; grid-template-columns:220px minmax(0,1fr); gap:48px; align-items:start; }
+.pick { position:sticky; top:32px; display:grid; gap:2px; max-height:calc(100vh - 64px); overflow:auto; padding:3px; }
+.pick button { display:grid; grid-template-columns:18px minmax(0,1fr); gap:0 8px; padding:9px 10px; border:0; border-radius:6px; background:none; text-align:left; font-size:15px; line-height:1.4; color:var(--muted); overflow-wrap:anywhere; }
+.pick button:hover { background:var(--rail); color:var(--ink); }
+.pick button[aria-current] { background:var(--accent-soft); color:var(--ink); font-weight:650; }
+.pickm { display:none; }
+.touch { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; padding:28px 0; border-bottom:1px solid var(--line); }
+.touch:first-of-type { border-top:1px solid var(--line); }
+.subj { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px; align-items:center; font-size:15px; }
+.subj input { width:100%; min-height:44px; padding:8px 12px; border:1px solid var(--field); border-radius:6px; font-size:16px; }
+.ed { display:grid; }
+.ed > pre, .ed > textarea { grid-area:1/1; width:100%; min-height:88px; margin:0; padding:12px; border:1px solid var(--field); border-radius:6px; font:400 16px/1.6 var(--font); letter-spacing:normal; white-space:pre-wrap; overflow-wrap:break-word; word-break:normal; tab-size:4; }
+.ed > pre { color:transparent; background:#fff; border-color:transparent; user-select:none; pointer-events:none; }
+.ed > pre mark { color:transparent; background:var(--accent-soft); box-shadow:0 2px 0 var(--accent); }
+.ed > textarea { background:transparent; resize:none; overflow:hidden; display:block; -webkit-appearance:none; appearance:none; }
+.known { padding:16px 18px; background:var(--rail); border-radius:6px; display:grid; gap:6px; font-size:15px; overflow-wrap:anywhere; }
+
+/* check */
+.flag { display:grid; grid-template-columns:140px minmax(0,1fr) auto; gap:4px 20px; padding:14px 0; border-top:1px solid var(--line); font-size:15px; align-items:start; }
+.flag .kind { font-weight:600; } .flag.soft .kind { font-weight:400; color:var(--muted); }
+.flag p { overflow-wrap:anywhere; } .flag .do { display:grid; justify-items:end; gap:4px; } .flag .txt { min-height:24px; padding:0; }
+.sum { font-size:20px; line-height:1.5; font-weight:500; max-width:52ch; }
+.empty { display:grid; gap:18px; justify-items:start; }
+
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); z-index:5; display:flex; align-items:center; gap:18px; width:max-content; max-width:calc(100% - 32px); padding:10px 18px; min-height:48px; border-radius:6px; background:var(--ink); color:#fff; font-size:15px; }
+.toast button { border:0; background:none; color:#fff; font-weight:650; text-decoration:underline; text-underline-offset:3px; min-height:32px; }
+.toast :focus-visible { outline-color:#fff; }
+dialog { width:min(440px,calc(100% - 32px)); padding:28px; border:1px solid var(--line); border-radius:8px; color:var(--ink); }
+dialog::backdrop { background:rgba(28,34,48,.5); }
+dialog form { display:grid; gap:14px; } dialog .acts { margin-top:8px; }
+
+@media (min-width:861px) and (max-height:720px) {
+  .foot { position:static; width:auto; margin-left:248px; padding:0 56px 40px; max-width:816px; }
 }
-@media (max-width:640px) {
-  .side { padding:14px 16px; gap:12px; } .brand { flex:1 1 100%; } .navbtn { padding:9px 13px; }
-  .topbar,.content { padding-left:16px; padding-right:16px; }
-  .panel { padding:20px; } .addform { grid-template-columns:minmax(0,1fr); padding:18px; } .tabpanel { padding:22px 20px 24px; }
-  .tbl { margin:0 -20px -20px; } thead { display:none; } table,tbody { display:block; }
-  tr { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px 14px; align-items:center; padding:16px 20px; border-bottom:1px solid var(--line); }
-  td,td:first-child { display:block; padding:0; border:0; } td:first-child { grid-column:1 / -1; }
-  td.contact { grid-column:1 / -1; } .sel { font-size:16px; } td.fitcell { grid-column:1 / -1; }
-
-  .board { grid-template-columns:minmax(0,1fr); } .col { min-height:0; } .kpi { padding:16px; } .kpi b { font-size:40px; }
+@media (max-width:1080px) { main { padding-left:36px; padding-right:36px; } .write { grid-template-columns:minmax(0,1fr); gap:24px; } .pick { display:none; } .pickm { display:grid; } }
+@media (max-width:860px) {
+  body::before { display:none; }
+  .head { position:static; width:auto; padding:16px 0 0; } .brand { margin:0 20px 12px; min-height:28px; }
+  body:not(.home) .head { display:contents; } body:not(.home) .brand { margin-top:16px; }
+  .nav { position:sticky; top:0; z-index:4; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0; padding:0 8px; background:#fff; border-bottom:1px solid var(--line); }
+  .nav button { display:grid; justify-items:center; align-content:center; gap:0; min-height:52px; padding:4px 0 2px; border-radius:0; font-size:13px; line-height:1.35; border-bottom:3px solid transparent; }
+  .nav button:hover { background:none; }
+  .nav button[aria-current] { box-shadow:none; border-bottom-color:var(--accent); }
+  .nav button:focus-visible { outline-offset:-2px; }
+  .nav .n { width:auto; } .nav .n:empty { display:none; } .nav .long, .nav .c { display:none; } .nav .short { display:block; }
+  .foot, body.home .foot { position:static; width:auto; padding:28px 20px 40px; border-top:1px solid var(--line); }
+  main { margin-left:0; padding:32px 20px 56px; } body.home main { padding:36px 20px 48px; } body.home .head { padding:20px 20px 0; }
+  html { scroll-padding-top:72px; }
+  .page { gap:32px; margin:0 auto; } .choices { margin-top:-32px; }
+  h1 { font-size:27px; }
+  .say { font-size:32px; line-height:1.45; }
+  .gets { grid-template-columns:minmax(0,1fr); gap:16px; } .gets li { grid-template-columns:24px minmax(0,1fr); } .gets li p { grid-column:2; }
+  .touch, .rank { scroll-margin-top:60px; }
 }
-@media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+@media (max-width:600px) {
+  .form { grid-template-columns:minmax(0,1fr); }
+  .f input, .f textarea, .csv { font-size:16px; }
+  .prof > div { grid-template-columns:minmax(0,1fr) auto; } .prof dt { grid-column:1; } .prof dd { grid-column:1 / -1; grid-row:2; } .prof .txt { grid-column:2; grid-row:1; min-height:24px; padding:0; }
+  .str { grid-template-columns:minmax(0,1fr) auto; } .str > div:nth-child(1) { display:contents; } .str h3 { align-self:center; } .str code, .str .small { grid-column:1 / -1; margin:0; } .str > .btn { grid-column:2; grid-row:1; }
+  .rank { grid-template-columns:32px minmax(0,1fr) auto; } .rank .pos { font-size:20px; } .rank .deep { grid-column:1 / -1; }
+  .flag { grid-template-columns:minmax(0,1fr); gap:4px; } .flag .do { display:flex; flex-wrap:wrap; gap:0 24px; } .flag .txt { min-height:36px; }
+  .rows.acc .row { grid-template-columns:minmax(0,1fr); }
+  .next .btn.go, .homepage .btn { flex:1 1 auto; }
+}
+@media (prefers-reduced-motion:no-preference) { .btn,.txt,.nav button { transition:background-color .12s,border-color .12s,color .12s; } }
 </style>
 </head>
 <body>
-<div class="banner">Demo by Saahil Kapoor. Made-up data, saved only in your browser. <a href="https://github.com/saahilkapoorr/gtm-agent-console">View the code on GitHub</a></div>
-<header class="side">
-  <div class="brand">
-    <svg class="mark" viewBox="0 0 38 38" fill="none" aria-hidden="true"><circle cx="19" cy="19" r="17" stroke="#C8E64A" stroke-width="2"/><circle cx="19" cy="19" r="10" stroke="#C8E64A" stroke-width="2"/><circle cx="19" cy="19" r="4" fill="#C8E64A"/></svg>
-    <div><strong>GTM Agent</strong><span>Console</span></div>
-  </div>
-  <nav aria-label="Main">
-    <button type="button" class="navbtn" data-act="view" data-v="campaign">Campaign</button>
-    <button type="button" class="navbtn" data-act="view" data-v="pipeline">Pipeline</button>
-  </nav>
-
-  <button type="button" class="navbtn reset" data-act="reset">Reset demo</button>
+<header class="head">
+  <button type="button" class="brand" data-act="go" data-v="home">GTM Agent Console</button>
+  <nav class="nav" id="nav" aria-label="Campaign steps"></nav>
 </header>
-<div class="topbar" id="top"></div>
-<main>
-  <div class="content" id="campaign">
-    <p class="about"><strong>No AI runs in this demo.</strong> The five steps fill in fixed templates with whatever you type below. Accounts are fictional, and nothing is ever sent.</p>
-    <section class="panel" id="brief"></section>
-    <section class="panel" id="agent"></section>
-    <section class="panel" id="accounts"></section>
-    <section class="panel flush" id="results"></section>
-    <details class="later"><summary>What this does not do</summary><p>It cannot look companies up, so it only uses what you type. Anything it cannot know comes back as a yellow VERIFY flag. It does not connect to a CRM or an email account. Fit scores here are placeholders based on signal words in your notes, not predictions.</p></details>
-  </div>
-  <div class="content" id="pipeline" hidden></div>
-</main>
-<dialog id="dlg" aria-label="Account details"></dialog>
+<main id="main"></main>
+<footer class="foot" id="foot"></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+
 <script>
-
 "use strict";
-const KEY = "gtm-agent-console-demo-v1";
-const NOTE = "Template output built from your inputs. No AI model was called.";
-const STATUSES = ["Not contacted", "Contacted", "Replied", "Meeting booked"];
-const PB = {
-  tech: { name: "Tech / SaaS", product: "AI call assistant for revenue teams. It writes call notes into the CRM and flags deals that look at risk.",
-    icp: "Series A to C B2B SaaS companies with 20 to 150 sellers, an inside-sales motion, a CRM in daily use, and a RevOps lead already hired.",
-    titles: "VP Sales, Head of RevOps, Sales Enablement Lead, CRO", triggers: "New sales leader, rep headcount growth, CRM migration, product launch, missed forecast",
-    tone: "Direct and specific, no hype", guardrail: "Do not claim integrations, customer results or pricing that are not in the product description." },
-  insurance: { name: "Insurance", product: "Quote-comparison and renewal-tracking software for independent commercial P&C agencies.",
-    icp: "Independent commercial P&C agencies with 10 to 75 staff, three or more carrier appointments, and renewals still tracked by hand.",
-    titles: "Agency Principal, Director of Operations, Head of Commercial Lines, Producer", triggers: "Agency acquisition, new carrier appointment, hard-market renewals, producer hiring, agency management system change",
-    tone: "Plain, advisor-like, low pressure", guardrail: "Never describe coverage, premiums, rates or eligibility, and never give insurance advice. Talk only about the product's workflow." },
-  fin: { name: "Banking / Fintech", product: "Document-collection and KYC workflow tool for community banks and credit unions.",
-    icp: "Community banks and credit unions with $500M to $5B in assets, partly manual onboarding, and a small compliance team.",
-    titles: "COO, Head of Compliance, VP Retail Operations, Digital Banking Director", triggers: "Core conversion, exam follow-ups, branch consolidation, digital banking launch",
+/* ------------------------------------------------------------------
+   GTM Agent Console: browser prototype.
+   Every output on this page is a template or a fixed rule run on what
+   the person typed. Nothing leaves the browser.
+   ------------------------------------------------------------------ */
+const KEY = "gtm-agent-console-v2";
+const REPO = "https://github.com/saahilkapoorr/gtm-agent-console";
+const NOTICE = "This is a demo that runs in your browser. Everything it writes comes from templates and fixed rules. No AI model is called. It connects to no sales app and sends nothing, and it only knows what you type.";
+const MAX_ACCOUNTS = 200;
 
-    tone: "Formal, concise, risk-aware", guardrail: "Make no regulatory, compliance or security guarantees. Use no ROI or performance figures unless supplied." },
-  services: { name: "Services", product: "Fractional RevOps team that builds and runs pipeline reporting for seed-stage startups.",
-    icp: "Seed to Series A startups with 2 to 10 sellers, founder-led sales, and no RevOps hire.",
-    titles: "Founder/CEO, Head of Sales, Chief of Staff", triggers: "First sales hire, new funding round, CRM switch, board reporting pressure",
-    tone: "Friendly, concrete, founder to founder", guardrail: "Promise no outcomes. Do not quote prices or timelines that were not provided." },
-  custom: { name: "Other", product: "", icp: "", titles: "", triggers: "", tone: "Clear and specific", guardrail: "Stick to supplied facts and avoid guarantees." }
+const PRESETS = {
+  software: { name: "Software companies", industry: "B2B software companies", keywords: "B2B software, SaaS", titles: "VP Sales, Head of Revenue Operations, Founder", min: "20", max: "200", signals: "hiring, funding, migration, launch", pain: "forecasting from a spreadsheet", guard: "seamless|integrates with everything|SOC ?2" },
+  insurance: { name: "Insurance agencies", industry: "independent insurance agencies", keywords: "insurance agency, insurance broker, commercial insurance", titles: "Agency Principal, Director of Operations, Commercial Lines Manager", min: "10", max: "75", signals: "acquisition, hiring, switching, new carrier", pain: "tracking renewals by hand", guard: "coverage|premiums?|lower rates|save(?:s|d)? money|eligib\\w+" },
+  banking: { name: "Banks and credit unions", industry: "community banks and credit unions", keywords: "community bank, credit union", titles: "Chief Operating Officer, Head of Compliance, VP Retail Banking", min: "50", max: "500", signals: "core conversion, merger, exam, new branch", pain: "collecting account documents by email", guard: "FDIC|NCUA|regulator\\w*|audit[- ]proof|secure" },
+  services: { name: "Professional services firms", industry: "professional services firms", keywords: "consulting firm, accounting firm, agency", titles: "Managing Partner, Founder, Director of Operations", min: "5", max: "50", signals: "hiring, new office, rebrand, merger", pain: "chasing clients for information", guard: "billable|double your" },
+  manufacturing: { name: "Manufacturers", industry: "mid-size manufacturers", keywords: "manufacturing, contract manufacturer, fabrication", titles: "Plant Manager, VP Operations, Director of Supply Chain", min: "50", max: "500", signals: "expansion, new plant, hiring, ERP switch", pain: "scheduling production on a whiteboard", guard: "zero downtime|ISO ?\\d+|zero defects" },
+  health: { name: "Healthcare clinics", industry: "outpatient clinics", keywords: "outpatient clinic, medical practice, physical therapy", titles: "Practice Manager, Clinic Administrator, Director of Operations", min: "10", max: "100", signals: "new location, hiring, EHR switch, acquisition", pain: "filling cancelled appointments by phone", guard: "HIPAA|clinical\\w*|patient outcomes?|cures?" },
+  custom: { name: "Write your own", industry: "", keywords: "", titles: "", min: "", max: "", signals: "", pain: "copying orders between two systems", guard: "" }
 };
+const PRESET_FIELDS = ["industry", "keywords", "titles", "min", "max", "signals"];
 const STEPS = [
-  ["Who to target", "Who to target", "Your ideal customer, the people to contact, and the events that make a company ready to buy."],
-  ["How to find them", "How to find them", "Filters and a title search you can paste into a prospecting tool, plus a weekly routine."],
-  ["Rank your accounts", "Rank accounts", "Scores each account from 0 to 100 and says why. Scores appear in the Accounts table."],
-  ["Write the emails", "Write emails", "A first email for each account and a five-touch follow-up sequence."],
-  ["Check before sending", "Check it", "Flags weak spots, claims with no support, and facts you still need to confirm."]
+  ["target", "Target", "Target profile", "Who to go after, and who to skip."],
+  ["find", "Find", "Search strings", "To paste into Clay, Apollo or Sales Navigator."],
+  ["rank", "Rank", "Ranked accounts", "Your list in order, with the reason for each place."],
+  ["write", "Write", "Emails", "A first email and follow-ups for each account."],
+  ["check", "Check", "Pre-send check", "Blanks, missing facts and claims to confirm."]
 ];
-const SEED = [
-  ["tech", "Latchwick Freight Software", "Head of RevOps", "About 90 staff, 18 reps. Hiring six AEs. Switching CRMs this quarter."],
-
-  ["tech", "Quillmere Analytics", "VP Sales", "About 40 staff, 6 reps. Founder-led sales until last quarter. New VP Sales just started."],
-  ["tech", "Orchard Finch Billing", "Sales Enablement Lead", "About 140 staff, 30 reps. Launching an enterprise tier. Reps use three different call tools."],
-  ["insurance", "Harbor & Pinewhistle Insurance", "Director of Operations", "35 staff, 5 carrier appointments. Acquired a smaller agency this year. Renewals tracked in spreadsheets."],
-  ["insurance", "Redfern Hollow Agency", "Agency Principal", "18 staff, 3 carriers. Two producers hired recently. Owner still handles renewals personally."],
-  ["insurance", "Cedar Thimble Risk Advisors", "Head of Commercial Lines", "60 staff. Switching agency management systems next quarter."],
-  ["fin", "Millwhistle Credit Union", "VP Retail Operations", "$1.2B in assets. Onboarding is partly paper-based. Core conversion is planned."],
-  ["fin", "Ashmarrow Community Bank", "Head of Compliance", "$800M in assets. Three-person compliance team. Recent exam follow-ups."],
-  ["services", "Fernglass Labs", "Founder/CEO", "12 staff, 3 sellers. CEO builds the pipeline report by hand every Friday."],
-  ["services", "Tandlewick Studio", "Head of Sales", "45 staff, 8 sellers. Made first sales hire. Forecast lives in a shared spreadsheet."]
+const TOUCHES = [
+  ["Day 1", "First email", "email"], ["Day 3", "Follow-up email", "reply"], ["Day 6", "LinkedIn note", "note"], ["Day 10", "Call opener", "call"], ["Day 14", "Closing email", "reply"]
 ];
-const $ = id => document.getElementById(id);
-const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const one = s => String(s || "").replace(/\s+/g, " ").trim();
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const idle = () => ["idle", "idle", "idle", "idle", "idle"];
+const BLANK = { me: "[your name]", co: "[your company]", product: "[what you sell]", outcome: "[what you help them do]", pain: "[the problem you solve]", first: "[their first name]", fact: "[something true and recent about them]" };
+const BLANK_RE = /\[[^\]\n]{2,80}\]|\{\{[^}\n]*\}\}|_{3,}|\b(?:TBD|XXX)\b/g;
 
-
-/* state */
-let S, ui, run = 0;
-function blank() {
-  return { playbook: "insurance", product: PB.insurance.product, icp: PB.insurance.icp, out: {}, status: idle(), stale: false, running: false,
-    accounts: SEED.map(([pb, name, contact, notes], i) => ({ id: "s" + i, pb, name, contact, notes, status: STATUSES[0], score: null, why: "", sample: true })) };
+const newData = () => ({ preset: "", s: { product: "", outcome: "", industry: "", keywords: "", titles: "", min: "", max: "", pain: "", proof: "", signals: "", exclude: "", me: "", co: "" }, accounts: [], edits: {}, ok: {}, sel: "", tool: "nav" });
+const newAccount = o => Object.assign({ id: "", company: "", industry: "", staff: "", contact: "", title: "", email: "", fact: "", source: "", notes: "" }, o);
+function sampleData() {
+  const d = newData(), p = PRESETS.insurance;
+  d.preset = "insurance"; PRESET_FIELDS.forEach(k => d.s[k] = p[k]);
+  Object.assign(d.s, { co: "Tallyroost", me: "Robin Vale", product: "renewal-tracking software for insurance agencies", outcome: "see every renewal 90 days out", pain: "tracking renewals by hand", proof: "Two pilot agencies cut renewal prep time by 30%", exclude: "captive" });
+  d.accounts = [
+    { company: "Latchwick Freight Software", industry: "Freight software", staff: "90", contact: "Tom Arkwell", title: "VP Sales", notes: "Hiring six sales reps." },
+    { company: "Harbor & Pinewhistle Insurance", industry: "Insurance agency", staff: "35", contact: "Dana Ellory", title: "Director of Operations", email: "dana@harborpinewhistle.example", fact: "you acquired a smaller agency this year", source: "Made-up press page", notes: "Tracking renewals by hand in spreadsheets." },
+    { company: "Cedar Thimble Risk Advisors", industry: "Insurance broker", staff: "60", title: "Commercial Lines Manager", notes: "Switching agency management systems next quarter." },
+    { company: "Redfern Hollow Agency", industry: "Insurance agency", staff: "18", contact: "Marcus Teale", title: "Agency Principal", email: "marcus@redfernhollow.example", fact: "you hired two producers this year", notes: "Owner still handles renewals personally." },
+    { company: "Quillmere Benefits Group", industry: "Employee benefits", staff: "140", contact: "Priya Sandell", title: "Head of Marketing", notes: "Not hiring right now." },
+    { company: "Saltbrook Agency Partners", industry: "Insurance agency", staff: "12", contact: "Lee Oduya", title: "Agency Principal", notes: "Captive agency that writes for one carrier." }
+  ].map((a, i) => newAccount({ id: "s" + i, ...a }));
+  return d;
 }
-const freshUi = () => ({ view: "campaign", tab: 0, add: false, draft: { name: "", contact: "", notes: "" }, sure: "", prompt: false, stopped: false });
+
+/* ---------- state ---------- */
+let db = { active: "mine", mine: null, sample: null };
+let ui = { view: "home", part: "industry", mode: "one", form: null, csv: "", back: "", errs: {}, home: { product: "", titles: "", industry: "" } };
+const D = () => db[db.active] || newData();
+const S = () => D().s;
+const str = (v, n = 4000) => (typeof v === "string" || typeof v === "number" ? String(v).slice(0, n) : "");
+const isObj = o => o && typeof o === "object" && !Array.isArray(o);
+function cleanData(o) {
+  if (!isObj(o)) return null;
+  const d = newData();
+  d.preset = Object.keys(PRESETS).includes(o.preset) ? o.preset : "";
+  for (const k in d.s) d.s[k] = str(isObj(o.s) && o.s[k]);
+  const ids = new Set();
+  (Array.isArray(o.accounts) ? o.accounts : []).slice(0, MAX_ACCOUNTS).forEach(a => {
+    if (!isObj(a) || !str(a.company).trim()) return;
+    const n = newAccount(); for (const k in n) n[k] = str(a[k]);
+    if (!n.id || ids.has(n.id)) n.id = uid();
+    ids.add(n.id); d.accounts.push(n);
+  });
+  if (isObj(o.edits)) for (const id of ids) if (isObj(o.edits[id])) for (let i = 0; i < 5; i++) {
+    const e = o.edits[id][i]; if (isObj(e)) (d.edits[id] = d.edits[id] || {})[i] = { s: str(e.s), b: str(e.b, 20000) };
+  }
+  if (isObj(o.ok)) for (const k in o.ok) if (o.ok[k] === true) d.ok[k] = true;
+  d.sel = str(o.sel); d.tool = ["nav", "apollo", "clay"].includes(o.tool) ? o.tool : "nav";
+  return d;
+}
 function load() {
-  S = blank(); ui = freshUi();
   try {
     const o = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (!o || !Array.isArray(o.accounts) || !Object.keys(PB).includes(o.playbook)) return;
-    S.playbook = o.playbook; S.product = String(o.product || ""); S.icp = String(o.icp || ""); S.stale = !!o.stale;
-    S.accounts = o.accounts.filter(a => a && a.name && Object.keys(PB).includes(a.pb)).map(a => ({ id: String(a.id), pb: a.pb, name: String(a.name), contact: String(a.contact || ""), notes: String(a.notes || ""),
-      status: STATUSES.includes(a.status) ? a.status : STATUSES[0], score: typeof a.score === "number" ? a.score : null, why: String(a.why || ""), sample: !!a.sample }));
-    for (let i = 0; i < 5; i++) if (o.out && typeof o.out[i] === "string" && o.out[i]) { S.out[i] = o.out[i]; S.status[i] = "done"; }
-
-    if (o.view === "pipeline") ui.view = "pipeline";
-  } catch (e) { /* private mode or bad data: use the defaults */ }
+    if (isObj(o)) { db.mine = cleanData(o.mine); db.sample = cleanData(o.sample); db.active = o.active === "sample" && db.sample ? "sample" : "mine"; }
+  } catch (e) { /* private mode or damaged data: start fresh */ }
 }
+let saveFailed = false;
 function save() {
-  const out = {};
-  S.status.forEach((s, i) => { if (s === "done") out[i] = S.out[i]; });
-  try { localStorage.setItem(KEY, JSON.stringify({ playbook: S.playbook, product: S.product, icp: S.icp, accounts: S.accounts, stale: S.stale, out, view: ui.view })); } catch (e) { /* storage is optional */ }
+  try { localStorage.setItem(KEY, JSON.stringify(db)); saveFailed = false; }
+  catch (e) { if (!saveFailed) { saveFailed = true; toast("This browser is not saving your work. Export before you close the tab."); } }
 }
-const mine = () => S.accounts.filter(a => a.pb === S.playbook);
-const doneCount = () => S.status.filter(s => s === "done").length;
-function touch() { if (doneCount()) S.stale = true; }
+const uid = () => "a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const setupDone = () => !!(S().product.trim() && S().titles.trim() && S().industry.trim());
 
-/* templates: everything the "agent" writes comes from here */
-const SIG = /\b(?:hir(?:e|ed|ing)|migrat\w*|switch\w*|launch\w*|acqui\w*|new|planned|follow-ups?|by hand|personally|paper|spreadsheets?)\b/gi;
-function rate(notes) {
-  const n = one(notes), hits = [...new Set((n.match(SIG) || []).map(x => x.toLowerCase()))];
+/* ---------- text helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const tidy = s => String(s || "").replace(/\s+/g, " ").trim();
+const phrase = (s, lead) => tidy(s).replace(lead || /^$/, "").replace(/[.\s]+$/, "");
+const list = s => [...new Map(String(s || "").split(/[,;\n]/).map(tidy).filter(Boolean).map(x => [x.toLowerCase(), x])).values()];
+const orJoin = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " or " + a[a.length - 1];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const lower = s => s.replace(/^[A-Z](?=[a-z-]+ )/, c => c.toLowerCase()).replace(/^linkedIn/, "LinkedIn");
+const plural = (n, w) => n + " " + (n === 1 ? w : w + "s");
+const sentences = t => String(t).replace(/([.!?])\s+/g, "$1\n").split(/\n+/).map(x => x.trim()).filter(Boolean);
+/* Setup answers, cleaned so they read correctly mid-sentence. "" when missing. */
+function answers() {
+  const s = S();
+  return { product: phrase(s.product, /^we (?:sell|make|offer)\s+/i), outcome: phrase(s.outcome, /^(?:we |it )?helps? (?:them|teams|you) (?:to )?/i), pain: phrase(s.pain, /^they (?:struggle|deal) with\s+/i),
+    industry: phrase(s.industry), titles: list(s.titles).map(x => x.replace(/^(?:an?|the)\s+(?=\S)/i, "")), me: tidy(s.me), co: phrase(s.co), proof: phrase(s.proof), signals: list(s.signals), exclude: list(s.exclude), keywords: list(s.keywords).length ? list(s.keywords) : list(s.industry) };
+}
+const factOf = a => phrase(a.fact, /^(?:i saw that|i saw)\s+/i);
+const firstOf = a => { const p = tidy(a.contact).split(" "); return /^(?:mr|mrs|ms|dr|prof)\.?$/i.test(p[0]) && p[1] ? p[1] : p[0]; };
+function sizeText(s) {
+  const a = tidy(s.min), b = tidy(s.max);
+  return a && b ? a + " to " + b + " staff" : a ? a + " or more staff" : b ? "up to " + b + " staff" : "";
+}
 
-  if (!n) return { score: 25, why: "No notes yet, so there is nothing to rank on." };
-  return { score: Math.min(95, 45 + hits.length * 12 + Math.min(14, Math.floor(n.length / 12))),
-    why: hits.length ? "Signal words in your notes: " + hits.join(", ") + "." : "No signal words in your notes. Scored on detail only." };
+/* ---------- fixed matching rules ---------- */
+const SMALL = new Set("a an the of and or for in at to with by from on their our your company companies business businesses firm firms independent b2b mid size group".split(" "));
+const RANKWORDS = new Set("head vice president director chief officer manager senior junior lead vp".split(" "));
+const EXPAND = { vp: "vice president", svp: "vice president", evp: "vice president", coo: "chief operations officer", ceo: "chief executive officer", cfo: "chief financial officer", cto: "chief technology officer", cro: "chief revenue officer", cmo: "chief marketing officer", ops: "operations", revops: "revenue operations", saas: "software", operating: "operations", "co-founder": "founder", cofounder: "founder" };
+const words = t => (String(t).toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) || []).flatMap(w => EXPAND[w] ? EXPAND[w].split(" ") : w.split("-")).filter(Boolean);
+const stem = w => { const r = w.replace(/['’]s$/, "").replace(/(?:ions?|ing|ers?|ed|ies|es|s|y|e)$/, ""); return r.length >= 3 ? r : w; };
+function same(a, b) {
+  a = stem(a); b = stem(b); if (a === b) return true;
+  const m = Math.min(a.length, b.length); let i = 0; while (i < m && a[i] === b[i]) i++;
+  return i >= 5 && i >= m - 1 && Math.abs(a.length - b.length) <= 2;
 }
-function hook(notes) {
-  const parts = (one(notes).match(/[^.]+(?:\.(?!\s|$)[^.]*)*\.?/g) || []).map(s => s.trim()).filter(Boolean);
-  return parts.find(s => s.match(SIG)) || parts[0] || "";
+const key = t => words(t).filter(w => !SMALL.has(w));
+const NEG = /^(?:not|no|never|without|stopped|paused|froze|frozen|isn['’]?t|aren['’]?t|don['’]?t|doesn['’]?t|won['’]?t)$/;
+/* True when every word of the phrase is in one sentence and is not preceded by "not", "no", "stopped" and so on. */
+function mentions(text, ph, need) {
+  const want = key(ph); if (!want.length) return false;
+  return sentences(text).some(line => {
+    const w = words(line), at = want.map(x => w.findIndex(y => same(x, y))), hit = at.filter(i => i >= 0);
+    if (hit.length < (need ? Math.min(need, want.length) : want.length)) return false;
+    const first = Math.min(...hit);
+    return !w.slice(Math.max(0, first - 3), first).some(x => NEG.test(x));
+  });
 }
-function email(a, product) {
-  const h = hook(a.notes);
-  return ["Subject: a question for your " + (one(a.contact) || "team"), "", "Hi {{first_name}},", "",
-    h ? "One thing stood out about " + one(a.name) + ": " + h : "I was reading about " + one(a.name) + ". [VERIFY: a recent change at the company]", "",
-    "Is that changing how your team works day to day?", "", "What we offer: " + product.replace(/\.$/, "") + ".", "", "Worth 15 minutes to see if it fits?", "", "{{your_name}}"];
+function staffRange(t) {
+  const n = (String(t).toLowerCase().replace(/(\d)[, ](?=\d{3}\b)/g, "$1").match(/\d+(?:\.\d+)?\s*k?/g) || []).map(x => parseFloat(x) * (/k/.test(x) ? 1000 : 1)).filter(Number.isFinite);
+  if (!n.length) return null;
+  return [n[0], n.length > 1 ? n[1] : /\+/.test(t) ? Infinity : n[0]];
 }
-function template(i) {
-  const p = PB[S.playbook], acc = mine().slice(0, 6), product = one(S.product) || "[VERIFY: what you sell]", icp = one(S.icp) || "[VERIFY: who buys it]";
-
-  const titles = p.titles || "[VERIFY: the job titles that fit this buyer]", triggers = p.triggers || "[VERIFY: the events that make this buyer ready]";
-  const list = s => s[0] === "[" ? ["- " + s] : s.split(", ").map(x => "- " + x);
-  const none = "- No accounts yet. Add one in the Accounts table, then redo this step.";
-  if (i === 0) return [NOTE, "## Company profile", "- " + icp, "## What you are offering them", "- " + product, "## People to contact", ...list(titles),
-    "## Events that make them ready to buy", ...list(triggers), "## Disqualifiers", "- [VERIFY: whether they already use a competing tool]", "- [VERIFY: whether they have budget this year]"];
-  if (i === 1) return [NOTE, "## Filters", "- Match this buyer: " + icp, "- Signals to watch: " + triggers, "## Title search to paste",
-    titles[0] === "[" ? titles : titles.split(", ").map(t => '"' + t + '"').join(" OR "), "## Weekly routine", "- Monday: pull new accounts that match the filters",
-    "- Tuesday to Thursday: research and send first touches", "- Friday: review replies and update statuses in Pipeline"];
-  if (i === 2) return [NOTE, "Scores are placeholders. They count signal words and detail in your notes.", "## Ranked accounts",
-    ...(acc.length ? acc.map(a => ({ a, r: rate(a.notes) })).sort((x, y) => y.r.score - x.r.score).map(({ a, r }) => "- " + one(a.name) + ": " + r.score + ". " + r.why) : [none])];
-  if (i === 3) return [NOTE, "Tone to aim for: " + p.tone.toLowerCase() + ".", ...(acc.length ? acc.flatMap(a => ["## " + one(a.name), ...email(a, product)]) : ["## Emails", none]),
-    "## Five-touch sequence", "- Day 1: the email above", "- Day 3: short follow-up with one specific question", "- Day 6: LinkedIn note", "- Day 10: call", "- Day 14: close the loop"];
-  const claims = [...new Set((product.match(/guarantee\w*|\bbest\b|#1|\d+\s?%|\bROI\b|\bcompliant\b|\bcertified\b|\bproven\b|risk-free/gi) || []).map(x => x.toLowerCase()))];
-  return [NOTE, "## Account by account", ...(acc.length ? acc.map(a => {
-      const words = email(a, product).slice(2).join(" ").split(/\s+/).filter(Boolean).length, f = [];
-      if (!one(a.contact)) f.push("no contact set");
-
-      f.push(one(a.notes) ? "[VERIFY: your note against a current source]" : "[VERIFY: a real reason to reach out]");
-      if (words > 90) f.push("over 90 words, shorten the product text");
-      return "- " + one(a.name) + " (" + words + " words): " + f.join("; ");
-    }) : [none]),
-    "## Claims", claims.length ? "- Your product text uses: " + claims.join(", ") + ". [VERIFY: you can support this]" : "- No common overclaiming words found in your product text. Read it yourself too.",
-    "- Guardrail for " + p.name + ": " + p.guardrail, "## Before you send", "- Replace {{first_name}} and {{your_name}} in every email", "- Read each email out loud once", "- This demo never sends anything. Copy what you want to keep."];
-}
-function inputsFor(i) {
-  return ["STEP " + (i + 1) + ": " + STEPS[i][0], "INDUSTRY: " + PB[S.playbook].name, "WHAT YOU SELL: " + (S.product || "(empty)"), "WHO BUYS IT: " + (S.icp || "(empty)"), "GUARDRAIL: " + PB[S.playbook].guardrail,
-    "ACCOUNTS:", ...mine().slice(0, 6).map(a => "- " + a.name + " | " + (a.contact || "no contact") + " | " + (a.notes || "no notes"))].join("\n");
-}
-function md(src) {
-  let h = "", ul = false;
-  for (const raw of src.split("\n")) {
-    const l = esc(raw).replace(/\[VERIFY:?\s*([^\]]*)\]/g, "<mark>VERIFY: $1</mark>"), li = l.startsWith("- ");
-    if (li !== ul) { h += li ? "<ul>" : "</ul>"; ul = li; }
-
-    if (li) h += "<li>" + l.slice(2) + "</li>";
-    else if (l.startsWith("## ")) h += "<h4>" + l.slice(3) + "</h4>";
-    else if (l.trim()) h += "<p>" + l + "</p>";
+function rate(a) {
+  const s = S(), v = answers(), r = [];
+  const add = (k, max, pts, why, known) => r.push({ k, max, pts, why, known });
+  const about = [a.fact, a.notes].map(x => tidy(x)).filter(Boolean).join(". ");
+  const terms = [v.industry, ...v.keywords].flatMap(key), hit = t => key(t).find(w => terms.some(x => same(x, w)));
+  if (tidy(a.industry)) { const h = hit(a.industry); add("Industry", 25, h ? 25 : 0, h ? `“${tidy(a.industry)}” matches your company type.` : `“${tidy(a.industry)}” does not match your company type.`, true); }
+  else { const h = hit(a.company); add("Industry", 25, h ? 15 : 0, h ? `The name includes “${h}”, but no industry is on file.` : "industry", !!h); }
+  const st = staffRange(a.staff), lo = staffRange(s.min), hi = staffRange(s.max);
+  if (!lo && !hi) add("Size", 20, 0, "You have not set a size range.", true);
+  else if (!st) add("Size", 20, 0, "staff count", false);
+  else { const ok = st[1] >= (lo ? lo[0] : 0) && st[0] <= (hi ? hi[0] : Infinity); add("Size", 20, ok ? 20 : 0, `${tidy(a.staff)} staff is ${ok ? "inside" : "outside"} your range (${sizeText(s)}).`, true); }
+  const t = tidy(a.title), tw = key(t);
+  if (!t) add("Title", 25, 0, "contact title", false);
+  else {
+    const full = v.titles.find(x => { const k = key(x); return k.length && k.every(w => tw.some(y => same(w, y))); });
+    const part = !full && v.titles.find(x => key(x).some(w => !RANKWORDS.has(w) && tw.some(y => same(w, y))));
+    add("Title", 25, full ? 25 : part ? 12 : 0, full ? `${t} is a title you want to reach.` : part ? `${t} is close to ${part}.` : `${t} is not on your title list.`, true);
   }
-  return h + (ul ? "</ul>" : "");
+  const sig = v.signals.filter(x => mentions(about, x));
+  if (!v.signals.length) add("Signal", 20, 0, "You have not listed any buying signs.", true);
+  else if (!about) add("Signal", 20, 0, "anything recent about them", false);
+  else add("Signal", 20, sig.length ? Math.min(20, 8 + sig.length * 6) : 0, sig.length ? `Your notes mention ${sig.map(x => `“${x}”`).join(" and ")}.` : "None of your buying signs are in your notes.", true);
+  const pain = !!v.pain && mentions(about, v.pain, 2);
+  add("Problem", 10, pain ? 10 : 0, pain ? "Your notes describe the problem you solve." : about ? "Your notes do not mention the problem you solve." : "whether they have the problem you solve", !!about);
+  const out = v.exclude.find(x => mentions([a.company, a.industry, a.title, about].join(". "), x));
+  return { rows: r, score: r.reduce((n, x) => n + x.pts, 0), out };
 }
+function reason(r) {
+  if (r.out) return `Ruled out because it mentions “${r.out}”, which is on your rule-out list.`;
+  const good = r.rows.filter(x => x.pts).map(x => x.why), bad = r.rows.filter(x => !x.pts && x.known && !["Problem", "Signal"].includes(x.k)).map(x => x.why), miss = r.rows.filter(x => !x.known).map(x => x.why);
+  return [...good, ...bad, miss.length ? "Not known yet: " + miss.join(", ") + "." : ""].filter(Boolean).join(" ") || "Nothing you know about them matches your target yet.";
+}
+function ranked() {
+  return D().accounts.map((a, i) => ({ a, i, r: rate(a) })).sort((x, y) => !!x.r.out - !!y.r.out || y.r.score - x.r.score || !!tidy(y.a.contact) - !!tidy(x.a.contact) || x.i - y.i);
+}
+const live = () => ranked().filter(x => !x.r.out);
 
-/* rendering */
-function paint(id, html) {
-  const el = $(id), f = document.activeElement, has = el.contains(f), board = el.querySelector(".board"), x = board ? board.scrollLeft : 0;
-  const k = has && { id: f.id, act: f.dataset.act, v: f.dataset.v, s: f.selectionStart, e: f.selectionEnd };
-  el.innerHTML = html;
-  if (x) el.querySelector(".board").scrollLeft = x;
-  if (!k) return;
-  const n = k.id ? $(k.id) : [...el.querySelectorAll("[data-act]")].find(b => b.dataset.act === k.act && b.dataset.v === k.v);
-  if (n) { n.focus({ preventScroll: true }); if (k.s != null && n.setSelectionRange) n.setSelectionRange(k.s, k.e); }
+/* ---------- message templates ---------- */
+function known(a) {
+  const v = answers();
+  return { me: v.me, co: v.co, product: v.product, outcome: v.outcome, pain: v.pain, first: firstOf(a), fact: factOf(a) };
+}
+function template(a, i) {
+  const k = known(a), v = {}; for (const x in BLANK) v[x] = k[x] || BLANK[x];
+  const proof = answers().proof, sign = v.me + "\n" + v.co, hi = "Hi " + v.first + ",";
+  if (i === 0) return { s: k.pain && k.pain.length <= 48 ? cap(k.pain) + "?" : "Question for " + tidy(a.company), b: [hi, `I saw that ${v.fact}.`, `I'm writing to ask about one thing: ${v.pain}. I don't know if that's a problem at ${tidy(a.company)}, so tell me if I'm off.`, `At ${v.co} we sell ${v.product}. It helps teams ${v.outcome}.${proof ? " " + proof + "." : ""}`, "Would a 15-minute call be useful? If not, just say so and I'll leave it there.", sign].join("\n\n") };
+  if (i === 1) return { s: "", b: [hi, `Following up on my note about ${v.pain}. Are you the right person to ask, or does someone else at ${tidy(a.company)} own this?`, "Either answer helps.", sign].join("\n\n") };
+  if (i === 2) return { s: "", b: `Hi ${v.first}, I emailed you about ${v.pain}. I'm with ${v.co}, and we sell ${v.product}. Open to connecting?` };
+  if (i === 3) return { s: "", b: [`Hi ${v.first}, this is ${v.me} from ${v.co}. I sent you an email last week. Do you have 30 seconds for me to say why I'm calling?`, `If yes: We sell ${v.product}. I wanted to ask how your team deals with ${v.pain} today.`, "Then stop and listen.", "If it's a bad time: When would be better to call back?", `Voicemail: Hi ${v.first}, ${v.me} from ${v.co}. I emailed you about ${v.pain}. No need to call back. A one-line reply to the email is plenty.`].join("\n\n") };
+  return { s: "", b: [hi, "I haven't heard back, so this is my last email.", `If you want to look at ${v.pain} later, reply here and we can pick it up. We sell ${v.product}, and it helps teams ${v.outcome}.`, "Thanks for reading.", sign].join("\n\n") };
+}
+function fill(text, a) { const k = known(a); for (const x in BLANK) if (k[x]) text = text.split(BLANK[x]).join(k[x]); return text; }
+function touch(a, i) {
+  const e = D().edits[a.id] && D().edits[a.id][i];
+  return e ? { s: fill(e.s, a), b: fill(e.b, a), edited: true } : { ...template(a, i), edited: false };
+}
+const blanksIn = t => [...new Set(String(t).match(BLANK_RE) || [])];
 
+/* ---------- pre-send rules ---------- */
+const RISKY = [/\bguarantee\w*/i, /\bbest\b(?=\s+\w)(?!\s+(?:regards|wishes|person|way|time))/i, /#\s?1\b|\bnumber one\b/i, /\b(?:industry|market)[- ]leading\b|\bleading (?:provider|platform|tool)\b/i, /\bproven\b/i, /\brisk[- ]free\b/i, /\b(?:compliant|certified|accredited)\b/i, /\bROI\b/i, /\btrusted by\b|\bour (?:customers|clients)\b|\b(?:customers|clients) like\b/i, /\d+(?:\.\d+)?\s?(?:%|percent\b|x\b|times\b)/i, /[$€£]\s?\d/, /\b(?:double|triple|halve|cut|save)s?\b[^.]*\d/i];
+const SEEN = /\b(?:I|we) (?:saw|noticed|read|heard|see)\b|\bcongrat\w*/i;
+function risky(t) {
+  const g = PRESETS[D().preset] && PRESETS[D().preset].guard, res = g ? [...RISKY, new RegExp("\\b(?:" + g + ")\\b", "i")] : RISKY;
+  for (const r of res) { const m = String(t).match(r); if (m) return m[0].trim(); }
+  return "";
 }
-const tone = s => s >= 70 ? "hi" : s >= 40 ? "mid" : "lo";
-const stone = s => ["none", "sent", "reply", "won"][STATUSES.indexOf(s)];
-const statusSel = a => `<select class="sel ${stone(a.status)}" data-act="status" data-v="${esc(a.id)}" aria-label="Status of ${esc(a.name)}">${STATUSES.map(s => `<option${s === a.status ? " selected" : ""}>${s}</option>`).join("")}</select>`;
-const fitPill = a => a.score == null ? '<span class="pill">Not ranked</span>' : `<span class="pill ${tone(a.score)}">Fit ${a.score}</span>`;
-function rTop() {
-  const c = ui.view === "campaign";
-  document.querySelectorAll('[data-act="view"]').forEach(b => { const on = b.dataset.v === ui.view; b.classList.toggle("on", on); on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"); });
-  $("campaign").hidden = !c; $("pipeline").hidden = c;
-  paint("top", `<div><h1>${c ? "Campaign" : "Pipeline"}</h1><p>${c ? esc(PB[S.playbook].name) + " playbook. Tell it what you sell, and it ranks accounts and drafts the emails." : S.accounts.length + " accounts across all industries. Move them as you hear back."}</p></div>
-    ${c && doneCount() ? '<button type="button" class="btn" data-act="export">Save results (.md)</button>' : ""}`);
+function sharedFlags() {
+  const s = S(), v = answers(), f = [], need = { me: "your name", co: "your company name", outcome: "what you help them do", pain: "the problem you solve" };
+  for (const k in need) if (!v[k]) f.push({ kind: "Unfilled blank", text: `Your drafts still have ${BLANK[k]} because setup is missing ${need[k]}.`, fix: ["setfield", k, "Fill in setup"] });
+  if (v.proof && !D().ok["proof:" + v.proof]) f.push({ kind: "Unverified claim", text: `Your proof point is in every first email: “${v.proof}.” Can you back it up if someone asks?`, fix: ["setfield", "proof", "Edit in setup"], ok: "proof:" + v.proof });
+  for (const k of ["product", "outcome"]) { const w = risky(v[k]); if (w && !D().ok[k + ":" + v[k]]) f.push({ kind: "Unverified claim", text: `“${w}” in “${v[k]}” is a claim. Can you support it?`, fix: ["setfield", k, "Edit in setup"], ok: k + ":" + v[k] }); }
+  return f;
 }
-function rBrief() {
-  paint("brief", `<div class="head"><div><h2>Brief</h2><p>Pick an industry to load an example, then edit the text to match your real product.</p></div></div>
-    <div><span class="lbl">Industry</span><div class="seg">${Object.keys(PB).map(k => `<button type="button" data-act="pick" data-v="${k}" aria-pressed="${k === S.playbook}"${S.running ? " disabled" : ""}>${esc(PB[k].name)}</button>`).join("")}</div></div>
-    <div><label class="lbl" for="f-product">What you sell</label><textarea id="f-product" maxlength="2000" data-field="product">${esc(S.product)}</textarea></div>
+function flagsFor(a) {
+  const v = answers(), f = [], fact = factOf(a), setupBlanks = new Set(["me", "co", "product", "outcome", "pain"].filter(k => !v[k]).map(k => BLANK[k]));
+  const t = TOUCHES.map((x, i) => ({ i, ...touch(a, i) })), where = new Map();
+  t.forEach(x => blanksIn(x.s + "\n" + x.b).filter(b => !setupBlanks.has(b)).forEach(b => where.set(b, [...(where.get(b) || []), x.i])));
+  const places = at => at.length === 5 ? "all five touches" : at.map(i => TOUCHES[i][0]).join(", "), add = ["editacc", a.id, "Add to account"], left = b => where.has(b) ? ` ${b} is still in ${places(where.get(b))}.` : "";
+  if (!tidy(a.contact)) f.push({ kind: "Missing fact", text: "No contact name." + left(BLANK.first), fix: add });
+  if (!tidy(a.title)) f.push({ kind: "Missing fact", text: "No contact title, so you cannot tell if this is the right person.", fix: add });
+  if (!fact && where.has(BLANK.fact)) f.push({ kind: "Missing fact", text: "Nothing true to open with." + left(BLANK.fact), fix: add });
+  if (!tidy(a.contact)) where.delete(BLANK.first);
+  if (!fact) where.delete(BLANK.fact);
+  for (const [b, at] of where) f.push({ kind: "Unfilled blank", text: `${b} is still in ${places(at)}.`, fix: ["draft", a.id + "|" + at[0], "Open draft"] });
+  const seen = new Set(), strip = [v.proof, v.product, v.outcome, v.pain, v.co, tidy(a.company)].filter(Boolean);
+  t.forEach(x => sentences((x.s ? x.s + "\n" : "") + x.b).forEach(line => {
+    if (seen.has(line)) return; seen.add(line);
+    const at = TOUCHES[x.i][0], id = "line:" + a.id + ":" + line, draft = ["draft", a.id + "|" + x.i, "Open draft"];
+    if (D().ok[id]) return;
+    if (SEEN.test(line) && !blanksIn(line).length) {
+      if (fact && line.includes(fact)) { if (!tidy(a.source)) f.push({ kind: "Unverified claim", text: `${at} says “${line}” No source is on file.`, fix: ["editacc", a.id, "Add a source"], ok: id }); }
+      else f.push({ kind: "Unverified claim", text: `${at} says “${line}” That is not in what you saved about this account.`, fix: draft, ok: id });
+      return;
+    }
+    const w = risky(strip.reduce((s, y) => s.split(y).join(" "), line));
+    if (w) f.push({ kind: "Unverified claim", text: `${at} says “${w}” in “${line}” Can you support it?`, fix: draft, ok: id });
+  }));
+  const soft = [!tidy(a.industry) && "industry", !staffRange(a.staff) && "staff count", !tidy(a.email) && "email address"].filter(Boolean);
+  if (soft.length) f.push({ kind: "Worth adding", soft: true, text: cap(soft.join(", ")) + ".", fix: ["editacc", a.id, "Add to account"] });
+  t.forEach(x => {
+    const n = words(x.b).length, type = TOUCHES[x.i][2];
+    if ((type === "email" || type === "reply") && n > 130) f.push({ kind: "Long", soft: true, text: `${TOUCHES[x.i][0]} is ${n} words. Shorter emails are easier to answer.`, fix: ["draft", a.id + "|" + x.i, "Open draft"] });
+    if (type === "note" && x.b.length > 200) f.push({ kind: "Long", soft: true, text: `The LinkedIn note is ${x.b.length} characters. LinkedIn caps connection notes, and the cap is lower on some accounts.`, fix: ["draft", a.id + "|" + x.i, "Open draft"] });
+  });
+  return f;
+}
+const hardCount = f => f.filter(x => !x.soft).length;
+const totalFlags = () => { const l = live(); return l.length ? hardCount(sharedFlags()) + l.reduce((n, x) => n + hardCount(flagsFor(x.a)), 0) : 0; };
 
-    <div><label class="lbl" for="f-icp">Who buys it</label><textarea id="f-icp" maxlength="2000" data-field="icp">${esc(S.icp)}</textarea></div>`);
-}
-function rAgent() {
-  const d = doneCount();
-  const note = S.running ? "Working. Results appear in the panel below as each step finishes." : ui.stopped ? "Stopped. Run it again when you are ready." : S.stale ? "Your brief or accounts changed since the last run. Run again to update the results."
-    : d === 5 ? "Done. Read the emails and the check in step 5 before you use anything." : "Takes a few seconds. Fills in templates with your inputs. Nothing is sent.";
-  paint("agent", `<div class="head"><div><h2>Agent</h2><p>Five steps run in order. Select a step to see its result.</p></div><span class="count">${d} of 5</span></div>
-    <ol class="vsteps">${STEPS.map((s, i) => `<li class="vstep ${S.status[i]}"><button type="button" data-act="step" data-v="${i}"><span class="dot" aria-hidden="true">${S.status[i] === "done" ? "✓" : S.status[i] === "running" ? '<span class="spin"></span>' : i + 1}</span><span><strong>${s[0]}</strong><small>${s[2]}</small></span></button></li>`).join("")}</ol>
-    <div class="actions"><button type="button" class="btn primary big grow" data-act="runall"${S.running ? " disabled" : ""}>${d === 5 ? "Run again" : "Build my campaign"}</button>${S.running ? '<button type="button" class="btn danger big" data-act="stop">Stop</button>' : ""}</div>
-    <p class="note" role="status">${note}</p>`);
-}
-function rAccounts() {
-  const acc = mine(), full = acc.length >= 6, d = ui.draft;
-  paint("accounts", `<div class="head"><div><h2>Accounts</h2><p>${esc(PB[S.playbook].name)} companies you want to reach. The agent ranks up to six and writes an email for each.</p></div>
-    <button type="button" class="btn sm" data-act="toggleadd" aria-expanded="${ui.add}">${ui.add ? "Close" : "+ Add account"}</button></div>
-    ${ui.add ? `<form class="addform" id="addform"><div><label class="lbl" for="n-name">Company</label><input id="n-name" type="text" required maxlength="120" data-draft="name" value="${esc(d.name)}"></div>
-
-      <div><label class="lbl" for="n-contact">Who you would contact</label><input id="n-contact" type="text" maxlength="120" placeholder="Job title" data-draft="contact" value="${esc(d.contact)}"></div>
-      <div class="wide"><label class="lbl" for="n-notes">What you know about them</label><textarea id="n-notes" maxlength="800" placeholder="Only facts you have confirmed. The agent will not add any." data-draft="notes">${esc(d.notes)}</textarea></div>
-      <div class="wide actions"><button class="btn primary" type="submit"${full ? " disabled" : ""}>Add account</button>${full ? '<span class="note">Six accounts is the limit per industry. Remove one first.</span>' : ""}</div></form>` : ""}
-    <div class="tbl">${acc.length ? `<table><thead><tr><th>Company</th><th>Contact</th><th>Fit score</th><th>Status</th><th><span class="sr">Remove</span></th></tr></thead><tbody>${acc.map(a => `<tr>
-      <td><button type="button" class="link" data-act="open" data-v="${esc(a.id)}">${esc(a.name)}</button> ${a.sample ? '<span class="pill">sample</span>' : ""}<span class="why">${esc(a.why || a.notes)}</span></td>
-      <td class="contact">${esc(a.contact || "Not set")}</td>
-      <td class="fitcell">${a.score == null ? '<span class="pill">Not ranked</span>' : `<div class="fit"><div class="bar"><i class="${tone(a.score)}" style="width:${a.score}%"></i></div><b>${a.score}</b></div>`}</td>
-      <td>${statusSel(a)}</td>
-      <td><button type="button" class="iconbtn${ui.sure === a.id ? " warn" : ""}" data-act="remove" data-v="${esc(a.id)}" aria-label="${ui.sure === a.id ? "Confirm removing" : "Remove"} ${esc(a.name)}"${S.running ? " disabled" : ""}>${ui.sure === a.id ? "Sure?" : "✕"}</button></td></tr>`).join("")}</tbody></table>`
-      : '<p class="empty">No accounts yet for this industry. Add one to get started.</p>'}</div>`);
-}
-function rResults() {
-  const i = ui.tab, s = STEPS[i], text = S.out[i] || "", st = S.status[i], can = !S.running && (i === 0 || S.status[i - 1] === "done");
-  paint("results", `<div class="tabs" role="tablist" aria-label="Results by step">${STEPS.map((x, k) => `<button type="button" role="tab" class="tab" id="tab-${k}" data-act="tab" data-v="${k}" aria-selected="${k === i}" aria-controls="tabpanel"><span class="tdot ${S.status[k]}" aria-hidden="true"></span>${k + 1}. ${x[1]}</button>`).join("")}</div>
-    <div class="tabpanel" id="tabpanel" role="tabpanel" aria-labelledby="tab-${i}">${text || st === "running" ? `<div class="head"><div><h3>${s[0]}</h3><p>${s[2]}</p></div><div class="actions">
-      ${st === "done" ? '<button type="button" class="btn sm" data-act="copy">Copy</button>' : ""}<button type="button" class="btn sm" data-act="runstep" data-v="${i}"${S.running ? " disabled" : ""}>Redo</button></div></div>
-
-      <div class="out" id="out">${text ? md(text) : "<p>Filling in the template…</p>"}</div>${text && st === "idle" ? '<p class="note">Stopped early. Select Redo for the full result.</p>' : ""}
-      <details${ui.prompt ? " open" : ""}><summary data-act="prompt">Show the inputs behind this step</summary><pre>${esc(inputsFor(i))}</pre></details>`
-    : `<div class="emptystate"><h3>${s[0]}</h3><p>${s[2]}</p><p class="note">${can ? "Nothing here yet." : S.running ? "This step has not run yet." : "Run the step before this one first."}</p>${can ? `<button type="button" class="btn" data-act="runstep" data-v="${i}">Run this step</button>` : ""}</div>`}</div>`);
-  const tabs = $("results").querySelector(".tabs");
-  tabs.scrollLeft = $("tab-" + i).offsetLeft - 40;
-}
-function rPipeline() {
-  const r = S.accounts.filter(a => a.score != null), avg = r.length ? Math.round(r.reduce((n, a) => n + a.score, 0) / r.length) : "–";
-  const talk = S.accounts.filter(a => STATUSES.indexOf(a.status) >= 2).length;
-  paint("pipeline", `<div class="kpis">${[["Accounts tracked", S.accounts.length], ["Ranked by the agent", r.length], ["Average fit score", avg], ["In conversation", talk]].map(([l, v]) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`).join("")}</div>
-    <div class="board">${STATUSES.map(s => { const cards = S.accounts.filter(a => a.status === s); return `<section class="col" aria-label="${s}"><h3><span class="sdot ${stone(s)}"></span>${s}<span class="count">${cards.length}</span></h3>
-      ${cards.map(a => `<article class="kcard"><div><button type="button" class="link" data-act="open" data-v="${esc(a.id)}">${esc(a.name)}</button><span class="why">${esc(PB[a.pb].name)}</span></div><p class="note">${esc(a.why || a.notes)}</p><div class="foot">${fitPill(a)}${statusSel(a)}</div></article>`).join("") || '<p class="empty">No accounts</p>'}</section>`; }).join("")}</div>
-    <p class="note">Statuses only change when you change them. Fit scores are template placeholders.</p>`);
-}
-function render() { rTop(); rBrief(); rAgent(); rAccounts(); rResults(); rPipeline(); save(); }
-function savedEmail(a) {
-
-  if (a.pb !== S.playbook || S.status[3] !== "done") return "";
-  const sec = S.out[3].split("\n## ").find(x => x.split("\n")[0] === one(a.name));
-  return sec ? sec.split("\n").slice(1).join("\n").trim() : "";
-}
-function openAccount(id) {
-  const a = S.accounts.find(x => x.id === id); if (!a) return;
-  const mail = savedEmail(a);
-  $("dlg").innerHTML = `<div class="stack"><div class="head"><div><h3>${esc(a.name)}</h3><p>${esc(PB[a.pb].name)} · ${esc(a.contact || "No contact set")}</p></div><button type="button" class="btn sm" data-act="close">Close</button></div>
-    <div class="actions">${fitPill(a)}${statusSel(a)}</div><div><h4>Notes</h4><p>${esc(a.notes || "No notes yet.")}</p></div>${a.why ? `<div><h4>Why this score</h4><p>${esc(a.why)}</p></div>` : ""}
-    <div><h4>Drafted email (template)</h4>${mail ? `<div class="out">${md(mail)}</div><button type="button" class="btn sm" data-act="copymail" data-v="${esc(a.id)}">Copy email</button>` : '<p class="note">None yet. Run the agent for this industry to draft one.</p>'}</div></div>`;
-  $("dlg").showModal();
-}
-
-/* agent run */
-async function runStep(i, id) {
-  S.status[i] = "running"; S.out[i] = ""; ui.tab = i; render();
-
-  const lines = template(i), scores = mine().slice(0, 6).map(a => [a.id, rate(a.notes)]);
-  await sleep(450);
-  for (const l of lines) {
-    if (run !== id) return false;
-    S.out[i] += (S.out[i] ? "\n" : "") + l;
-    if (ui.tab === i && $("out")) $("out").innerHTML = md(S.out[i]);
-    if (l) await sleep(45);
+/* ---------- CSV ---------- */
+const HEADERS = {
+  company: ["company", "companyname", "companynameforemails", "account", "accountname", "organization", "organizationname"], industry: ["industry", "companytype", "companyindustry", "type"],
+  staff: ["staff", "employees", "numemployees", "numberofemployees", "ofemployees", "employeecount", "headcount", "companyheadcount", "companysize", "size", "staffcount"], contact: ["contact", "contactname", "fullname", "personname", "person"],
+  first: ["firstname", "first"], last: ["lastname", "last"], title: ["title", "jobtitle", "role", "position", "contacttitle"], email: ["email", "emailaddress", "workemail", "contactemail"],
+  fact: ["fact", "isawthat", "opener", "recentnews", "news"], source: ["source", "sourcelink", "sourceurl", "factsource"], notes: ["notes", "note", "comments", "whatyouknow"]
+};
+const FIELD_NAMES = { company: "Company", industry: "Industry", staff: "Staff", contact: "Contact", first: "First name", last: "Last name", title: "Title", email: "Email", fact: "Fact", source: "Source", notes: "Notes" };
+function parseCsv(text) {
+  text = text.replace(/^\uFEFF/, "");
+  const head = text.split(/\r?\n/).find(l => l.trim()) || "", sep = ["\t", ";", ","].sort((a, b) => head.split(b).length - head.split(a).length)[0];
+  const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"' && !cell.trim()) { q = true; cell = ""; }
+    else if (c === sep) { row.push(cell); cell = ""; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += c;
   }
-  if (run !== id) return false;
-  S.status[i] = "done";
-  if (i === 2) for (const [aid, r] of scores) { const a = S.accounts.find(x => x.id === aid); if (a) Object.assign(a, r); }
-  return true;
+  row.push(cell); rows.push(row);
+  return { rows: rows.map(r => r.map(x => x.trim())).filter(r => r.some(Boolean)), openQuote: q };
 }
-async function start(steps) {
-  if (S.running) return;
-  const id = ++run;
+function readAccounts(text) {
+  const { rows, openQuote } = parseCsv(text), res = { ok: [], notes: [], error: "" };
+  if (!rows.length) return res;
+  if (openQuote) { res.error = "A quotation mark is opened but never closed. Add the missing \" and the rows will load."; return res; }
+  const norm = h => h.toLowerCase().replace(/[^a-z]/g, "");
+  let cols = rows[0].map(h => Object.keys(HEADERS).find(k => HEADERS[k].includes(norm(h))) || "");
+  if (!cols.includes("company")) { const n = rows[0].findIndex(h => norm(h) === "name"); if (n >= 0) cols[n] = "company"; }
+  let body = rows.slice(1);
+  if (!cols.includes("company")) {
+    if (cols.filter(Boolean).length >= 2) { res.error = "No company column found. Name one column Company and paste again."; return res; }
+    cols = ["company", "contact", "title", "industry", "staff", "notes"]; body = rows;
+    res.notes.push("No header row found, so columns were read as Company, Contact, Title, Industry, Staff, Notes.");
+  } else {
+    const skip = rows[0].filter((h, i) => h && !cols[i]);
+    if (skip.length) res.notes.push("Ignored " + (skip.length === 1 ? "column: " : "columns: ") + skip.join(", ") + ".");
+  }
+  const id = a => (tidy(a.company) + "|" + tidy(a.contact)).toLowerCase(), have = new Set(D().accounts.map(id));
+  let noName = 0, dupe = 0, over = 0;
+  body.forEach(r => {
+    const o = {}; cols.forEach((c, i) => { if (c && r[i] && !o[c]) o[c] = r[i].slice(0, 2000); });
+    if (!o.contact) o.contact = tidy([o.first, o.last].filter(Boolean).join(" "));
+    delete o.first; delete o.last;
+    if (!o.company) { noName++; return; }
+    const a = newAccount(o);
+    if (have.has(id(a))) { dupe++; return; }
+    if (D().accounts.length + res.ok.length >= MAX_ACCOUNTS) { over++; return; }
+    have.add(id(a)); res.ok.push(a);
+  });
+  if (noName) res.notes.push(`Skipped ${plural(noName, "row")} with no company name.`);
+  if (dupe) res.notes.push(`Skipped ${plural(dupe, "duplicate")}.`);
+  if (over) res.notes.push(`Skipped ${plural(over, "row")} over the limit of ${MAX_ACCOUNTS} accounts.`);
+  res.cols = [...new Set(cols.filter(Boolean))].map(c => FIELD_NAMES[c]);
+  return res;
+}
+function exportCsv() {
+  /* A leading = + - @ can run as a formula in Excel, so those cells get a leading apostrophe. */
+  const cell = v => { v = String(v == null ? "" : v); if (/^[=+\-@\t\r]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const head = ["Rank", "Score", "Company", "Industry", "Staff", "Contact", "Title", "Email", "Reason", "Fact", "Fact source", "Open flags", "Day 1 subject"].concat(TOUCHES.map(t => t[0] + " " + lower(t[1])));
+  const shared = hardCount(sharedFlags());
+  const rows = live().map(({ a, r }, i) => [i + 1, r.score, a.company, a.industry, a.staff, a.contact, a.title, a.email, reason(r), a.fact, a.source, shared + hardCount(flagsFor(a)), touch(a, 0).s, ...TOUCHES.map((t, j) => touch(a, j).b)]);
+  const url = URL.createObjectURL(new Blob(["\uFEFF" + [head, ...rows].map(r => r.map(cell).join(",")).join("\r\n") + "\r\n"], { type: "text/csv;charset=utf-8" }));
+  const l = document.createElement("a"), t = new Date(), p = n => String(n).padStart(2, "0");
+  l.href = url; l.download = `gtm-campaign-${db.active === "sample" ? "sample-" : ""}${t.getFullYear()}-${p(t.getMonth() + 1)}-${p(t.getDate())}.csv`;
+  document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+  toast(`Exported ${plural(rows.length, "account")}.`);
+}
 
-  S.running = true; ui.stopped = false; ui.sure = "";
-  if (steps.length === 5) { S.out = {}; S.status = idle(); S.stale = false; }
-  for (const i of steps) if (!(await runStep(i, id))) return;
-  S.running = false; render();
+/* ---------- views ---------- */
+const btn = (act, label, v = "", cls = "") => `<button type="button" class="btn ${cls}" data-act="${act}" data-v="${esc(v)}">${label}</button>`;
+const txt = (act, label, v = "", aria = "") => `<button type="button" class="txt" data-act="${act}" data-v="${esc(v)}"${aria ? ` aria-label="${esc(aria)}"` : ""}>${label}</button>`;
+const top_ = (h, p, right = "") => `<div class="top"><div><h1 tabindex="-1">${h}</h1><p>${p}</p></div>${right}</div>`;
+const inkBlanks = t => esc(t).replace(BLANK_RE, m => `<span class="blank">${m}</span>`);
+const val = (x, name) => x ? `<span class="val">${esc(x)}</span>` : `<span class="blank">${name}</span>`;
+function sayBack(short) {
+  const v = answers(), size = sizeText(S());
+  return `We sell ${val(v.product, "what you sell")} to the ${val(orJoin(v.titles), "job title")} at ${val(v.industry, "type of company")}` + (short ? "." : `${size ? ` with <span class="val">${esc(size)}</span>` : ""}. They struggle with ${val(v.pain, "a problem")}. We help them ${val(v.outcome, "do something")}.`);
 }
-function stop() {
-  run++; S.running = false; ui.stopped = true;
-  S.status = S.status.map(s => s === "running" ? "idle" : s); render();
+const VIEWS = {
+  home() {
+    const has = db.mine && (tidy(db.mine.s.product) || db.mine.accounts.length), was = db.active;
+    if (has) db.active = "mine";
+    const inp = (k, ph, lab) => `<input data-home="${k}" aria-label="${lab}" placeholder="${ph}" value="${esc(ui.home[k])}" autocomplete="off" autocapitalize="none" maxlength="200" style="--w:${homeW(ui.home[k] || ph)}">`;
+    const say = has ? sayBack(true) : `We sell ${inp("product", "your product", "What you sell")} to the ${inp("titles", "job title", "Who buys it")} at <span class="end">${inp("industry", "kind of company", "What kind of company they work at")}.</span>`;
+    db.active = was;
+    return `<div class="homepage">
+      <div><h1 tabindex="-1">Plan your outbound without a GTM engineer</h1><p class="sub">${has ? "Your setup is saved in this browser. Pick up where you left off." : "Finish the sentence, answer a few more questions, and leave with a campaign you can run."}</p></div>
+      <div class="say">${say}</div>
+      <div class="acts">${has ? btn("resume", "Continue", "", "go") + btn("editmine", "Edit setup") : btn("begin", "Set up for your company", "", "go")}${btn("sample", "Try sample data")}</div>
+      <p class="small muted later">${NOTICE}</p>
+      <ol class="gets">${STEPS.map((s, i) => `<li><span class="n">${i + 1}</span><h2 style="font-size:16px">${s[2]}</h2><p class="small muted">${s[3]}</p></li>`).join("")}</ol>
+      <p class="small muted later">This is an early prototype of the first piece, the planning. The goal is a simple sales platform for founders and small teams, where agents connect to the sales apps you already use and run preset sales motions. None of that is built yet.</p>
+    </div>`;
+  },
+  setup() {
+    const parts = [["industry", "Industry"], ["offer", "Offer and buyer"], ["accounts", "Accounts"]];
+    return `<div class="page">${top_("Set up for your company", { industry: "Start from an industry, or write your own. You can change every answer on the next screen.", offer: "Your answers go straight into the search strings and emails, so write them the way you would say them.", accounts: "Add the companies you want to reach. Only the company name is required, and nothing gets filled in for you." }[ui.part])}
+      <div class="tabs" role="group" aria-label="Setup parts">${parts.map(([k, l]) => `<button type="button" data-act="part" data-v="${k}"${k === ui.part ? ' aria-current="step"' : ""}>${l}</button>`).join("")}</div>${PARTS[ui.part]()}</div>`;
+  },
+  target() {
+    const s = S(), v = answers(), sz = sizeText(s);
+    const row = (l, t, f) => `<div><dt>${l}</dt><dd>${t ? esc(t) : '<span class="blank">Not set</span>'}</dd>${txt("setfield", t ? "Edit" : "Add", f, (t ? "Edit " : "Add ") + l.toLowerCase())}</div>`;
+    return `<div class="page target">${top_("Target profile", "One page to check every account against. If a company does not fit this, leave it off the list.", btn("copyprofile", "Copy profile"))}
+      <p class="readback">${sayBack()}</p>
+      <dl class="prof">${row("Company type", v.industry, "industry")}${row("Size", sz, "min")}${row("Contact first", v.titles[0], "titles")}${v.titles.length > 1 ? row("Then try", v.titles.slice(1).join(", "), "titles") : ""}${row("Problem to ask about", v.pain, "pain")}${row("Signs they may be ready", v.signals.join(", "), "signals")}${row("Rule out", v.exclude.join(", "), "exclude")}${row("Proof point", v.proof, "proof")}</dl>
+      <div class="stack"><h2>Questions this profile cannot answer</h2><ul class="rows">${openQuestions().map(q => `<li class="row"><p>${esc(q)}</p></li>`).join("")}</ul></div>${next("find", "Next: search strings")}</div>`;
+  },
+  find() {
+    const t = D().tool, tools = [["nav", "Sales Navigator"], ["apollo", "Apollo"], ["clay", "Clay"]], todo = live().filter(x => !factOf(x.a)).slice(0, 10), sig = answers().signals;
+    const line = x => `<div class="str"><div><h3>${x[0]}</h3><code>${esc(x[1])}</code>${x[2] ? `<p class="small muted">${x[2]}</p>` : ""}</div><button type="button" class="btn sm" data-act="copy" data-t="${esc(x[1])}" aria-label="Copy ${esc(x[0])}">Copy</button></div>`;
+    return `<div class="page">${top_("Search strings", "Built from your answers. Copy each one into the matching filter. These tools rename filters now and then, so look for the closest name.")}
+      <div><div class="tabs" role="tablist" aria-label="Tool">${tools.map(([k, l]) => `<button type="button" role="tab" id="t-${k}" aria-controls="toolpanel" aria-selected="${k === t}" tabindex="${k === t ? 0 : -1}" data-act="tool" data-v="${k}">${l}</button>`).join("")}</div>
+      <div id="toolpanel" role="tabpanel" aria-labelledby="t-${t}">${searches(t).map(line).join("")}</div></div>
+      ${todo.length ? `<div><h2>Find one true thing about each account</h2><p class="muted" style="margin-top:6px">These accounts have nothing to open an email with. Paste a line into a web search, then save what you find on the account.</p><div style="margin-top:8px">${todo.map(({ a }) => line([esc(a.company), `"${tidy(a.company).replace(/"/g, "")}"` + (sig.length ? ` (${sig.map(quote).join(" OR ")})` : " news")])).join("")}</div></div>` : ""}
+      ${next("rank", "Next: rank accounts")}</div>`;
+  },
+  rank() {
+    const all = ranked(), g = [["Start here", x => !x.r.out && x.r.score >= 70], ["Next", x => !x.r.out && x.r.score >= 40 && x.r.score < 70], ["Low match, or not enough known", x => !x.r.out && x.r.score < 40], ["Ruled out", x => x.r.out]];
+    let n = 0;
+    return `<div class="page">${top_("Ranked accounts", "Scored from 0 to 100 on how well what you typed matches your target. Ties go to the account with a contact name. This is a sorting order, not a prediction of who will buy.", btn("part", "Edit accounts", "accounts"))}
+      ${g.map(([title, f]) => { const xs = all.filter(f); return xs.length ? `<section><h2 style="padding-bottom:12px;border-bottom:1px solid var(--line)">${title}</h2><ol>${xs.map(({ a, r }) => `<li class="rank"><span class="pos">${r.out ? "" : ++n}</span><div class="body"><div><h3>${esc(a.company)}</h3><p class="small muted">${esc([a.contact, a.title].map(tidy).filter(Boolean).join(", ") || "No contact yet")}</p></div><p style="font-size:15px">${esc(reason(r))}</p></div><div class="score">${r.out ? "" : `<b>${r.score}</b><div class="small muted">of 100</div>`}</div>
+        <div class="deep" style="grid-column:2 / -1;margin-top:4px">${r.out ? txt("editacc", "Edit account", a.id, "Edit " + a.company) : `<details><summary>Points</summary><table class="pts">${r.rows.map(x => `<tr><th scope="row">${x.k}</th><td>${esc(x.known ? x.why : "Not known: " + x.why + ".")}</td><td>${x.pts} of ${x.max}</td></tr>`).join("")}</table><p style="padding-top:8px;border-top:1px solid var(--line)">${txt("editacc", "Edit account", a.id, "Edit " + a.company)}</p></details>`}</div></li>`).join("")}</ol></section>` : ""; }).join("")}
+      ${next("write", "Next: write emails")}</div>`;
+  },
+  write() {
+    const l = live(); if (!l.length) return allOut("Emails");
+    const cur = l.find(x => x.a.id === D().sel) || l[0], a = cur.a, at = l.indexOf(cur); D().sel = a.id;
+    const facts = [["Contact", [a.contact, a.title].map(tidy).filter(Boolean).join(", ")], ["You saw that", factOf(a)], ["Notes", tidy(a.notes)]].filter(x => x[1]);
+    return `<div class="page wide">${top_("Emails", "Five touches per account over 14 days, starting with the first email. Edit anything. Blue blanks are facts you have not given, so they stay blank.", btn("export", "Export all as CSV"))}
+      <div class="write"><nav class="pick" aria-label="Accounts">${l.map((x, i) => `<button type="button" data-act="sel" data-v="${esc(x.a.id)}"${x === cur ? ' aria-current="true"' : ""}><span>${i + 1}</span><span>${esc(x.a.company)}</span></button>`).join("")}</nav>
+      <div class="stack"><div class="f pickm"><label for="pickm">Account</label><select id="pickm" style="min-height:44px;width:100%;font-size:16px;padding:8px 10px;border:1px solid var(--field);border-radius:6px;background:#fff">${l.map((x, i) => `<option value="${esc(x.a.id)}"${x === cur ? " selected" : ""}>${i + 1}. ${esc(x.a.company)}</option>`).join("")}</select></div>
+        <div class="sechead"><h2>${esc(a.company)}</h2>${txt("editacc", "Edit account", a.id)}</div>
+        <div class="known"><p class="muted">What you know. Notes help with ranking and are never put in an email.</p>${facts.length ? facts.map(x => `<p><b style="font-weight:600">${x[0]}:</b> ${esc(x[1])}</p>`).join("") : "<p>Nothing yet.</p>"}</div>
+        <div>${TOUCHES.map((t, i) => touchView(a, i)).join("")}</div>
+        <div class="acts">${at + 1 < l.length ? btn("sel", "Next account: " + esc(l[at + 1].a.company), l[at + 1].a.id) : ""}${btn("go", "Next: pre-send check", "check", "go")}</div></div></div></div>`;
+  },
+  check() {
+    const l = live(); if (!l.length) return allOut("Pre-send check");
+    const sh = sharedFlags(), per = l.map(x => ({ a: x.a, f: flagsFor(x.a) })), clear = hardCount(sh) ? 0 : per.filter(x => !hardCount(x.f)).length, tot = totalFlags();
+    const flag = f => { const act = f.fix; return `<li class="flag${f.soft ? " soft" : ""}"><span class="kind">${f.kind}</span><p>${inkBlanks(f.text)}</p><div class="do">${txt(act[0], act[2], act[1])}${f.ok ? txt("ok", "I checked this", f.ok) : ""}</div></li>`; };
+    return `<div class="page">${top_("Pre-send check", "Looks for blanks, missing facts and claims you have not confirmed. It cannot tell whether a fact is true. Only you can.", btn("export", "Export all as CSV"))}
+      <p class="sum">${tot ? `${plural(tot, "thing")} to fix. ${clear ? `${clear} of ${plural(l.length, "account")} ${clear === 1 ? "is" : "are"} clear.` : "No account is clear yet."}` : "No open flags. Read each message once yourself before you send it."}</p>
+      ${sh.length ? `<section class="stack" style="gap:12px"><h2>Every account</h2><ul>${sh.map(flag).join("")}</ul></section>` : ""}
+      ${per.map(x => `<section class="stack" style="gap:12px"><div class="sechead"><h2>${esc(x.a.company)}</h2><span class="small muted">${hardCount(x.f) ? plural(hardCount(x.f), "thing") + " to fix" : "Nothing to fix here"}</span></div>${x.f.length ? `<ul>${x.f.map(flag).join("")}</ul>` : ""}</section>`).join("")}
+      ${Object.keys(D().ok).length ? `<p>${txt("unok", "Bring back the claims you marked as checked")}</p>` : ""}</div>`;
+  }
+};
+const homeW = t => Math.max(4, String(t).length * 0.8 + 1).toFixed(1) + "ch";
+const next = (v, label) => `<div class="next">${btn("go", label, v, "go")}</div>`;
+const allOut = h => `<div class="page"><div class="empty"><h1 tabindex="-1">${h}</h1><p>Every account is on your rule-out list, so there is nobody to write to. Add another account or change what you rule out.</p>${btn("part", "Edit accounts", "accounts", "go")}</div></div>`;
+function touchView(a, i) {
+  const t = touch(a, i), [day, name, type] = TOUCHES[i], id = a.id + "|" + i;
+  return `<section class="touch" id="touch-${i}"><div class="sechead"><h3>${day}: ${lower(name)}</h3><div class="acts" style="gap:0 18px">${txt("restore", "Restore template", id).replace("<button", `<button id="r-${i}"${t.edited ? "" : " hidden"}`)}${txt("copytouch", "Copy", id, "Copy " + lower(name))}</div></div>
+    ${type === "email" ? `<div class="subj"><label for="s-${i}">Subject</label><input id="s-${i}" data-subj="${id}" value="${esc(t.s)}" maxlength="300"></div>` : ""}
+    ${type === "reply" ? '<p class="small muted">Send as a reply to your first email, so no new subject is needed.</p>' : ""}
+    <div class="ed"><pre aria-hidden="true" id="m-${i}">${mirror(t.b)}</pre><textarea data-body="${id}" aria-label="${day} ${lower(name)} text" spellcheck="true">${"\n" + esc(t.b)}</textarea></div>
+    <p class="small muted" id="c-${i}">${counts(t, type)}</p></section>`;
 }
-async function copyText(text, btn) {
+const mirror = t => esc(t).replace(BLANK_RE, m => `<mark>${m}</mark>`) + "\n";
+function counts(t, type) {
+  const b = blanksIn(t.s + "\n" + t.b).length, n = type === "note" ? plural(t.b.length, "character") : plural(words(t.b).length, "word");
+  return n + (b ? `, ${plural(b, "blank")} to fill` : "") + (t.edited ? ". Edited, so later setup changes only fill its blanks." : ".");
+}
+function openQuestions() {
+  const s = S(), q = [];
+  if (!tidy(s.pain)) q.push("What problem do they have before they buy from you?");
+  if (!tidy(s.proof)) q.push("What proof can you show? Leave it out until you have something real.");
+  q.push("Have you heard the problem from at least a few of these buyers, in their words?", "Who signs off on the purchase, and is that the person you are contacting?", "What do they use today, and why would they switch now?");
+  return q;
+}
+const quote = t => /^[\w#+.]+$/.test(t) ? t : `"${t.replace(/"/g, "")}"`;
+const orQuote = a => a.map(quote).join(" OR ");
+function searches(tool) {
+  const s = S(), v = answers(), sz = sizeText(s), lo = staffRange(s.min), hi = staffRange(s.max);
+  const titles = orQuote(v.titles), kw = "(" + orQuote(v.keywords) + ")" + (v.exclude.length ? " NOT (" + orQuote(v.exclude) + ")" : "");
+  const ops = t => { const n = (t.match(/\b(?:AND|OR|NOT)\b/g) || []).length; return n > 15 ? ` This has ${n} operators. Long strings can fail, so split it if you see an error past about 15.` : ""; };
+  if (tool === "nav") {
+    const bands = [[1, 10], [11, 50], [51, 200], [201, 500], [501, 1000], [1001, 5000], [5001, 10000], [10001, Infinity]].filter(b => sz && b[1] >= (lo ? lo[0] : 0) && b[0] <= (hi ? hi[0] : Infinity)).map(b => b[1] === Infinity ? "10,001+" : b[0].toLocaleString("en-US") + "-" + b[1].toLocaleString("en-US"));
+    return [["Current job title", titles, "Paste into the title filter in a lead search." + ops(titles)], ["Keywords", kw, "Paste into the main keyword box." + ops(kw)],
+      ["Company headcount", bands.length ? bands.join(", ") : "[size range]", bands.length ? `Tick these bands. They cover ${sz}, and may run a little wider.` : "Add a size range in setup."], ["Industry", v.industry, "This one is a dropdown. Pick the closest LinkedIn category instead of pasting."]];
+  }
+  if (tool === "apollo") return [["Job titles", titles, "Switch the filter to its Boolean option first." + ops(titles)], ["Company keywords", v.keywords.join(", "), "Add under industry and keywords, one at a time."],
+    ["# of employees", sz ? `${lo ? lo[0] : 1} to ${hi ? hi[0] : "no maximum"}` : "[size range]", sz ? "Use a custom range." : "Add a size range in setup."], ...(v.exclude.length ? [["Keywords to exclude", v.exclude.join(", "), "Add to the exclude side of the keyword filter."]] : [])];
+  return [["Describe your search", `Find people with the title ${orJoin(v.titles)} at ${v.industry}${sz ? " with " + sz : ""}.${v.exclude.length ? " Leave out companies that mention " + orJoin(v.exclude) + "." : ""}`, "Use this if your workspace has the plain-language search."],
+    ["Job title", v.titles.join("\n"), "In Find People, one per line. Set the match to “is similar to”."], ["Company description keywords", v.keywords.join("\n"), "Clay suggests leading with these over industry categories, which are broad."],
+    ["Company size", sz ? `${lo ? lo[0] : 1} to ${hi ? hi[0] : "no maximum"}` : "[size range]", sz ? "Pick the size options that cover this." : "Add a size range in setup."], ...(v.exclude.length ? [["Description keywords to exclude", v.exclude.join("\n"), ""]] : [])];
+}
+
+/* setup parts */
+const FIELDS = {
+  co: ["Your company name", "", "Signs your emails."], me: ["Your name", "", "Signs your emails."],
+  product: ["We sell…", "scheduling software for repair shops", "What it is, in a few plain words.", 1], outcome: ["It helps them…", "book jobs without phone tag", "Start with a verb."],
+  titles: ["Job titles", "Owner, Operations Manager", "Separate with commas. Put the most likely buyer first.", 1], industry: ["Type of company", "independent auto repair shops", "Plural reads best in a sentence.", 1],
+  keywords: ["Words these companies use about themselves", "auto repair, collision center", "Separate with commas. Used for searching and matching."], pain: ["They struggle with…", "", "The problem you solve, as they would say it."],
+  proof: ["Proof point", "", "One full sentence you can back up. It goes in the first email, and the check asks you to confirm it."], signals: ["Signs a company may be ready to buy", "hiring, new location", "Separate with commas. Accounts whose notes mention these rank higher."], exclude: ["Rule out", "franchise, student", "Separate with commas. Any account that mentions one is dropped."]
+};
+function field(k) {
+  const [lab, ph, hint, req] = FIELDS[k], e = ui.errs[k], place = k === "pain" ? (PRESETS[D().preset] || PRESETS.custom).pain : ph;
+  return `<div class="f"><label for="f-${k}">${lab}${req ? "" : " <i>(optional)</i>"}</label><input id="f-${k}" data-f="${k}" value="${esc(S()[k])}" placeholder="${esc(place)}" maxlength="400" autocomplete="off" ${["co", "me", "titles", "proof"].includes(k) ? "" : 'autocapitalize="none"'} aria-describedby="h-${k}"${e ? ' aria-invalid="true"' : ""}>${e ? `<p class="err" id="e-${k}">${e}</p>` : ""}<p class="hint" id="h-${k}">${hint}</p></div>`;
+}
+const PARTS = {
+  industry() {
+    return `<fieldset class="choices"><legend class="sr">Industry you sell to</legend>${Object.entries(PRESETS).map(([k, p]) => `<label class="choice"><input type="radio" name="preset" value="${k}"${D().preset === k ? " checked" : ""}><b>${p.name}</b><span>${k === "custom" ? "Start with empty fields." : `Suggests ${esc(orJoin(list(p.titles)))}, ${p.min} to ${p.max} staff.`}</span></label>`).join("")}</fieldset>
+      <p class="small muted">Presets are common starting points, not research on your market.</p>
+      <div class="next">${btn("part", "Continue", "offer", "go")}</div>`;
+  },
+  offer() {
+    return `<div class="form" id="offer"><h2>What you sell</h2>${field("product")}${field("outcome")}${field("co")}${field("me")}
+      <h2>Who buys it</h2>${field("titles")}${field("industry")}${field("pain")}
+      <div class="f"><span class="lab" id="l-size">Company size <i class="muted" style="font-style:normal;font-weight:400">(optional)</i></span><div class="range" role="group" aria-labelledby="l-size"><input id="f-min" data-f="min" inputmode="numeric" maxlength="7" aria-label="Fewest staff" placeholder="From" value="${esc(S().min)}"${ui.errs.min ? ' aria-invalid="true"' : ""}><span class="muted">to</span><input id="f-max" data-f="max" inputmode="numeric" maxlength="7" aria-label="Most staff" placeholder="To" value="${esc(S().max)}"${ui.errs.min ? ' aria-invalid="true"' : ""}></div>${ui.errs.min ? `<p class="err">${ui.errs.min}</p>` : ""}<p class="hint">Number of staff.</p></div>
+      <h2>Sharpen it</h2>${field("signals")}${field("exclude")}${field("keywords")}${field("proof")}</div>
+      <div><h2 class="sr">Your answers as a sentence</h2><p class="readback" id="readback">${sayBack()}</p></div>
+      <div class="next">${btn("saveoffer", "Continue", "", "go")}</div>`;
+  },
+  accounts() {
+    const d = D(), f = ui.form || newAccount(), ed = !!f.id, i = (k, l, ph = "", hint = "", extra = "") => `<div class="f"><label for="a-${k}">${l}${k === "company" ? "" : " <i>(optional)</i>"}</label><input id="a-${k}" data-a="${k}" value="${esc(f[k])}" placeholder="${esc(ph)}" maxlength="400" autocomplete="off" ${extra}${k === "company" && ui.errs.company ? 'aria-invalid="true"' : ""}>${k === "company" && ui.errs.company ? `<p class="err">${ui.errs.company}</p>` : ""}${hint ? `<p class="hint">${hint}</p>` : ""}</div>`;
+    const one = `<form class="form" id="accform" novalidate>${i("company", "Company")}${i("industry", "Industry")}${i("contact", "Contact name")}${i("title", "Contact title")}${i("staff", "Staff count", "", "", 'inputmode="numeric" ')}${i("email", "Contact email", "", "", 'inputmode="email" autocapitalize="none" ')}
+      ${i("fact", "I saw that…", "you opened a second location", "One true, recent thing. It opens the first email.", 'autocapitalize="none" ')}${i("source", "Where you saw it", "A link or a page name", "Without this, the pre-send check flags the line above.", 'autocapitalize="none" ')}
+      <div class="f full"><label for="a-notes">Notes <i>(optional)</i></label><textarea id="a-notes" data-a="notes" maxlength="2000">${esc(f.notes)}</textarea><p class="hint">Used for ranking only. Never put in an email.</p></div>
+      <div class="acts full"><button type="submit" class="btn go">${ed ? "Save account" : "Add account"}</button>${ed ? btn("cancelacc", "Cancel") : ""}</div></form>`;
+    const csv = `<div class="stack"><label for="csv" style="font-weight:600;font-size:15px">Paste rows from a spreadsheet or CSV export</label><textarea class="csv" id="csv" spellcheck="false" placeholder="Company,Contact,Title,Industry,Staff,Notes">${esc(ui.csv)}</textarea>
+      <p class="small muted">Include the header row if you have one. It reads Company, Industry, Staff, Contact (or First name and Last name), Title, Email, Fact, Source and Notes. Common Apollo and Clay column names work too.</p><div id="csvout" class="stack" aria-live="polite">${csvPreview()}</div></div>`;
+    return `<div class="stack" style="gap:24px">${ed ? `<h2>Edit ${esc(f.company)}</h2>` : `<div class="tabs" role="group" aria-label="How to add accounts" style="border:0"><button type="button" data-act="mode" data-v="one"${ui.mode === "one" ? ' aria-current="true"' : ""}>Add one</button><button type="button" data-act="mode" data-v="csv"${ui.mode === "csv" ? ' aria-current="true"' : ""}>Paste CSV</button></div>`}${ed || ui.mode === "one" ? one : csv}</div>
+      ${ed ? "" : `<div class="stack"><h2>${d.accounts.length ? plural(d.accounts.length, "account") : "No accounts yet"}</h2>${d.accounts.length ? `<ul class="rows acc">${d.accounts.map(a => `<li class="row"><div><h3>${esc(a.company)}</h3><p class="small muted">${esc([a.contact, a.title, a.industry, tidy(a.staff) && tidy(a.staff) + " staff"].map(tidy).filter(Boolean).join(", ") || "Name only")}</p></div><div class="acts">${txt("editacc", "Edit", a.id, "Edit " + a.company)}${txt("delacc", "Remove", a.id, "Remove " + a.company)}</div></li>`).join("")}</ul>` : '<p class="muted">Add at least one to get a ranking and drafts. The target profile and search strings work without any.</p>'}</div>
+      ${setupDone() ? next("target", "See your target profile") : `<div class="next"><p class="muted small">Setup still needs what you sell, a job title and a type of company.</p>${btn("part", "Finish your offer", "offer")}</div>`}`}`;
+  }
+};
+function csvPreview() {
+  if (!ui.csv.trim()) return "";
+  const r = readAccounts(ui.csv);
+  if (r.error) return `<p><b>${esc(r.error)}</b></p>`;
+  return `${r.notes.map(n => `<p class="small">${esc(n)}</p>`).join("")}${r.ok.length ? `<ul class="rows">${r.ok.slice(0, 5).map(a => `<li class="row"><p><b style="font-weight:600">${esc(a.company)}</b> <span class="muted">${esc([a.contact, a.title, a.industry, a.staff && a.staff + " staff"].filter(Boolean).join(", "))}</span></p></li>`).join("")}</ul>${r.ok.length > 5 ? `<p class="small muted">And ${r.ok.length - 5} more.</p>` : ""}<div>${btn("import", "Add " + plural(r.ok.length, "account"), "", "go")}</div>` : "<p>No new accounts to add.</p>"}`;
+}
+
+/* ---------- shell and routing ---------- */
+function shell() {
+  document.body.classList.toggle("home", ui.view === "home");
+  const n = setupDone() ? totalFlags() : 0;
+  $("nav").innerHTML = [["setup", "Setup", "Setup"], ...STEPS].map((s, i) => `<button type="button" data-act="go" data-v="${s[0]}"${s[0] === ui.view ? ' aria-current="page"' : ""}><span class="n">${i || ""}</span><span class="long">${s[2]}</span><span class="short">${s[1]}</span>${s[0] === "check" ? `<span class="c" id="navc" title="Things to fix">${n || ""}</span>` : ""}</button>`).join("");
+  const sm = db.active === "sample";
+  $("foot").innerHTML = (ui.view === "home" ? "" : `<div><p style="color:var(--ink);font-weight:600">${sm ? "Sample data, all made up" : "Saved in this browser"}</p><div class="links">${sm ? txt("leave", "Use my own data") : txt("sample", "Try sample data")}${txt("reset", sm ? "Reset sample" : "Reset")}</div></div><p class="notice">${NOTICE}</p>`) + `<p>By Saahil Kapoor. <a href="${REPO}">Code on GitHub</a></p>`;
+}
+function render(focus) {
+  let v = ui.view, html;
+  if (STEPS.some(s => s[0] === v) && !setupDone()) html = gate(STEPS.find(s => s[0] === v)[2], "This step runs on your answers. Say what you sell, who buys it and what kind of company they work at.", "Set up for your company", D().s.product || D().preset ? "offer" : "industry");
+  else if (["rank", "write", "check"].includes(v) && !D().accounts.length) html = gate(STEPS.find(s => s[0] === v)[2], "Add at least one account to use this step.", "Add accounts", "accounts");
+  else html = VIEWS[v]();
+  $("main").innerHTML = html; shell();
+  const t = v === "home" ? "" : (STEPS.find(s => s[0] === v) || ["", "", "Setup"])[2] + " | ";
+  document.title = t + "GTM Agent Console";
+  if (focus) { window.scrollTo(0, 0); const h = $("main").querySelector("h1"); if (h) h.focus({ preventScroll: true }); }
+}
+const gate = (h, p, b, part) => `<div class="page"><div class="empty"><h1 tabindex="-1">${h}</h1><p class="muted">${p}</p><div class="acts">${btn("part", b, part, "go")}${db.active === "sample" ? "" : btn("sample", "Try sample data")}</div></div></div>`;
+const ROUTES = ["home", "setup", ...STEPS.map(s => s[0])];
+const route = () => ui.view === "setup" ? "setup-" + ui.part : ui.view;
+function readRoute() {
+  const [v, part] = location.hash.slice(1).split("-");
+  if (v === "setup" && Object.keys(PARTS).includes(part)) ui.part = part;
+  return ROUTES.includes(v) ? v : "home";
+}
+function go(v, silent) {
+  ui.view = ROUTES.includes(v) ? v : "home"; ui.errs = {};
+  if (ui.view === "setup" && db.active === "mine" && !db.mine) ensureMine();
+  if (ui.view !== "setup") { ui.form = null; ui.back = ""; }
+  if (!silent) try { if (location.hash.slice(1) !== route()) history.pushState(null, "", "#" + route()); } catch (e) { /* sandboxed frame */ }
+  save(); render(true);
+}
+window.addEventListener("popstate", () => { ui.form = null; ui.back = ""; go(readRoute(), true); });
+let toastT = 0, undo = null;
+function toast(msg, undoFn) {
+  clearTimeout(toastT); undo = undoFn || null;
+  $("toast").innerHTML = `<span>${esc(msg)}</span>${undoFn ? '<button type="button" data-act="undo">Undo</button>' : ""}`; $("toast").hidden = false;
+  toastT = setTimeout(() => { $("toast").hidden = true; undo = null; }, undoFn ? 7000 : 3000);
+}
+async function copy(text) {
   let ok = true;
   try { await navigator.clipboard.writeText(text); }
   catch (e) {
-    const t = document.createElement("textarea"); t.value = text; btn.parentNode.appendChild(t); t.select();
+    const t = document.createElement("textarea"), f = document.activeElement; t.value = text; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select();
     try { ok = document.execCommand("copy"); } catch (x) { ok = false; }
-    t.remove();
-
+    t.remove(); if (f) f.focus({ preventScroll: true });
   }
-  const old = btn.textContent; btn.textContent = ok ? "Copied" : "Copy blocked";
-  if (old !== "Copied" && old !== "Copy blocked") setTimeout(() => { btn.textContent = old; }, 1700);
+  toast(ok ? "Copied." : "This browser blocked copying. Select the text and copy it yourself.");
 }
-function exportMd() {
-  const cell = s => one(s).replace(/\|/g, "\\|"), d = new Date().toISOString().slice(0, 10);
-  let o = `# GTM Agent demo run, ${d}\n\n${NOTE}\n\nIndustry: ${PB[S.playbook].name}\n\n## What I sell\n${S.product}\n\n## Who buys it\n${S.icp}\n`;
-  STEPS.forEach((s, i) => { if (S.status[i] === "done") o += `\n## ${i + 1}. ${s[0]}\n${S.out[i].replace(/^## /gm, "### ")}\n`; });
-  o += "\n## Accounts\n| Account | Fit | Status |\n|---|---|---|\n" + mine().map(a => `| ${cell(a.name)} | ${a.score == null ? "n/a" : a.score} | ${a.status} |`).join("\n") + "\n";
-  const url = URL.createObjectURL(new Blob([o], { type: "text/markdown" })), a = document.createElement("a");
-  a.href = url; a.download = `gtm-agent-demo-${d}.md`; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+function ask(title, body, yes, fn) {
+  const d = $("dlg"); d.innerHTML = `<form method="dialog"><h2 id="dlg-t">${esc(title)}</h2><p>${esc(body)}</p><div class="acts"><button class="btn go" value="yes">${esc(yes)}</button><button class="btn" value="no" autofocus>Cancel</button></div></form>`;
+  d.returnValue = ""; d.onclose = () => { if (d.returnValue === "yes") fn(); }; d.showModal();
 }
+const splitId = v => { const [id, i] = v.split("|"); return [D().accounts.find(a => a.id === id), +i]; };
+const ensureMine = () => { if (!db.mine) db.mine = newData(); db.active = "mine"; };
 
-/* events */
-let resetTimer = 0;
+/* ---------- actions ---------- */
 const ACTS = {
-
-  view(v) { ui.view = v; rTop(); save(); window.scrollTo(0, 0); },
-  pick(v) {
-    if (S.running) return;
-    S.playbook = v; if (v !== "custom") { S.product = PB[v].product; S.icp = PB[v].icp; }
-    S.out = {}; S.status = idle(); S.stale = false; ui.tab = 0; ui.stopped = false; render();
+  go: v => go(v),
+  begin() { ensureMine(); for (const k in ui.home) if (tidy(ui.home[k])) db.mine.s[k] = tidy(ui.home[k]); ui.home = { product: "", titles: "", industry: "" }; ui.part = "industry"; go("setup"); },
+  resume() { db.active = "mine"; if (setupDone()) go(D().accounts.length ? "rank" : "target"); else { ui.part = "offer"; go("setup"); } },
+  editmine() { db.active = "mine"; ui.part = "offer"; go("setup"); },
+  sample() { if (!db.sample) db.sample = sampleData(); db.active = "sample"; go("target"); },
+  leave() { ensureMine(); if (setupDone()) go("target"); else { ui.part = D().preset ? "offer" : "industry"; go("setup"); } },
+  part(v) { if (db.active === "mine") ensureMine(); ui.part = v; ui.form = null; ui.back = ""; go("setup"); },
+  setfield(k) { ui.part = "offer"; go("setup"); const e = $("f-" + k); if (e) { e.focus({ preventScroll: true }); e.scrollIntoView({ block: "center" }); } },
+  saveoffer() {
+    const s = S(), e = {}; ui.errs = e;
+    if (!tidy(s.product)) e.product = "Say what you sell."; if (!tidy(s.titles)) e.titles = "Add at least one job title."; if (!tidy(s.industry)) e.industry = "Say what kind of company they work at.";
+    const a = staffRange(s.min), b = staffRange(s.max);
+    if ((tidy(s.min) && !a) || (tidy(s.max) && !b)) e.min = "Use numbers, like 10 and 75."; else if (a && b && a[0] > b[0]) e.min = "The first number should be the smaller one.";
+    const k = Object.keys(e)[0]; if (!k) return ACTS.part("accounts");
+    render(); $("f-" + k).focus();
   },
-  step(v) { ui.tab = +v; rResults(); $("results").scrollIntoView({ block: "start" }); },
-  tab(v) { ui.tab = +v; rResults(); },
-  runall() { start([0, 1, 2, 3, 4]); },
-  runstep(v) { start([+v]); },
-  stop, export: exportMd,
-  toggleadd() { ui.add = !ui.add; rAccounts(); if (ui.add) $("n-name").focus(); },
-  remove(v) {
-    if (S.running) return;
-    if (ui.sure !== v) { ui.sure = v; rAccounts(); setTimeout(() => { if (ui.sure === v) { ui.sure = ""; rAccounts(); } }, 3000); return; }
-    S.accounts = S.accounts.filter(a => a.id !== v); ui.sure = ""; touch(); render();
-
+  mode(v) { ui.mode = v; ui.errs = {}; render(); const b = document.querySelector(`[data-act=mode][data-v=${v}]`); if (b) b.focus(); },
+  editacc(id) { const a = D().accounts.find(x => x.id === id); if (!a) return; ui.back = ui.view === "setup" ? "" : ui.view; ui.part = "accounts"; ui.form = { ...a }; go("setup"); },
+  cancelacc() { const b = ui.back; ui.form = null; ui.back = ""; b ? go(b) : render(true); },
+  delacc(id) {
+    const d = D(), i = d.accounts.findIndex(a => a.id === id); if (i < 0) return;
+    const [a] = d.accounts.splice(i, 1), e = d.edits[id]; delete d.edits[id]; save(); render(); const h = $("main").querySelector("h1"); h.focus({ preventScroll: true });
+    toast(`Removed ${a.company}.`, () => { d.accounts.splice(i, 0, a); if (e) d.edits[id] = e; save(); render(); });
   },
-  open: openAccount,
-  close() { $("dlg").close(); },
-  copy(v, b) { copyText(S.out[ui.tab] || "", b); },
-  copymail(v, b) { const a = S.accounts.find(x => x.id === v); if (a) copyText(savedEmail(a), b); },
-  prompt(v, b) { ui.prompt = !b.parentElement.open; },
-  reset(v, b) {
-    clearTimeout(resetTimer);
-    if (b.dataset.sure) {
-      delete b.dataset.sure; b.textContent = "Reset demo"; run++;
-      try { localStorage.removeItem(KEY); } catch (e) { /* storage is optional */ }
-      S = blank(); ui = freshUi(); render(); window.scrollTo(0, 0); return;
-    }
-    b.dataset.sure = "1"; b.textContent = "Sure? Reset";
-    resetTimer = setTimeout(() => { delete b.dataset.sure; b.textContent = "Reset demo"; }, 3000);
-  }
-
+  import() { const r = readAccounts(ui.csv); r.ok.forEach(a => { a.id = uid(); D().accounts.push(a); }); ui.csv = ""; save(); render(); toast(`Added ${plural(r.ok.length, "account")}.`); },
+  tool(v) { D().tool = v; save(); render(); $("t-" + v).focus({ preventScroll: true }); },
+  copy(v, b) { copy(b.dataset.t); },
+  copyprofile() {
+    const v = answers(), l = [["Company type", v.industry], ["Size", sizeText(S())], ["Contact", v.titles.join(", ")], ["Problem to ask about", v.pain], ["What we sell", v.product], ["Signs they may be ready", v.signals.join(", ")], ["Rule out", v.exclude.join(", ")], ["Proof point", v.proof]];
+    copy("Target profile\n\n" + l.map(x => x[0] + ": " + (x[1] || "Not set")).join("\n") + "\n\nOpen questions\n" + openQuestions().map(q => "- " + q).join("\n"));
+  },
+  sel(id) { D().sel = id; save(); render(true); },
+  draft(v) { const [id, i] = v.split("|"); D().sel = id; go("write"); const t = $("touch-" + i); if (t) { t.scrollIntoView({ block: "start" }); t.querySelector("textarea").focus({ preventScroll: true }); } },
+  copytouch(v) { const [a, i] = splitId(v), t = touch(a, i); copy((TOUCHES[i][2] === "email" ? "Subject: " + t.s + "\n\n" : "") + t.b); },
+  restore(v) { const [a, i] = splitId(v), d = D(), old = d.edits[a.id][i]; delete d.edits[a.id][i]; save(); render(); toast("Template restored.", () => { (d.edits[a.id] = d.edits[a.id] || {})[i] = old; save(); render(); }); },
+  export: exportCsv,
+  ok(k) { const d = D(); d.ok[k] = true; save(); render(); $("main").querySelector("h1").focus({ preventScroll: true }); toast("Marked as checked.", () => { delete d.ok[k]; save(); render(); }); },
+  unok() { D().ok = {}; save(); render(true); },
+  reset() {
+    const sm = db.active === "sample";
+    ask(sm ? "Reset the sample?" : "Delete your setup?", sm ? "Your changes to the sample are removed. Your own setup is not touched." : `This deletes your answers, ${plural(D().accounts.length, "account")} and every edited email from this browser. It cannot be undone.`, sm ? "Reset sample" : "Delete everything", () => {
+      if (sm) { db.sample = sampleData(); go("target"); toast("Sample reset."); } else { db.mine = null; ui.csv = ""; ui.form = null; ui.mode = "one"; go("home"); toast("Setup deleted."); }
+    });
+  },
+  undo() { const f = undo; $("toast").hidden = true; undo = null; if (f) f(); }
 };
-document.addEventListener("click", e => {
-  if (e.target === $("dlg")) { const r = $("dlg").getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) $("dlg").close(); return; }
-  const b = e.target.closest("[data-act]");
-  if (b && b.dataset.act !== "status") ACTS[b.dataset.act](b.dataset.v, b);
-});
+document.addEventListener("click", e => { const b = e.target.closest("[data-act]"); if (b) ACTS[b.dataset.act](b.dataset.v, b); });
 document.addEventListener("change", e => {
-  if (e.target.dataset.act !== "status") return;
-  const a = S.accounts.find(x => x.id === e.target.dataset.v);
-  if (!a || !STATUSES.includes(e.target.value)) return;
-  a.status = e.target.value; e.target.className = "sel " + stone(a.status);
-  rAccounts(); rPipeline(); save();
+  if (e.target.name === "preset") {
+    const d = D(), old = PRESETS[d.preset], p = PRESETS[e.target.value];
+    /* Only replace answers the person has not changed. */
+    PRESET_FIELDS.forEach(k => { if (!tidy(d.s[k]) || (old && d.s[k] === old[k])) d.s[k] = p[k]; });
+    d.preset = e.target.value; save(); shell();
+  }
+  if (e.target.id === "pickm") ACTS.sel(e.target.value);
 });
+let slow = 0;
+const lazy = () => { clearTimeout(slow); slow = setTimeout(() => { save(); const c = $("navc"); if (c && setupDone()) { const n = totalFlags(); c.textContent = n || ""; } }, 250); };
 document.addEventListener("input", e => {
-  const { field, draft } = e.target.dataset;
-  if (draft) ui.draft[draft] = e.target.value;
-
-  if (!field) return;
-  S[field] = e.target.value; touch(); rAgent(); if (!S.running) rResults(); save();
+  const t = e.target, x = t.dataset;
+  if (x.home) { ui.home[x.home] = t.value; t.style.setProperty("--w", homeW(t.value || t.placeholder)); }
+  if (x.f) { S()[x.f] = t.value; $("readback").innerHTML = sayBack(); if (t.getAttribute("aria-invalid")) { t.removeAttribute("aria-invalid"); const m = t.closest(".f").querySelector(".err"); if (m) m.remove(); } lazy(); }
+  if (x.a) { ui.form = ui.form || newAccount(); ui.form[x.a] = t.value; }
+  if (t.id === "csv") { ui.csv = t.value; $("csvout").innerHTML = csvPreview(); }
+  if (x.subj || x.body) {
+    const [a, i] = splitId(x.subj || x.body), box = t.closest(".touch"), sub = box.querySelector("[data-subj]"), v = { s: sub ? sub.value : "", b: box.querySelector("[data-body]").value }, tpl = template(a, i), d = D();
+    d.edits[a.id] = d.edits[a.id] || {};
+    if (v.s === tpl.s && v.b === tpl.b) delete d.edits[a.id][i]; else d.edits[a.id][i] = v;
+    $("m-" + i).innerHTML = mirror(v.b); $("r-" + i).hidden = !d.edits[a.id][i]; $("c-" + i).textContent = counts({ ...v, edited: !!d.edits[a.id][i] }, TOUCHES[i][2]); lazy();
+  }
 });
 document.addEventListener("submit", e => {
+  if (e.target.id !== "accform") return;
   e.preventDefault();
-  const d = ui.draft;
-  if (!d.name.trim() || mine().length >= 6) return;
-  S.accounts.push({ id: "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), pb: S.playbook, name: d.name.trim(), contact: d.contact.trim(), notes: d.notes.trim(), status: STATUSES[0], score: null, why: "", sample: false });
-  ui.draft = { name: "", contact: "", notes: "" }; touch(); render(); $("n-name").focus();
+  const d = D(), f = ui.form || newAccount(); ui.errs = {};
+  const twin = d.accounts.find(a => a.id !== f.id && tidy(a.company).toLowerCase() === tidy(f.company).toLowerCase() && tidy(a.contact).toLowerCase() === tidy(f.contact).toLowerCase());
+  if (!tidy(f.company)) ui.errs.company = "Add the company name."; else if (twin) ui.errs.company = "You already have this company and contact."; else if (!f.id && d.accounts.length >= MAX_ACCOUNTS) ui.errs.company = `The limit is ${MAX_ACCOUNTS} accounts.`;
+  if (ui.errs.company) { render(); $("a-company").focus(); return; }
+  const isNew = !f.id, a = { ...f }; for (const k in a) if (k !== "notes") a[k] = tidy(a[k]);
+  if (isNew) { a.id = uid(); d.accounts.push(a); } else d.accounts[d.accounts.findIndex(x => x.id === a.id)] = a;
+  const b = ui.back; ui.form = null; ui.back = ""; save();
+  if (b) go(b); else { render(!isNew); if (isNew) $("a-company").focus(); }
+  toast(isNew ? `Added ${a.company}.` : `Saved ${a.company}.`);
 });
-load(); render();
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter" && e.target.dataset.home) ACTS.begin();
+  if (e.key === "Enter" && e.target.dataset.f) ACTS.saveoffer();
+  if (e.target.getAttribute("role") === "tab" && ["ArrowLeft", "ArrowRight"].includes(e.key)) {
+    const t = [...document.querySelectorAll("[role=tab]")], i = t.indexOf(e.target) + (e.key === "ArrowRight" ? 1 : -1); ACTS.tool(t[(i + t.length) % t.length].dataset.v);
+  }
+});
+window.addEventListener("pagehide", save);
+
+load();
+ui.view = readRoute();
+if (ui.view === "setup" && !db.mine && db.active === "mine") ensureMine();
+render();
 </script>
 </body>
 </html>
