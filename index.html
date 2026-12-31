@@ -1,175 +1,719 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Saahil Kapoor</title>
-  <meta name="description" content="Part seller, part engineer. Syracuse University senior and SDR intern at Redrob. Looking for SDR roles.">
-  <meta name="theme-color" content="#ffd400">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;family=Newsreader:opsz,wght@6..72,400..600&amp;display=swap">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>saahil kapoor</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1a30'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='15' font-weight='700' fill='%23f2f6f7' text-anchor='middle'%3Esk%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="saahil kapoor">
+<meta property="og:description" content="part seller, part engineer. syracuse university senior looking for sdr roles.">
+<meta property="og:url" content="https://saahilkapoor-gtm.github.io/">
+<meta name="description" content="part seller, part engineer. syracuse university senior looking for sdr roles.">
+<script>(function(d){d.classList.add('js');var t;try{t=localStorage.getItem('theme')}catch(e){}d.dataset.theme=t==='dark'||t==='light'?t:matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'})(document.documentElement);
+/* if the main script never runs, show every view instead of none */
+addEventListener('load',function(){if(!document.querySelector('.view.on'))document.documentElement.classList.remove('js')})</script>
+<style>
+/* funnel sans, sil open font license, embedded so the file works offline */
+@font-face{font-family:"Funnel Sans";font-style:normal;font-weight:300 800;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{
+  --mark:#46cdb0;  --paper:#f2f6f7;--ink:#0a1a31;--soft:#4a5b72;--rule:#ccd7de;--ghost:#d5dfe5;--lift:#ffffff;--sea:#067565;--on-sea:#ffffff;
+  --display:"Funnel Sans",system-ui,sans-serif;--text:"Funnel Sans",system-ui,sans-serif;
+  --gut:clamp(30px,8.6vw,132px);--air:clamp(96px,17vh,176px);--dock:124px;
+  --ease:cubic-bezier(.2,.75,.2,1);color-scheme:light}
+:root[data-theme=dark]{--paper:#071427;--ink:#ecf2f4;--soft:#9fb1c4;--rule:#22354e;--ghost:#172a43;--lift:#0f2139;--sea:#46cdb0;--on-sea:#06182a;--mark:#067565;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--paper:#071427;--ink:#ecf2f4;--soft:#9fb1c4;--rule:#22354e;--ghost:#172a43;--lift:#0f2139;--sea:#46cdb0;--on-sea:#06182a;--mark:#067565;color-scheme:dark}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--text);text-transform:lowercase;-webkit-font-smoothing:antialiased;transition:background-color .35s,color .35s}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-transform:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:4px;border-radius:6px}
+h1:focus{outline:none}
+.link{text-decoration:underline;text-decoration-color:var(--sea);text-decoration-thickness:2px;text-underline-offset:.22em;transition:color .2s}
+.link:hover{color:var(--sea)}
+.skip{position:fixed;left:16px;top:-80px;z-index:50;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px}
+.skip:focus{top:16px}
+.soft{color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* views */
+.view{position:relative;overflow-x:clip}
+.js .view{display:none}
+.js .view.on{display:block}
+.motion .view.on{animation:arrive .5s ease-out}
+@keyframes arrive{from{opacity:0}}
+.view>section,.view>header,.view>footer{position:relative;z-index:1;padding-inline:var(--gut)}
+.view>section{padding-block:var(--air)}
+.route{position:absolute;inset:0;width:100%;pointer-events:none;z-index:0;overflow:visible}
+.route path{fill:none;stroke-width:2}
+.route .under{stroke:var(--ghost)}
+.route .drawn{stroke:var(--sea)}
+.route circle{fill:var(--sea)}
+
+/* gaps */
+.gap{border:1.5px dashed var(--sea);border-radius:14px;padding:16px 20px 18px;max-width:560px;line-height:1.45;font-size:17px}
+.gap b{display:block;color:var(--sea);font-weight:600;font-size:14px;margin-bottom:3px}
+.gap.photo{max-width:none;display:flex;flex-direction:column;justify-content:flex-end;width:100%;background:color-mix(in srgb,var(--sea) 6%,var(--paper))}
+.gap+.gap{margin-top:16px}
+
+/* view openers */
+.open{min-height:62svh;display:flex;flex-direction:column;justify-content:flex-end;padding-top:14vh;padding-bottom:clamp(40px,7vh,80px)}
+.open h1{font-size:clamp(66px,13.4vw,204px);line-height:.86;letter-spacing:-.05em;margin-left:-.04em}
+.open p{font-family:var(--display);font-size:clamp(22px,2.3vw,34px);line-height:1.28;letter-spacing:-.02em;max-width:26em;margin-top:clamp(26px,4vh,44px)}
+
+/* home */
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) clamp(220px,21vw,320px);column-gap:4vw;align-content:center;align-items:end;padding-block:7vh calc(var(--dock) + 24px)}
+.hero h1{font-size:clamp(100px,17vw,264px);line-height:.79;letter-spacing:-.055em;margin-left:-.05em;padding-bottom:.12em}
+.hero h1 span{display:block;will-change:transform}
+.hero .head img{aspect-ratio:4/5;object-fit:cover}
+.hero p{grid-column:1/-1;font-family:var(--display);font-size:clamp(25px,3vw,46px);line-height:1.15;letter-spacing:-.03em;margin-top:clamp(26px,5vh,56px)}
+.facts li{font-family:var(--display);font-weight:500;font-size:clamp(36px,6.5vw,104px);line-height:1.02;letter-spacing:-.045em;padding-block:.24em;text-wrap:balance}
+.two{display:grid;grid-template-columns:5fr 6fr;gap:clamp(28px,5vw,80px);align-items:start}
+.two h2,.h2{font-size:clamp(40px,5.2vw,80px)}
+.strip{display:grid;grid-template-columns:5fr 4fr 3fr;gap:clamp(14px,2vw,28px);align-items:start;margin-top:clamp(36px,6vh,64px)}
+.strip .photo:nth-child(1){aspect-ratio:4/3}.strip .photo:nth-child(2){aspect-ratio:4/5;margin-top:14vh}.strip .photo:nth-child(3){aspect-ratio:3/4;margin-top:4vh}
+.strip .photo+.photo{margin-top:0}
+.hire h2{font-size:clamp(44px,7vw,112px);max-width:11em}
+.hire p{margin-top:34px;font-size:20px}
+
+/* chapters: text moves past a pinned visual */
+.chapters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(36px,7vw,112px)}
+.step{padding-block:4vh 10vh}
+.step h2{font-size:clamp(46px,6.4vw,100px);margin-bottom:.16em}
+.step h2+p{font-family:var(--display);font-size:clamp(21px,1.9vw,28px);letter-spacing:-.02em;color:var(--soft);margin-bottom:28px;line-height:1.3}
+.step h2+.gap,.step h2+.f{margin-top:26px}
+.step>p:not(h2+p){margin-bottom:22px;max-width:32em}
+.rounds:not(.live) .pin,.rounds:not(.live) .frame,.rounds:not(.live) .steps{display:contents}
+.rounds:not(.live) .step,.rounds:not(.live) .slot{grid-row:var(--r)}
+.rounds:not(.live) .slot{grid-column:2;aspect-ratio:4/5;margin-bottom:10vh}
+.pinned .step{min-height:92svh;display:flex;flex-direction:column;justify-content:center;padding-block:0}
+.pinned .step:first-child{min-height:80svh}
+.pinned .pin{position:sticky;top:0;height:calc(100svh - 96px);display:flex;align-items:center;justify-content:flex-end}
+.live .frame{position:relative;height:min(74svh,42vw);aspect-ratio:4/5;width:auto;transform-origin:100% 50%;transform:none}
+.live .slot{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.live .slot.on{opacity:1;visibility:visible}
+
+/* case diamond */
+.diamond{position:relative;width:min(100%,70svh);aspect-ratio:1}
+.diamond svg{width:100%;height:100%;overflow:visible;display:block}
+.diamond .u,.diamond .d{fill:none;stroke-width:1.6}
+.diamond .u{stroke:var(--rule)}.diamond .d{stroke:var(--sea)}
+.diamond rect{fill:var(--paper);stroke:var(--rule);stroke-width:1.6;transition:fill .3s,stroke .3s}
+.diamond rect.hit{fill:var(--sea);stroke:var(--sea)}
+.diamond div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.diamond strong{font:500 clamp(40px,6.6vw,104px)/1 var(--display);letter-spacing:-.05em}
+.diamond span{color:var(--soft);font-size:16px;margin-top:8px;max-width:11em;line-height:1.35;text-wrap:balance}
+
+/* work */
+.roles{border-top:1px solid var(--rule)}
+.roles details{border-bottom:1px solid var(--rule);interpolate-size:allow-keywords}
+.roles summary{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr) 28px;gap:4px 24px;align-items:baseline;padding:clamp(20px,3.2vh,34px) 0;cursor:pointer;list-style:none}
+.roles summary::-webkit-details-marker{display:none}
+.roles h2{font-size:clamp(38px,5vw,76px);transition:transform .5s var(--ease)}
+.roles summary:hover h2,.roles [open] h2{color:var(--sea)}
+@media (hover:hover){.motion .roles summary:hover h2,.motion .names a:hover h2,.motion .names a:hover h3{transform:translateX(12px)}}
+.plus{width:20px;height:20px;position:relative;align-self:center;justify-self:end}
+.plus::before,.plus::after{content:"";position:absolute;background:var(--ink);inset:9px 0;transition:transform .4s var(--ease)}
+.plus::after{transform:rotate(90deg)}
+[open] .plus::after{transform:none}
+.motion .roles details::details-content{height:0;overflow:clip;transition:height .5s var(--ease),content-visibility .5s allow-discrete}
+.motion .roles details[open]::details-content{height:auto}
+.in{padding:10px 0 clamp(40px,7vh,72px)}
+.tally{display:grid;grid-template-columns:1.9fr 1fr 1fr;gap:28px;margin-bottom:36px}
+.tally div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.tally dd{font:500 clamp(54px,8.6vw,136px)/.95 var(--display);letter-spacing:-.05em}
+.tally dt{color:var(--soft);margin-top:6px;line-height:1.35}
+.did{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);margin-bottom:32px}
+.did li{padding-block:5px}
+.names{border-top:1px solid var(--rule);margin-top:clamp(36px,6vh,64px)}
+.names li{border-bottom:1px solid var(--rule)}
+.names a{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 24px;align-items:baseline;padding:clamp(20px,3vh,32px) 0}
+.names h2,.names h3{font-size:clamp(34px,4.2vw,64px);transition:transform .5s var(--ease),color .2s;line-height:1.05}
+.names a:hover h2,.names a:hover h3{color:var(--sea)}
+.names p{color:var(--soft);line-height:1.45;max-width:34em}
+.cases a{grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr)}
+.cases h2{font-size:clamp(50px,6.9vw,112px)}
+.cases .amt{font:500 clamp(24px,2.6vw,40px)/1.1 var(--display);letter-spacing:-.03em;color:var(--ink);text-align:right}
+.cases .amt small{display:block;font:400 16px/1.4 var(--text);letter-spacing:0;color:var(--soft);margin-top:4px}
+
+/* case story */
+.back{align-self:flex-start;margin-bottom:auto;padding-block:10px;color:var(--soft)}
+.hook h2{font-size:clamp(28px,3.4vw,50px);margin-bottom:26px}
+.big{text-align:center}
+.big strong{display:block;font:500 clamp(118px,31vw,520px)/.86 var(--display);letter-spacing:-.055em;white-space:nowrap;margin-left:-.06em}
+.big p{font-family:var(--display);font-size:clamp(21px,2.3vw,34px);letter-spacing:-.02em;line-height:1.3;margin:34px auto 0;max-width:24em}
+.step ul.f{margin-bottom:26px}
+.step ul.f li{border-top:1px solid var(--rule);padding-block:12px;font-size:19px}
+
+/* writing */
+.tag{color:var(--sea);font-size:16px}
+.essays a{grid-template-columns:minmax(0,9fr) minmax(0,3fr)}
+.essays .tag{text-align:right}
+.reader .open{min-height:74svh;max-width:none}
+.reader .open h1{font-size:clamp(46px,7.6vw,118px);line-height:.96;letter-spacing:-.03em;max-width:10em}
+.reader .open .tag{font:400 17px/1.5 var(--text);letter-spacing:0;margin-top:26px}
+.page{max-width:680px;margin-inline:auto}
+.lines{display:grid;gap:22px;margin-top:44px}
+.lines i{height:2px;background:var(--rule);width:var(--w,100%)}
+.lines i.p{margin-bottom:30px}
+.page h2{font-size:32px;margin-top:64px}
+
+/* season */
+.view>section.season{padding:0}
+.season ol{display:grid;gap:9vh;padding:var(--air) var(--gut)}
+.season h3{font-size:clamp(38px,4.6vw,70px)}
+.season .when{color:var(--soft);margin-bottom:10px}
+.tell{font-size:19px;max-width:27em;margin-top:18px}
+.season .yard{display:none}
+.season.live{height:calc(var(--n)*88vh);background:linear-gradient(var(--paper),var(--paper)) 0 40px/100% calc(100% - 80px) no-repeat}
+.season.live .hold{position:sticky;top:0;height:100svh;overflow:clip}
+.season.live .track{position:relative;height:100%;width:max-content;will-change:transform}
+.season.live ol{display:flex;gap:0;padding:0 100vw 90px var(--gut);height:100%}
+.season.live li{position:relative;width:clamp(292px,42vw,620px);padding-right:clamp(28px,6vw,96px);display:grid;grid-template-rows:1fr 1fr}
+.season.live .top{align-self:end;padding-bottom:46px}
+.season.live .tell{margin-top:40px;align-self:start}
+.season.live .yard{display:block;position:absolute;left:0;right:0;top:calc((100% - 90px)/2);height:2px;background:var(--rule)}
+.season.live .yard::before{content:"";position:absolute;inset:-13px 0 auto;height:12px;background:repeating-linear-gradient(90deg,var(--rule) 0 1.5px,transparent 1.5px clamp(29.2px,4.2vw,62px))}
+.season.live .yard i{position:absolute;inset:0;background:var(--sea);transform-origin:0 50%}
+.ball{position:absolute;left:-24px;top:-15px;width:48px;height:31px;overflow:visible}.ball path{fill:var(--sea)}.ball .lace{fill:none;stroke:var(--on-sea);stroke-width:1.8;stroke-linecap:round}
+
+.team,.teamline{font-size:clamp(66px,13.4vw,204px);line-height:.9;letter-spacing:-.05em;margin-left:-.04em}
+.season .team{padding:var(--air) var(--gut) 0}
+.season.live .team{position:absolute;z-index:1;top:5vh;left:0;padding:0 var(--gut);font-size:clamp(38px,4.6vw,70px);letter-spacing:-.045em;color:var(--sea);margin:0}
+.hurt h3{color:transparent;-webkit-text-stroke:1.5px var(--ink);paint-order:stroke;letter-spacing:-.02em}
+.when{color:var(--soft)}
+.guys{margin-top:clamp(30px,5vh,56px);border-top:1px solid var(--rule)}
+.guys>div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:6px 24px;align-items:baseline;padding:clamp(20px,3.4vh,36px) 0;border-bottom:1px solid var(--rule)}
+.guys dt{color:var(--soft)}
+.guys dd{font:500 clamp(28px,3.6vw,56px)/1.08 var(--display);letter-spacing:-.04em}
+.guys .xl{font-size:clamp(50px,9vw,144px);line-height:.95;letter-spacing:-.05em}
+.guys .sm{font-size:clamp(23px,2.4vw,36px);letter-spacing:-.025em;line-height:1.2}
+.guys dd p{font:400 19px/1.55 var(--text);letter-spacing:0;margin-top:14px;max-width:34em}
+.teamline{margin-bottom:4vh}
+.ball9 .when{margin-bottom:10px}
+.ball9 h3{font-size:clamp(36px,4.7vw,74px);margin-bottom:22px}
+.ball9 .step>p:last-child{font-size:19px;max-width:27em}
+.diamond .call{opacity:0;transition:opacity .35s}.diamond .call.on{opacity:1}
+.diamond strong.w{font-size:clamp(24px,3.5vw,54px);letter-spacing:-.045em}
+.places{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(30px,6vw,96px);margin-top:clamp(30px,6vh,64px)}
+.places .step{padding:0}
+.places li{font:500 clamp(46px,8.4vw,132px)/1.12 var(--display);letter-spacing:-.05em}
+.motion .places li{color:var(--soft);transition:color .3s}
+.motion .places li.now{color:var(--sea)}
+.places .pin{position:sticky;top:0;height:calc(100svh - 96px);display:flex;align-items:center;align-self:start}
+
+/* pinned cards on about */
+.slot.card{background:var(--ink);color:var(--paper);border-radius:14px;padding:clamp(20px,2.4vw,36px);display:flex;flex-direction:column;justify-content:flex-end;font-family:var(--display);line-height:1.1}
+.stops li{font-weight:500;font-size:clamp(28px,3vw,46px);letter-spacing:-.04em;padding:12px 0 12px 26px;position:relative}
+.stops li::before{content:"";position:absolute;left:0;top:calc(12px + .4em);width:10px;height:10px;transform:rotate(45deg);background:var(--mark)}
+.stops li+li::after{content:"";position:absolute;left:4px;width:2px;background:var(--mark);bottom:calc(100% - 12px - .4em);height:calc(100% - 10px)}
+.stops small{display:block;font:400 calc(17px/var(--k,1))/1.3 var(--text);letter-spacing:0;opacity:.8;margin-top:4px}
+.ask{font-weight:500;font-size:clamp(36px,4.6vw,70px);letter-spacing:-.045em}
+.count{font-size:calc(20px/var(--k,1));letter-spacing:-.02em}
+.count strong{display:block;font-weight:500;font-size:clamp(130px,21vw,330px);line-height:.8;letter-spacing:-.06em;margin-bottom:.1em}
+.rounds:not(.live) .slot{align-self:start}
+
+.say{font-family:var(--display);font-size:clamp(26px,3.1vw,48px);line-height:1.2;letter-spacing:-.03em}
+.prose p+p,.take p+p{margin-top:16px}
+.prose p{max-width:34em}
+.take{font-family:var(--display);font-size:clamp(21px,1.75vw,27px);line-height:1.4;letter-spacing:-.018em}
+.step h2+.take{margin-top:26px}
+.cite{color:var(--soft);font-size:16px;margin-top:22px}
+.race{margin-top:10px;max-width:760px}
+.race p{display:grid;grid-template-columns:13em 1fr 2em;gap:16px;align-items:center;padding:7px 0}
+.race i{height:14px;border-radius:3px;background:var(--sea);width:calc(var(--n)/13*100%)}
+.race .rest i{background:var(--rule)}
+.race b{font:500 24px/1 var(--display)}
+.mini{font-size:clamp(28px,2.8vw,42px)!important}
+.inv li{font:500 clamp(24px,2.6vw,40px)/1.2 var(--display);letter-spacing:-.035em;padding:8px 0}
+.inv span{color:var(--soft);font-weight:400}
+.drafts li{color:var(--soft);font-size:20px;padding:10px 0;border-top:1px solid var(--rule)}
+#writing .open{min-height:50svh}
+
+/* photos: shown whole, never cropped, except the 4:5 headshot */
+.ph{position:relative}
+.ph img,.screen img,.peek img{display:block;width:100%;height:auto;border-radius:12px;background:color-mix(in srgb,var(--sea) 8%,var(--paper));color:var(--soft);font-size:15px}
+.ph figcaption{color:var(--soft);font-size:16px;margin-top:10px;line-height:1.35}
+.ph.none img{visibility:hidden}.album .ph.none figcaption,.slot .ph.none figcaption{display:none}
+.ph.none::before{content:attr(data-src);position:absolute;inset:0;border:1px solid var(--rule);border-radius:12px;display:grid;place-items:center;color:var(--soft);font-size:15px}
+.live .slot.pic{border:0;padding:0}
+.live .slot.pic .ph,.album .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-end}
+.live .slot.pic img,.album img{width:auto;height:auto;max-width:100%;max-height:calc(100% - 38px);min-height:0}
+.live .slot.pic figcaption{font-size:calc(16px/var(--k,1))}
+.pair{display:grid;grid-template-columns:5fr 4fr;gap:clamp(18px,5vw,80px);align-items:start;max-width:1000px}
+.pair>div+div{margin-top:16vh}
+.also{display:grid;grid-template-columns:7fr 5fr;gap:clamp(24px,5vw,80px);align-items:center}
+.album{position:relative;width:100%;height:min(74svh,680px)}
+.album .ph{align-items:flex-start;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s}
+.album .ph.on{opacity:1;visibility:visible}
+html:not(.js) .album{height:auto}html:not(.js) .album .ph{position:static;opacity:1;visibility:visible;margin-bottom:24px}
+
+/* projects */
+.teaser{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;align-items:end}
+.teaser h2{max-width:13em}
+.peek{display:grid;grid-template-columns:4fr 6fr 4fr;gap:clamp(12px,2vw,28px);align-items:center;margin-top:clamp(36px,7vh,80px)}
+.peek span{display:block}
+.peek img,.screen img{border:1px solid var(--rule)}
+.works{display:grid;gap:clamp(90px,17vh,170px)}
+.works a{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);align-items:end}
+.works li:nth-child(even) a{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.works li:nth-child(even) .screen{order:2}
+.screen{display:block;overflow:hidden;border-radius:12px}
+.screen img{transition:transform .8s var(--ease)}
+@media (hover:hover){.motion .works a:hover img{transform:scale(1.025)}}
+.works h2{font-size:clamp(36px,4.3vw,66px)}
+.works p{margin:16px 0 18px;font-size:19px;line-height:1.5}
+.works b{font-weight:400}
+.works a:hover h2,.works a:hover b{color:var(--sea)}
+
+/* case decks. base styles are the stacked version; .live is one slide at a time */
+.deck{position:relative}
+.bar{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:5;background:var(--paper);padding:4px var(--gut);color:var(--ink)}
+.bar>a{margin-right:auto;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-decoration-color:var(--sea);text-decoration-thickness:2px;text-underline-offset:.22em}
+.bar .count{margin-right:8px;font-variant-numeric:tabular-nums}.bar .count b{font-weight:500}
+.bar button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.bar button:hover{color:var(--sea)}.bar button:disabled{opacity:.35;cursor:default;color:inherit}
+.bar svg{width:20px;height:20px}
+.prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule)}
+.prog i{position:absolute;inset:0;background:var(--sea);transform:scaleX(var(--p,.1));transform-origin:0 50%}
+.motion .prog i{transition:transform .7s var(--ease)}
+html:not(.js) .bar button,html:not(.js) .bar .count{display:none}
+.slide{padding:clamp(64px,10vh,110px) var(--gut)}
+.slide .in{width:100%}
+.slide h2{font-size:clamp(38px,4.6vw,72px)}
+.inv{background:var(--ink);color:var(--paper);--soft:color-mix(in srgb,var(--paper) 72%,var(--ink));--sea:var(--mark)}
+.src{display:inline-block;color:var(--soft);font-size:15px;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--soft) 45%,transparent);text-underline-offset:.25em;padding-block:6px}
+.src:hover{color:var(--sea)}
+.hook h1{font-size:clamp(30px,3.1vw,48px);color:var(--sea);letter-spacing:-.035em}
+.slide.hook .q{font:500 clamp(40px,6.3vw,104px)/1.02 var(--display);letter-spacing:-.05em;max-width:12.5em;margin-top:.35em;text-wrap:balance}
+.hook .note{margin-top:28px;border-left:3px solid var(--sea);padding-left:16px}
+.hook .label{color:var(--soft);margin-top:24px}
+.num .in{text-align:center}
+.num strong{display:block;font:500 clamp(104px,28.5vw,480px)/.9 var(--display);letter-spacing:-.06em;white-space:nowrap}
+.num p{font-family:var(--display);font-size:clamp(21px,2.2vw,34px);letter-spacing:-.02em;margin-top:18px;text-wrap:balance}
+.what .in,.sell .in,.weeks .in,.take .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(28px,5vw,90px);align-items:start}
+.what .lead{font:500 clamp(27px,3.1vw,50px)/1.14 var(--display);letter-spacing:-.035em;text-wrap:pretty}
+.what ol{display:flex;gap:0;margin:clamp(26px,5vh,50px) 0 26px;counter-reset:a}
+.what ol li{flex:1;border-top:2px solid var(--sea);padding:16px 22px 0 0;position:relative;font-size:19px;line-height:1.35}
+.what ol li::before{content:"";position:absolute;left:0;top:-6px;width:10px;height:10px;background:var(--sea);transform:rotate(45deg)}
+.fund ul{margin-top:clamp(18px,3vh,36px)}
+.fund li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px clamp(28px,5vw,90px);align-items:center;border-top:1px solid var(--rule);padding:clamp(12px,2vh,22px) 0}
+.fund li strong{font:500 clamp(48px,7vw,112px)/1 var(--display);letter-spacing:-.05em;text-wrap:balance}
+.fund li b{font-weight:600}
+.ppl ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:clamp(14px,1.6vw,24px);margin-top:clamp(24px,5vh,56px)}
+.ppl li{background:var(--lift);border:1px solid var(--rule);border-radius:14px;padding:clamp(20px,2vw,30px);display:flex;flex-direction:column;min-height:min(38svh,340px)}
+.ppl h3{font-size:clamp(28px,2.5vw,40px)}
+.ppl .role{color:var(--sea);margin:8px 0 auto}
+.ppl .role+p{margin-top:28px;line-height:1.45}
+.ppl .src{margin-top:8px}
+.sell ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vh,40px) clamp(24px,3vw,56px)}
+.sell li{border-top:1px solid var(--rule);padding-top:14px}
+.sell li strong{display:block;font:500 clamp(30px,3.2vw,52px)/1.05 var(--display);letter-spacing:-.045em;margin-bottom:8px}
+.sell li p{line-height:1.45;max-width:24em}
+.sell blockquote{margin:0 0 clamp(22px,4vh,40px)}
+.sell blockquote p{font:500 clamp(28px,3.2vw,52px)/1.1 var(--display);letter-spacing:-.04em;color:var(--sea);text-wrap:balance;margin-bottom:8px}
+.sell cite{font-style:normal;margin-right:10px}
+.take .in>div p,.weeks .in>div p{font-family:var(--display);font-size:clamp(22px,2.05vw,33px);line-height:1.36;letter-spacing:-.022em;text-wrap:pretty}
+.take .in>div p+p,.weeks .in>div p+p{margin-top:.75em}
+.take.short .in>div p,.weeks .in>div p{font-size:clamp(28px,3.2vw,52px);line-height:1.16;letter-spacing:-.035em}
+.srcs .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px clamp(28px,5vw,90px)}
+.srcs ul{columns:2;column-gap:40px}.srcs li{padding:7px 0;break-inside:avoid}
+.srcs .in>div>p{margin-top:24px}
+.srcs .next{grid-column:2;margin-top:10px}.srcs .next strong{font-size:clamp(48px,7vw,112px)}
+.story>.route{display:none}
+.deck.live{height:100svh;overflow:hidden}
+.live>.bar{position:absolute;inset:0 0 auto;background:none;padding-block:18px;transition:color .4s}
+.live>.bar .prog{left:var(--gut);right:var(--gut);bottom:10px}
+.deck.live.dark>.bar{color:var(--paper);--rule:color-mix(in srgb,var(--paper) 25%,var(--ink));--sea:var(--mark)}
+.live>.slides{display:flex;height:100%;width:100%}
+.motion .live>.slides{transition:transform .85s var(--ease)}
+.live .slide{flex:0 0 100%;height:100%;overflow-y:auto;overflow-x:hidden;display:flex;padding:96px var(--gut) calc(var(--dock) + 14px)}
+.live .slide .in{margin:auto 0}
+.motion .live .slide .in{transition:transform 1s var(--ease)}
+.motion .live .slide.after .in{transform:translateX(16vw)}
+.motion .live .slide.before .in{transform:translateX(-16vw)}
+.decking .scrim{display:none}
+.decking .else{background:var(--lift);border:1px solid var(--rule);border-radius:99px}
+.decking .else>*{min-height:36px}
+
+/* next */
+.view>footer{padding-block:clamp(70px,11vh,120px) calc(var(--dock) + 56px)}
+.next{display:inline-block}
+.next span{display:block;color:var(--soft)}
+.next strong{display:block;font:500 clamp(56px,10vw,156px)/.95 var(--display);letter-spacing:-.05em;transition:color .2s}
+.next:hover strong{color:var(--sea)}
+
+/* dock */
+.scrim{position:fixed;inset:auto 0 0;height:150px;background:linear-gradient(transparent,var(--paper) 72%);pointer-events:none;z-index:19}
+.dock{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:4px;max-width:calc(100vw - 16px)}
+.pill{position:relative;display:flex;background:var(--lift);border:1px solid var(--rule);border-radius:99px;padding:5px;box-shadow:0 10px 34px -14px color-mix(in srgb,#04101f 55%,transparent)}
+.pill a{position:relative;z-index:1;display:grid;place-items:center;min-height:44px;padding:0 17px;border-radius:99px;font-size:16px;line-height:1.05;text-align:center;white-space:nowrap;transition:color .3s}
+.pill a:hover{color:var(--sea)}
+.pill a[aria-current]{color:var(--on-sea)}
+.puck{position:absolute;z-index:0;top:5px;bottom:5px;left:0;width:0;border-radius:99px;background:var(--sea)}
+.motion .puck.go{transition:transform .55s var(--ease),width .55s var(--ease)}
+.else{display:flex;align-items:center;font-size:15px}
+.else>*{white-space:nowrap;padding:0 13px;min-height:44px;display:flex;align-items:center}
+.else a:hover,.else button:hover{color:var(--sea)}
+.else .soon{color:var(--soft)}
+.else .soon span{border-bottom:1.5px dashed var(--sea);line-height:1.35}
+.else svg{width:17px;height:17px;display:block;transition:transform .5s var(--ease)}
+[data-theme=dark] .else svg{transform:rotate(180deg)}
+html:not(.js) .theme{display:none}
+
+@media (max-width:1000px){.hero h1{font-size:14vw}}
+@media (max-width:760px){
+  :root{--dock:118px;--air:clamp(76px,12vh,110px)}
+  body{font-size:17px}
+  .hero{grid-template-columns:1fr;align-content:start;padding-top:9vh;min-height:0}
+  .hero h1{font-size:28.5vw}
+  .hero p{order:2}.hero .head{order:3;margin-top:36px;width:72%;justify-self:end}
+  .two,.did{grid-template-columns:1fr}
+  .strip{grid-template-columns:1fr 1fr}.strip .photo:nth-child(1){grid-column:1/-1}
+  .open h1{font-size:21vw}
+    .cases h2{font-size:17.4vw}
+  .cases a,.names a,.essays a{grid-template-columns:1fr}
+  .cases .amt,.essays .tag{text-align:left}
+  .cases .amt small{display:inline;margin-left:6px}
+  .roles summary{grid-template-columns:minmax(0,1fr) 28px}
+  .roles summary h2{grid-column:1}.roles .plus{grid-column:2;grid-row:1}.roles summary p{grid-column:1/-1}
+  .tally{grid-template-columns:1fr 1fr}.tally div:first-child{grid-column:1/-1}.tally dd{font-size:76px}.tally div:first-child dd{font-size:27vw}
+  .chapters{grid-template-columns:minmax(0,1fr)}
+  .rounds:not(.live) .step{grid-row:calc(var(--r)*2 - 1)}
+  .rounds:not(.live) .slot{grid-column:1;grid-row:calc(var(--r)*2);aspect-ratio:3/2}
+  .pinned .pin{order:-1;height:40svh;z-index:2;background:var(--paper);justify-content:center;padding-top:16px}
+  .pinned .pin::after{content:"";position:absolute;top:100%;left:0;right:0;height:40px;background:linear-gradient(var(--paper),transparent);pointer-events:none}
+  .pinned .step{min-height:60svh;justify-content:flex-start;padding-top:9vh}
+  .pinned .step:first-child{min-height:62svh}
+  .guys>div,.race p{grid-template-columns:1fr}
+  .race p{grid-template-columns:1fr 2em;gap:2px 12px}.race span{grid-column:1/-1}
+  .season.live .top{padding-bottom:38px}
+  .pinned.ball9 .step{min-height:56svh}
+  .places{grid-template-columns:minmax(0,1fr)}
+  .places .pin{order:-1;height:36svh;z-index:2;background:var(--paper);padding:14px 0 10px}
+  .places .album{height:100%}
+  .places li{font-size:15vw;line-height:1.2}
+  .hurt h3{-webkit-text-stroke-width:1.1px;letter-spacing:-.005em}
+  .rounds.live .slot.card{padding:20px 24px}
+  .rounds.live .stops li{padding-block:7px;font-size:28px}.rounds.live .stops li::before{top:calc(7px + .4em)}.rounds.live .stops li+li::after{bottom:calc(100% - 7px - .4em)}
+  .rounds.live .count strong{font-size:150px}
+  .live .frame{height:100%;width:100%;aspect-ratio:auto;transform-origin:50% 50%}
+  .diamond{width:auto;height:35svh}
+  .diamond strong{font-size:48px}.diamond span{font-size:14px;line-height:1.25;margin-top:4px;max-width:9em}
+  .pill a{font-size:13px;padding:0 6.5px;min-height:46px}
+  .pair,.also{grid-template-columns:minmax(0,1fr)}.pair>div+div{margin-top:10px;width:78%;justify-self:end}
+  .album .ph img{max-height:calc(100% - 26px)}.album .ph figcaption{margin-top:4px;font-size:14px}
+  .album .ph{flex-direction:column}
+  .peek{grid-template-columns:1fr 1fr}.peek span:nth-child(2){grid-column:1/-1;order:-1}
+  .works a,.works li:nth-child(even) a{grid-template-columns:minmax(0,1fr);gap:20px}.works li:nth-child(even) .screen{order:0}
+  .works{gap:76px}
+  .live .slot.pic .ph{align-items:center}
+  .bar{padding-inline:20px 12px}
+  .slide{min-height:0}.slide.hook,.slide.num,.slide.take{min-height:72svh;display:grid;align-content:center}
+  .slide.hook .q{font-size:11.6vw}.num strong{font-size:29vw}
+  .what .in,.sell .in,.weeks .in,.take .in,.srcs .in{grid-template-columns:minmax(0,1fr)}.srcs .next{grid-column:1}
+  .what ol{flex-direction:column}.what ol li{border-top:0;border-left:2px solid var(--sea);padding:0 0 20px 20px}.what ol li:last-child{padding-bottom:4px}.what ol li::before{left:-6px;top:7px}
+  .fund li{grid-template-columns:minmax(0,1fr)}.fund li strong{font-size:17vw}
+  .sell ul,.srcs ul{grid-template-columns:minmax(0,1fr);columns:1}
+  .ppl li{min-height:210px}
+  .srcs.slide{padding-bottom:calc(var(--dock) + 40px)}
+  .pill .two-line{white-space:normal;width:min-content}
+  .else>*{padding:0 10px}
+}
+@media (max-width:374px){.pill a{padding:0 4px;font-size:12px}.else{font-size:14px}.else>*{padding:0 7px}}
+@media (max-height:480px) and (min-width:761px){.hero h1{font-size:12vw}.pinned .step{justify-content:flex-start;padding-top:6vh}}
+@media (min-width:761px){.ppl ul{grid-template-columns:repeat(3,minmax(0,1fr))}.ppl ul[data-n='4']{grid-template-columns:repeat(4,minmax(0,1fr))}.ppl ul[data-n='2']{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:761px) and (max-width:1100px){.ppl li{padding:18px}.ppl ul[data-n='4'] li{font-size:16px}.ppl ul[data-n='4'] h3{font-size:24px}}
+@media (min-width:761px) and (max-height:800px){.sell ul{gap:14px 32px}.sell blockquote{margin-bottom:16px}.sell blockquote p{font-size:28px}.sell li strong{font-size:30px;margin-bottom:4px}.sell li p,.fund li p,.ppl li p{font-size:16px}.fund li{padding:8px 0}.fund li strong{font-size:min(6vw,64px)}.fund ul{margin-top:12px}.ppl ul{margin-top:22px}.ppl .role+p{margin-top:16px}.src{padding-block:2px}.take .in>div p{font-size:clamp(19px,1.75vw,24px)}.take.short .in>div p,.weeks .in>div p{font-size:clamp(24px,2.5vw,34px)}.srcs .next strong{font-size:52px}}
+@media (min-width:761px) and (max-height:760px){.live .slide{padding-top:84px}.num strong{font-size:min(26vw,52svh)}.ppl li{min-height:200px}.slide.hook .q{font-size:clamp(36px,5vw,72px)}.live .slide h2{font-size:clamp(34px,3.6vw,52px)}}
+@media (max-width:900px) and (min-width:761px){.pill a{padding:0 11px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{.dock,.scrim,.route{display:none}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">skip to content</a>
+<main id="main">
+<article class="view " id="home" data-title="saahil kapoor">
+<header class="hero"><h1><span data-drift="-.05">saahil</span><span data-drift=".09">kapoor</span></h1>
+<figure class="ph head"><img src="photos/headshot.jpg" alt="saahil kapoor" width="1200" height="1500" loading="lazy" decoding="async" style="object-position:50% 22%"></figure>
+<p>part seller, part engineer. i&nbsp;build go-to-market.</p></header>
+<section data-turn><h2 class="sr">right now</h2><ul class="facts">
+<li data-lit>syracuse senior, graduating may 2027</li><li data-lit>gtm intern at redrob through december 2026</li><li data-lit>looking for sdr roles</li></ul></section>
+<section data-turn><div class="two"><h2 data-rise>current sidequest</h2><p class="say" data-rise>getting really good at golf and padel, and lifting a lot.</p></div></section>
+<section data-turn><div class="teaser"><h2 class="h2" data-rise>seven projects around sales, go-to-market and security</h2><p data-rise><a class="link" href="#projects">see all seven</a></p></div>
+<a class="peek" href="#projects" aria-label="see all projects"><span data-drift=".05"><img src="images/gtm-agent-console.png" data-live="https://saahilkapoor-gtm.github.io/images/gtm-agent-console.png" alt="screenshot of gtm agent console" width="1440" height="900" loading="lazy" decoding="async"></span><span data-drift=".15"><img src="images/vex-pitch.png" data-live="https://saahilkapoor-gtm.github.io/images/vex-pitch.png" alt="screenshot of vex" width="1440" height="900" loading="lazy" decoding="async"></span><span data-drift=".09"><img src="images/cadence.png" data-live="https://saahilkapoor-gtm.github.io/images/cadence.png" alt="screenshot of cadence" width="1440" height="900" loading="lazy" decoding="async"></span></a></section>
+<section class="hire" data-turn><h2 data-rise>if you're hiring sdrs, i&nbsp;would value a chat.</h2><p data-rise><a class="link" href="mailto:sakapoor@syr.edu">sakapoor@syr.edu</a></p></section><footer data-turn><a class="next" href="#about"><span>next</span><strong>about</strong></a></footer></article>
+<article class="view " id="about" data-title="about, saahil kapoor"><header class="open"><h1>about</h1><p>my story so far, told as funding rounds.</p></header>
+<section data-turn><div class="chapters rounds"><div class="steps"><div class="step" style="--r:1"><h2>pre-seed</h2><p>growing up</p><p>i was born in california, moved to seattle for six years, then moved back to california. that is where the seahawks and mariners love started.</p>
+<p>as a kid i wanted to do broadcast and digital journalism, so i made <a class="link" href="https://www.youtube.com/@thehawkalert5602">the hawk alert</a>, a seahawks podcast on youtube.</p>
+<p>one of my favorite things was rebuilding teams in madden: how do you rebuild under the cap, from the ground up?</p></div><div class="step" style="--r:2"><h2>seed</h2><p>finding sales and startups</p><p>my mom has been a vc for the last 10 years. my cousin worked in sales at hex, and talking to him is how i learned about sales.</p>
+<p>you are always selling. even getting a job means answering one question: why should we choose you?</p>
+<p>i love a fast startup environment and watching something get built from the ground up. i knew i wanted to work in technology, asked where i fit best, and the answer was sales.</p>
+<p>i also cold called at a commercial real estate brokerage in dallas. real estate runs in the family on my dad's side.</p></div><div class="step" style="--r:3"><h2>series a</h2><p>redrob, and a big 2026</p><p>i interned at redrob, with the summer in new york city.</p>
+<p>i also studied abroad in london for half the year and visited my dad in japan. four continents in one year.</p></div><div class="step" style="--r:4"><h2>what's next</h2><p>the role i want</p><p>an sdr role at a series b to series c company with a lean sales org, around 20 to 30 people. booking meetings for account executives, under a leader who has had good exits.</p>
+<p>the number one thing is to learn from the salespeople. what do they do, how, why, and how did they get into their role?</p></div></div>
+<div class="pin"><div class="frame"><div class="slot card on" style="--r:1"><ol class="stops"><li>california</li><li>seattle, six years</li><li>california</li></ol></div><div class="slot card" style="--r:2"><p class="ask">why should we choose you?</p></div><div class="slot pic" style="--r:3"><figure class="ph "><img src="photos/new-york.jpg" alt="new york" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>new york</figcaption></figure></div><div class="slot card" style="--r:4"><ul class="stops"><li>sdr</li><li>series b to c</li><li>20 to 30 people<small>in the sales org</small></li></ul></div></div></div></div></section>
+<section data-turn><h2 class="sr">photos</h2><div class="pair"><div data-rise><figure class="ph "><img src="photos/syracuse.jpg" alt="syracuse" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>syracuse</figcaption></figure></div><div data-rise><figure class="ph "><img src="photos/dinner.jpg" alt="good dinner, good company" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>good dinner, good company</figcaption></figure></div></div></section><footer data-turn><a class="next" href="#work"><span>next</span><strong>work</strong></a></footer></article>
+<article class="view " id="work" data-title="work, saahil kapoor"><header class="open"><h1>work</h1><p>six roles. open a row for the detail.</p></header>
+<section data-turn><div class="roles"><details open><summary><h2>redrob</h2><p>gtm intern</p><p class="soft">june to december 2026</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><dl class="tally"><div><dt>cold calls</dt><dd>4,000+</dd></div><div><dt>sqls</dt><dd>68</dd></div><div><dt>partnership meetings</dt><dd>20</dd></div></dl>
+<div class="did"><div class="prose"><p>university partnerships. redrob set out to bring micro-credentials to students in india: a portal with proctoring, and certifications in robotics, cybersecurity, data science, computer science, ai and machine learning. i reached out to universities and built relationships with them.</p>
+<p>in the summer the intern cohort booked 25 meetings. i booked 13, more than all the other interns combined.</p></div>
+<div><ul><li>ranked the #1 intern</li><li>return offer extended</li><li>automated the cold email outbound motion</li></ul><p style="margin-top:22px"><span class="soft">tools i used</span><br>clay, apollo and its dialer, lemlist, salesforce, neverbounce, claude</p></div></div>
+<div class="race" role="img" aria-label="summer meetings booked: 13 by me, 12 by all the other interns combined"><p><span>me</span><i style="--n:13"></i><b>13</b></p><p class="rest"><span>all other interns combined</span><i style="--n:12"></i><b>12</b></p></div></div></details><details ><summary><h2>replit</h2><p>campus ambassador</p><p class="soft">2026</p><span class="plus" aria-hidden="true"></span></summary><div class="in"></div></details><details ><summary><h2>clay</h2><p>campus ambassador</p><p class="soft">2026</p><span class="plus" aria-hidden="true"></span></summary><div class="in"></div></details><details ><summary><h2>chex.ai</h2><p>gtm intern</p><p class="soft">summer 2025</p><span class="plus" aria-hidden="true"></span></summary><div class="in"></div></details><details ><summary><h2>venture</h2><p>intern, commercial real estate brokerage, dallas</p><p class="soft">the summer between sophomore and junior year</p><span class="plus" aria-hidden="true"></span></summary><div class="in"><p style="margin-bottom:22px">cold calling and learning commercial real estate.</p></div></details><details ><summary><h2>deque systems</h2><p>gtm intern</p><p class="soft">summer 2024</p><span class="plus" aria-hidden="true"></span></summary><div class="in"></div></details></div></section><footer data-turn><a class="next" href="#projects"><span>next</span><strong>projects</strong></a></footer></article>
+<article class="view " id="projects" data-title="projects, saahil kapoor"><header class="open"><h1>projects</h1><p>seven things i've built around sales, go-to-market and security.</p></header>
+<section data-turn><ul class="works"><li><a href="https://saahilkapoor-gtm.github.io/projects/vex.html"><span class="screen" data-rise><img src="images/vex-pitch.png" data-live="https://saahilkapoor-gtm.github.io/images/vex-pitch.png" alt="screenshot of vex" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>vex</h2><p>turns an actively exploited cve into a personal pitch for someone on a security team. try it with an example company.</p><b class="link">open vex</b></span></a></li><li><a href="https://saahilkapoor-gtm.github.io/projects/gtm-funnel.html"><span class="screen" data-rise><img src="images/gtm-funnel.png" data-live="https://saahilkapoor-gtm.github.io/images/gtm-funnel.png" alt="screenshot of gtm funnel" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>gtm funnel</h2><p>tracks leads from first touch to closed, with outreach, content, campaigns and partners.</p><b class="link">open gtm funnel</b></span></a></li><li><a href="https://saahilkapoor-gtm.github.io/projects/gtm-agent-console.html"><span class="screen" data-rise><img src="images/gtm-agent-console.png" data-live="https://saahilkapoor-gtm.github.io/images/gtm-agent-console.png" alt="screenshot of gtm agent console" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>gtm agent console</h2><p>describe what you sell and who buys it, and five steps rank your accounts and draft the emails.</p><b class="link">open gtm agent console</b></span></a></li><li><a href="https://saahilkapoor-gtm.github.io/projects/relay.html"><span class="screen" data-rise><img src="images/relay.png" data-live="https://saahilkapoor-gtm.github.io/images/relay.png" alt="screenshot of relay" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>relay</h2><p>playbooks that turn a product and ideal customer profile into a prospecting plan and draft outreach.</p><b class="link">open relay</b></span></a></li><li><a href="https://saahilkapoor-gtm.github.io/projects/cadence.html"><span class="screen" data-rise><img src="images/cadence.png" data-live="https://saahilkapoor-gtm.github.io/images/cadence.png" alt="screenshot of cadence" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>cadence</h2><p>rehearse a cold call, then see what you did well and what to fix before dialing a real lead.</p><b class="link">open cadence</b></span></a></li><li><a href="https://saahilkapoor-gtm.github.io/projects/deal-desk.html"><span class="screen" data-rise><img src="images/deal-desk.png" data-live="https://saahilkapoor-gtm.github.io/images/deal-desk.png" alt="screenshot of deal desk" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>deal desk</h2><p>battle cards, live call prompts and follow-up summaries for sales calls.</p><b class="link">open deal desk</b></span></a></li><li><a href="https://saahilkapoor-gtm.github.io/projects/stackyard.html"><span class="screen" data-rise><img src="images/stackyard.png" data-live="https://saahilkapoor-gtm.github.io/images/stackyard.png" alt="screenshot of stackyard" width="1440" height="900" loading="lazy" decoding="async"></span><span class="cap" data-rise><h2>stackyard</h2><p>a prototype that shows a startup which ai tools earn their price.</p><b class="link">open stackyard</b></span></a></li></ul></section><footer data-turn><a class="next" href="#case-studies"><span>next</span><strong>case studies</strong></a></footer></article>
+<article class="view " id="case-studies" data-title="case studies, saahil kapoor"><header class="open"><h1>case studies</h1><p>six companies i'm studying, each as a short deck. my take, from public information.</p></header>
+<section data-turn><h2 class="sr">companies</h2><ul class="names cases" style="margin-top:0"><li data-rise><a href="#case-studies/runlayer"><h2>runlayer</h2><p>the control layer for ai</p><p class="amt">$132m <small>raised in total, december 2026</small></p></a></li><li data-rise><a href="#case-studies/clay"><h2>clay</h2><p>go-to-market data and automation</p><p class="amt">$7.1b <small>valuation, september 2026</small></p></a></li><li data-rise><a href="#case-studies/apollo"><h2>apollo</h2><p>sales data and engagement platform</p><p class="amt">$1.6b <small>valuation, august 2023</small></p></a></li><li data-rise><a href="#case-studies/blacksmith"><h2>blacksmith</h2><p>ci cloud for code validation</p><p class="amt">$1b <small>valuation, october 2026</small></p></a></li><li data-rise><a href="#case-studies/hex"><h2>hex</h2><p>data analytics workspace</p><p class="amt">$1.2b <small>valuation, october 2026</small></p></a></li><li data-rise><a href="#case-studies/parallel"><h2>parallel</h2><p>web infrastructure for ai agents</p><p class="amt">$2b <small>valuation, april 2026</small></p></a></li></ul></section>
+<section data-turn><div class="two"><h2 class="mini" data-rise>investors i follow</h2><ul class="inv" data-rise><li>tomasz tunguz <span>theory ventures</span></li><li>bogomil balkansky <span>sequoia</span></li><li>khosla ventures</li><li>capitalg</li></ul></div></section><footer data-turn><a class="next" href="#off-the-clock"><span>next</span><strong>off the clock</strong></a></footer></article>
+<article class="view story" id="case-studies/runlayer" data-title="runlayer, case study by saahil kapoor"><div class="deck" role="region" aria-roledescription="slide deck" aria-label="runlayer"><div class="bar"><a href="#case-studies">all case studies</a><p class="count" aria-live="polite"><span class="sr">slide </span><b>1</b> of 9</p><button type="button" class="prev" aria-label="previous slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="fwd" aria-label="next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="prog" aria-hidden="true"><i></i></i></div>
+<div class="slides"><section class="slide hook on" aria-label="slide 1 of 9"><div class="in"><h1>runlayer</h1><p class="q">when ai agents can act inside a company, who decides what they are allowed to do?</p><p class="label">my take, from public information</p></div></section><section class="slide num inv" aria-label="slide 2 of 9"><div class="in"><h2 class="sr">one big number</h2><strong>$132m</strong><p>raised in total, december 2026</p><a class="src" href="https://www.runlayer.com/blog/series-b">runlayer, series b</a></div></section><section class="slide what" aria-label="slide 3 of 9"><div class="in"><h2>what they do</h2><div><p class="lead">runlayer calls itself the control layer for ai. it sits between a company and its ai agents.</p><ol><li>each agent gets an identity</li><li>actions are checked against company rules</li><li>threats are scanned for</li><li>everything is logged</li></ol><p>customers it names include gusto, lemonade, dbt labs, applovin and klaviyo.</p><a class="src" href="https://www.runlayer.com/">runlayer.com</a></div></div></section><section class="slide fund" aria-label="slide 4 of 9"><div class="in"><h2>backers</h2><ul><li><strong>$90m</strong><div><p><b>series b</b>, december 2026</p><p class=soft>led by iconiq, with headline joining and khosla ventures and felicis investing again</p><a class="src" href="https://www.runlayer.com/blog/series-b">runlayer, series b</a></div></li><li><strong>$30m</strong><div><p><b>series a</b>, june 2026</p><p class=soft>from felicis and khosla ventures</p><a class="src" href="https://www.runlayer.com/blog/series-A-30m-fundraise-felicis-khosla">runlayer, series a</a></div></li><li><strong>$11m</strong><div><p><b>seed</b>, november 2025</p><p class=soft>from khosla ventures and felicis</p><a class="src" href="https://techcrunch.com/2025/11/17/mcp-ai-agent-security-startup-runlayer-launches-with-8-unicorns-11m-from-khoslas-keith-rabois-and-felicis/">techcrunch, november 2025</a></div></li></ul></div></section><section class="slide ppl" aria-label="slide 5 of 9"><div class="in"><h2>the people</h2><ul data-n="4"><li><h3>andrew berman</h3><p class=role>ceo</p><p>launched runlayer in november 2025. early customers included gusto, dbt labs, instacart and opendoor.</p><a class="src" href="https://techcrunch.com/2025/11/17/mcp-ai-agent-security-startup-runlayer-launches-with-8-unicorns-11m-from-khoslas-keith-rabois-and-felicis/">techcrunch, november 2025</a></li><li><h3>jeff settle</h3><p class=role>vp of gtm</p><p>five years at databricks, and earlier cloudera and heptio.</p><a class="src" href="https://www.withcrew.blog/p/how-to-pick-the-right-startup-before-everyone-else-w-jeff-settle-vp-of-gtm-runlayer">the crew blog, jeff settle</a></li><li><h3>anne dorff</h3><p class=role>east gtm</p><p>leads go-to-market in the east.</p><a class="src" href="https://www.linkedin.com/posts/annedorff_update-im-excited-to-share-that-ive-activity-7534658985623322624-qeDO">anne dorff on linkedin</a></li><li><h3>levi finch</h3><p class=role>west and central gtm</p><p>building out the west and central teams.</p><a class="src" href="https://www.linkedin.com/posts/levifinch_runlayer-ai-hiring-activity-7515477656818171905-XxxU">levi finch on linkedin</a></li></ul></div></section><section class="slide sell" aria-label="slide 6 of 9"><div class="in"><h2>how they sell</h2><div><ul><li><strong>about 40 people</strong><p>the gtm team, up from just jeff settle in january 2026</p><a class="src" href="https://www.withcrew.blog/p/how-to-pick-the-right-startup-before-everyone-else-w-jeff-settle-vp-of-gtm-runlayer">the crew blog, jeff settle</a></li><li><strong>hard products</strong><p>he looks for reps who have sold something that was hard to sell</p><a class="src" href="https://www.withcrew.blog/p/how-to-pick-the-right-startup-before-everyone-else-w-jeff-settle-vp-of-gtm-runlayer">the crew blog, jeff settle</a></li></ul></div></div></section><section class="slide take inv" aria-label="slide 7 of 9"><div class="in"><h2>my take</h2><div><p>as we head into mcp and ai agents, cyber matters more than ever. i just took a cybersecurity class this past semester, and we're heading into an age where the attacker has a leg up because of open-weight models, especially models without constraints.</p><p>every organization using mcp and agents is going to need something like what runlayer is building. it's obviously great product-market fit, and then you look at a guy like jeff settle.</p><p>jeff settle, runlayer's vp of gtm, is someone i've studied. i think he's a great salesperson.</p></div></div></section><section class="slide weeks" aria-label="slide 8 of 9"><div class="in"><h2>my first two weeks as an sdr</h2><div><p>meet as many people as i can. good relationships inside a sales org matter; the team that wants to help each other is how you win and how you get the product to market.</p><p>then heads down, work hard and produce for the team.</p></div></div></section><section class="slide srcs" aria-label="slide 9 of 9"><a class="next" href="#case-studies/clay"><span>next deck</span><strong>clay</strong></a></div></section></div></div></article>
+<article class="view story" id="case-studies/clay" data-title="clay, case study by saahil kapoor"><div class="deck" role="region" aria-roledescription="slide deck" aria-label="clay"><div class="bar"><a href="#case-studies">all case studies</a><p class="count" aria-live="polite"><span class="sr">slide </span><b>1</b> of 9</p><button type="button" class="prev" aria-label="previous slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="fwd" aria-label="next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="prog" aria-hidden="true"><i></i></i></div>
+<div class="slides"><section class="slide hook on" aria-label="slide 1 of 9"><div class="in"><h1>clay</h1><p class="q">how does a company that sells to salespeople build its own sales team?</p><p class="note">worth knowing: saahil has been a clay campus ambassador.</p><p class="label">my take, from public information</p></div></section><section class="slide num inv" aria-label="slide 2 of 9"><div class="in"><h2 class="sr">one big number</h2><strong>$7.1b</strong><p>valuation, september 2026</p><a class="src" href="https://www.clay.com/blog/series-d">clay, series d</a></div></section><section class="slide what" aria-label="slide 3 of 9"><div class="in"><h2>what they do</h2><div><p class="lead">clay helps companies find the right customers and reach them, using their own data and outside signals.</p><ol><li>find companies and people</li><li>research them automatically</li><li>turn it into outreach</li></ol><p>used by more than 17,000 companies.</p><a class="src" href="https://www.morningstar.com/news/business-wire/20260909828345/clay-raises-115m-to-be-the-ai-growth-engine-for-every-company">business wire, clay series d</a></div></div></section><section class="slide fund" aria-label="slide 4 of 9"><div class="in"><h2>backers</h2><ul><li><strong>$115m</strong><div><p><b>series d</b>, september 2026</p><p class=soft>led by wellington, at a $7.1b valuation. capitalg and sequoia took part</p><a class="src" href="https://www.morningstar.com/news/business-wire/20260909828345/clay-raises-115m-to-be-the-ai-growth-engine-for-every-company">business wire, clay series d</a></div></li><li><strong>$100m</strong><div><p><b>series c</b>, august 2025</p><p class=soft>led by capitalg, at a $3.1b valuation</p><a class="src" href="https://techcrunch.com/2025/08/05/clay-confirms-it-closed-100m-round-at-3-1b-valuation/">techcrunch, august 2025</a></div></li></ul></div></section><section class="slide ppl" aria-label="slide 5 of 9"><div class="in"><h2>the people</h2><ul data-n="3"><li><h3>becca lindquist</h3><p class=role>head of sales</p><p>previously at dbt labs and heap.</p><a class="src" href="https://www.withcrew.blog/p/how-clay-built-the-gtm-team-behind-a-5b-valuation-w-becca-lindquist-head-of-sales-clay">the crew blog, becca lindquist</a></li><li><h3>rob cook</h3><p class=role>head of sales development</p><p>hosts clay's live session on what a modern sdr team looks like.</p><a class="src" href="https://www.clay.com/livestreams/the-next-gen-sdr-live-ama-with-the-heads-of-sales-development-at-clay-notion">clay livestream, rob cook</a></li><li><h3>varun anand</h3><p class=role>co-founder, head of operations</p><p>announced $100m arr in december 2025.</p><a class="src" href="https://www.linkedin.com/posts/vaanand_we-just-hit-100m-arr-at-clay-it-took-us-activity-7403793290204180480-KowH">varun anand on linkedin</a></li></ul></div></section><section class="slide sell" aria-label="slide 6 of 9"><div class="in"><h2>how they sell</h2><div><blockquote><p>"you can't automate calls, people still respect a cold call"</p><cite>becca lindquist</cite> <a class="src" href="https://www.withcrew.blog/p/how-clay-built-the-gtm-team-behind-a-5b-valuation-w-becca-lindquist-head-of-sales-clay">the crew blog, becca lindquist</a></blockquote><ul><li><strong>0% to 20%</strong><p>about how much pipeline came from reps, january to summer 2026</p><a class="src" href="https://www.withcrew.blog/p/how-clay-built-the-gtm-team-behind-a-5b-valuation-w-becca-lindquist-head-of-sales-clay">the crew blog, becca lindquist</a></li><li><strong>land and expand</strong><p>usage-based pricing: customers start small, then grow</p><a class="src" href="https://www.withcrew.blog/p/how-clay-built-the-gtm-team-behind-a-5b-valuation-w-becca-lindquist-head-of-sales-clay">the crew blog, becca lindquist</a></li><li><strong>named bets</strong><p>reverse demos, brand, usage-based pricing, an agency motion and unconventional hiring</p><a class="src" href="https://www.linkedin.com/posts/vaanand_we-just-hit-100m-arr-at-clay-it-took-us-activity-7403793290204180480-KowH">varun anand on linkedin</a></li></ul></div></div></section><section class="slide take inv" aria-label="slide 7 of 9"><div class="in"><h2>my take</h2><div><p>clay's go-to-market is product-directed, and becca lindquist, head of sales, is a killer leader. i love clay. the founders are amazing, and varun anand strikes me as very smart and personable.</p><p>clay's product is the future: they created the gtm engineer role. finding people used to mean buying big sheets of names and emails, and that is completely changing.</p></div></div></section><section class="slide weeks" aria-label="slide 8 of 9"><div class="in"><h2>my first two weeks as an sdr</h2><div><p>meet as many people as i can. good relationships inside a sales org matter; the team that wants to help each other is how you win and how you get the product to market.</p><p>then heads down, work hard and produce for the team.</p></div></div></section><section class="slide srcs" aria-label="slide 9 of 9"><a class="next" href="#case-studies/apollo"><span>next deck</span><strong>apollo</strong></a></div></section></div></div></article>
+<article class="view story" id="case-studies/apollo" data-title="apollo, case study by saahil kapoor"><div class="deck" role="region" aria-roledescription="slide deck" aria-label="apollo"><div class="bar"><a href="#case-studies">all case studies</a><p class="count" aria-live="polite"><span class="sr">slide </span><b>1</b> of 8</p><button type="button" class="prev" aria-label="previous slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="fwd" aria-label="next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="prog" aria-hidden="true"><i></i></i></div>
+<div class="slides"><section class="slide hook on" aria-label="slide 1 of 8"><div class="in"><h1>apollo</h1><p class="q">how does a sales tool that anyone can start for free sell to bigger companies?</p><p class="label">from public information</p></div></section><section class="slide num inv" aria-label="slide 2 of 8"><div class="in"><h2 class="sr">one big number</h2><strong>$1.6b</strong><p>valuation, august 2023, its last priced round</p><a class="src" href="https://techcrunch.com/2023/08/29/apollo-io-a-full-stack-sales-tech-platform-bags-100m-at-a-1-6b-valuation/">techcrunch, august 2023</a></div></section><section class="slide what" aria-label="slide 3 of 8"><div class="in"><h2>what they do</h2><div><p class="lead">apollo puts a database of business contacts and the tools to reach them in one place.</p><ol><li>find contacts and companies</li><li>reach out by email and phone</li><li>run the whole sales workflow</li></ol><p>the company said it had nearly 100,000 paying customers in february 2026.</p><a class="src" href="https://www.apollo.io/newsroom/announcements/apollo-appoints-matt-curl-as-chief-executive-officer-co-founder-tim-zheng-to-continue-as-chairman">apollo, matt curl as ceo</a></div></div></section><section class="slide fund" aria-label="slide 4 of 8"><div class="in"><h2>backers</h2><ul><li><strong>$100m</strong><div><p><b>series d</b>, august 2023</p><p class=soft>led by bain capital ventures, with sequoia participating, at a $1.6b valuation</p><a class="src" href="https://techcrunch.com/2023/08/29/apollo-io-a-full-stack-sales-tech-platform-bags-100m-at-a-1-6b-valuation/">techcrunch, august 2023</a></div></li></ul></div></section><section class="slide ppl" aria-label="slide 5 of 8"><div class="in"><h2>the people</h2><ul data-n="2"><li><h3>matt curl</h3><p class=role>ceo</p><p>ceo since february 2026. joined as an advisor in 2019, then coo.</p><a class="src" href="https://www.apollo.io/newsroom/announcements/apollo-appoints-matt-curl-as-chief-executive-officer-co-founder-tim-zheng-to-continue-as-chairman">apollo, matt curl as ceo</a></li><li><h3>adam carr</h3><p class=role>cro</p><p>cro since 2025. previously at miro and box.</p><a class="src" href="https://www.apollo.io/magazine/apollo-appoints-new-cmo-cro-ai-innovation">apollo, new cro</a></li></ul></div></section><section class="slide sell" aria-label="slide 6 of 8"><div class="in"><h2>how they sell</h2><div><ul><li><strong>near $200m</strong><p>arr, as the company described it in february 2026</p><a class="src" href="https://www.apollo.io/newsroom/announcements/apollo-appoints-matt-curl-as-chief-executive-officer-co-founder-tim-zheng-to-continue-as-chairman">apollo, matt curl as ceo</a></li><li><strong>free to start</strong><p>there is a free plan with no time limit</p><a class="src" href="https://www.apollo.io/pricing">apollo, pricing</a></li><li><strong>one revenue team</strong><p>the cro runs inbound, outbound, partnerships and customer success</p><a class="src" href="https://www.apollo.io/magazine/apollo-appoints-new-cmo-cro-ai-innovation">apollo, new cro</a></li></ul></div></div></section><section class="slide weeks" aria-label="slide 7 of 8"><div class="in"><h2>my first two weeks as an sdr</h2><div><p>meet as many people as i can. good relationships inside a sales org matter; the team that wants to help each other is how you win and how you get the product to market.</p><p>then heads down, work hard and produce for the team.</p></div></div></section><section class="slide srcs" aria-label="slide 8 of 8"><a class="next" href="#case-studies/blacksmith"><span>next deck</span><strong>blacksmith</strong></a></div></section></div></div></article>
+<article class="view story" id="case-studies/blacksmith" data-title="blacksmith, case study by saahil kapoor"><div class="deck" role="region" aria-roledescription="slide deck" aria-label="blacksmith"><div class="bar"><a href="#case-studies">all case studies</a><p class="count" aria-live="polite"><span class="sr">slide </span><b>1</b> of 9</p><button type="button" class="prev" aria-label="previous slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="fwd" aria-label="next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="prog" aria-hidden="true"><i></i></i></div>
+<div class="slides"><section class="slide hook on" aria-label="slide 1 of 9"><div class="in"><h1>blacksmith</h1><p class="q">when does a product that developers adopt on their own need a sales team?</p><p class="label">my take, from public information</p></div></section><section class="slide num inv" aria-label="slide 2 of 9"><div class="in"><h2 class="sr">one big number</h2><strong>$1b</strong><p>valuation, october 2026</p><a class="src" href="https://www.blacksmith.sh/blog/series-c">blacksmith, series c</a></div></section><section class="slide what" aria-label="slide 3 of 9"><div class="in"><h2>what they do</h2><div><p class="lead">every code change gets built and tested before it ships. blacksmith runs those checks on its own cloud, faster.</p><ol><li>a developer changes code</li><li>blacksmith builds and tests it</li><li>the team merges sooner</li></ol><p>used by more than 10,000 companies.</p><a class="src" href="https://www.blacksmith.sh/blog/series-c">blacksmith, series c</a></div></div></section><section class="slide fund" aria-label="slide 4 of 9"><div class="in"><h2>backers</h2><ul><li><strong>$1b</strong><div><p><b>series c</b>, october 2026</p><p class=soft>valuation, in a round led by sequoia. $125m raised in total</p><a class="src" href="https://www.blacksmith.sh/blog/series-c">blacksmith, series c</a></div></li></ul></div></section><section class="slide ppl" aria-label="slide 5 of 9"><div class="in"><h2>the people</h2><ul data-n="2"><li><h3>aditya jayaprakash</h3><p class=role>co-founder and ceo</p><p>wrote the series c announcement.</p><a class="src" href="https://www.blacksmith.sh/blog/series-c">blacksmith, series c</a></li><li><h3>jon boyer</h3><p class=role>vp of sales</p><p>joined in january 2026. previously at slack, postman and zapier.</p><a class="src" href="https://www.withcrew.blog/p/how-to-bring-sales-into-a-product-led-company-w-jon-boyer-vp-of-sales-blacksmith">the crew blog, jon boyer</a></li></ul></div></section><section class="slide sell" aria-label="slide 6 of 9"><div class="in"><h2>how they sell</h2><div><ul><li><strong>17x</strong><p>arr growth since january 2026</p><a class="src" href="https://www.blacksmith.sh/blog/series-c">blacksmith, series c</a></li><li><strong>5m to 90m+</strong><p>ci jobs a week over the same stretch</p><a class="src" href="https://www.blacksmith.sh/blog/series-c">blacksmith, series c</a></li><li><strong>founder-led first</strong><p>the founders did the selling until jon boyer joined</p><a class="src" href="https://www.linkedin.com/posts/adijp_im-excited-to-share-that-jon-boyer-is-joining-activity-7417580827599106049-ZgLt">aditya jayaprakash on linkedin</a></li><li><strong>straight to slack</strong><p>the team opens a slack channel with high-value signups</p><a class="src" href="https://www.withcrew.blog/p/how-to-bring-sales-into-a-product-led-company-w-jon-boyer-vp-of-sales-blacksmith">the crew blog, jon boyer</a></li></ul></div></div></section><section class="slide take inv short" aria-label="slide 7 of 9"><div class="in"><h2>my take</h2><div><p>the closer i've gotten to coding and github, the more i see that github actions need to get faster.</p></div></div></section><section class="slide weeks" aria-label="slide 8 of 9"><div class="in"><h2>my first two weeks as an sdr</h2><div><p>meet as many people as i can. good relationships inside a sales org matter; the team that wants to help each other is how you win and how you get the product to market.</p><p>then heads down, work hard and produce for the team.</p></div></div></section><section class="slide srcs" aria-label="slide 9 of 9"><a class="next" href="#case-studies/hex"><span>next deck</span><strong>hex</strong></a></div></section></div></div></article>
+<article class="view story" id="case-studies/hex" data-title="hex, case study by saahil kapoor"><div class="deck" role="region" aria-roledescription="slide deck" aria-label="hex"><div class="bar"><a href="#case-studies">all case studies</a><p class="count" aria-live="polite"><span class="sr">slide </span><b>1</b> of 9</p><button type="button" class="prev" aria-label="previous slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="fwd" aria-label="next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="prog" aria-hidden="true"><i></i></i></div>
+<div class="slides"><section class="slide hook on" aria-label="slide 1 of 9"><div class="in"><h1>hex</h1><p class="q">who inside a company should be able to ask its data a question?</p><p class="label">my take, from public information</p></div></section><section class="slide num inv" aria-label="slide 2 of 9"><div class="in"><h2 class="sr">one big number</h2><strong>$1.2b</strong><p>valuation, october 2026</p><a class="src" href="https://hex.tech/blog/hex-new-era/">hex, a new era</a></div></section><section class="slide what" aria-label="slide 3 of 9"><div class="in"><h2>what they do</h2><div><p class="lead">hex is one place for a team to explore data, ask questions of it and share the answer.</p><ol><li>notebooks for analysts</li><li>plain-language questions for everyone else</li><li>data apps to share the result</li></ol><p>used by more than 2,500 customers.</p><a class="src" href="https://hex.tech/blog/hex-new-era/">hex, a new era</a></div></div></section><section class="slide fund" aria-label="slide 4 of 9"><div class="in"><h2>backers</h2><ul><li><strong>$100m</strong><div><p><b>new round</b>, october 2026</p><p class=soft>led by peak xv and 137 ventures, announced with hex 4.0</p><a class="src" href="https://hex.tech/blog/hex-new-era/">hex, a new era</a></div></li><li><strong>$70m</strong><div><p><b>series c</b>, may 2025</p><p class=soft></p><a class="src" href="https://hex.tech/blog/series-c/">hex, series c</a></div></li></ul></div></section><section class="slide ppl" aria-label="slide 5 of 9"><div class="in"><h2>the people</h2><ul data-n="3"><li><h3>barry mccardel</h3><p class=role>ceo</p><p>announced the $100m raise and hex 4.0 in october 2026.</p><a class="src" href="https://hex.tech/blog/hex-new-era/">hex, a new era</a></li><li><h3>john messina</h3><p class=role>cro</p><p>leads revenue.</p><a class="src" href="https://linkedin.com/in/jomessina">john messina on linkedin</a></li><li><h3>bob monagan</h3><p class=role>head of enterprise sales</p><p>leads enterprise sales.</p><a class="src" href="https://linkedin.com/in/bobmonagan">bob monagan on linkedin</a></li></ul></div></section><section class="slide sell" aria-label="slide 6 of 9"><div class="in"><h2>how they sell</h2><div><ul><li><strong>consultative</strong><p>sales helps teams evaluate and adopt hex, then grows the account</p><a class="src" href="https://hex.tech/careers/">hex careers</a></li><li><strong>by company size</strong><p>separate commercial, mid-market and enterprise teams, plus sdrs</p><a class="src" href="https://hex.tech/careers/">hex careers</a></li></ul></div></div></section><section class="slide take inv short" aria-label="slide 7 of 9"><div class="in"><h2>my take</h2><div><p>my cousin worked in sales here, and he is how i learned about sales.</p></div></div></section><section class="slide weeks" aria-label="slide 8 of 9"><div class="in"><h2>my first two weeks as an sdr</h2><div><p>meet as many people as i can. good relationships inside a sales org matter; the team that wants to help each other is how you win and how you get the product to market.</p><p>then heads down, work hard and produce for the team.</p></div></div></section><section class="slide srcs" aria-label="slide 9 of 9"><a class="next" href="#case-studies/parallel"><span>next deck</span><strong>parallel</strong></a></div></section></div></div></article>
+<article class="view story" id="case-studies/parallel" data-title="parallel web systems, case study by saahil kapoor"><div class="deck" role="region" aria-roledescription="slide deck" aria-label="parallel web systems"><div class="bar"><a href="#case-studies">all case studies</a><p class="count" aria-live="polite"><span class="sr">slide </span><b>1</b> of 8</p><button type="button" class="prev" aria-label="previous slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5L7 10l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="fwd" aria-label="next slide"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4.5L13 10l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><i class="prog" aria-hidden="true"><i></i></i></div>
+<div class="slides"><section class="slide hook on" aria-label="slide 1 of 8"><div class="in"><h1>parallel web systems</h1><p class="q">how do you sell the web to software instead of people?</p><p class="label">from public information</p></div></section><section class="slide num inv" aria-label="slide 2 of 8"><div class="in"><h2 class="sr">one big number</h2><strong>$2b</strong><p>valuation, april 2026</p><a class="src" href="https://parallel.ai/blog/series-b">parallel, series b</a></div></section><section class="slide what" aria-label="slide 3 of 8"><div class="in"><h2>what they do</h2><div><p class="lead">parallel gives ai agents a way to search and read the web.</p><ol><li>an agent asks a question</li><li>parallel searches the web</li><li>the agent gets an answer it can use</li></ol><p>more than 100,000 developers build on it. customers include harvey, notion and opendoor.</p><a class="src" href="https://parallel.ai/blog/series-b">parallel, series b</a></div></div></section><section class="slide fund" aria-label="slide 4 of 8"><div class="in"><h2>backers</h2><ul><li><strong>$100m</strong><div><p><b>series b</b>, april 2026</p><p class=soft>led by sequoia, at a $2b valuation, with khosla ventures among existing investors</p><a class="src" href="https://parallel.ai/blog/series-b">parallel, series b</a></div></li><li><strong>$230m</strong><div><p><b>in total</b></p><p class=soft>raised so far</p><a class="src" href="https://parallel.ai/blog/series-b">parallel, series b</a></div></li></ul></div></section><section class="slide ppl" aria-label="slide 5 of 8"><div class="in"><h2>the people</h2><ul data-n="3"><li><h3>parag agrawal</h3><p class=role>ceo</p><p>founded parallel.</p><a class="src" href="https://en.wikipedia.org/wiki/Parag_Agrawal">wikipedia, parag agrawal</a></li><li><h3>graham moreno</h3><p class=role>head of gtm</p><p>took windsurf's gtm from three sellers to 75 in under a year. earlier at grafana labs and mongodb.</p><a class="src" href="https://review.firstround.com/why-old-school-sales-work-still-wins-in-the-ai-era-graham-moreno-head-of-gtm-parallel/">first round review, graham moreno</a></li><li><h3>liam mulcahy</h3><p class=role>gtm leadership</p><p>joined in april 2026.</p><a class="src" href="https://linkedin.com/in/liam-h-mulcahy-32329431">liam mulcahy on linkedin</a></li></ul></div></section><section class="slide sell" aria-label="slide 6 of 8"><div class="in"><h2>how they sell</h2><div><ul><li><strong>days, not weeks</strong><p>ai-native buyers can move through a deal in about five to eight business days</p><a class="src" href="https://review.firstround.com/why-old-school-sales-work-still-wins-in-the-ai-era-graham-moreno-head-of-gtm-parallel/">first round review, graham moreno</a></li><li><strong>start small</strong><p>much of the work comes after the first deal, as customers expand</p><a class="src" href="https://review.firstround.com/why-old-school-sales-work-still-wins-in-the-ai-era-graham-moreno-head-of-gtm-parallel/">first round review, graham moreno</a></li></ul></div></div></section><section class="slide weeks" aria-label="slide 7 of 8"><div class="in"><h2>my first two weeks as an sdr</h2><div><p>meet as many people as i can. good relationships inside a sales org matter; the team that wants to help each other is how you win and how you get the product to market.</p><p>then heads down, work hard and produce for the team.</p></div></div></section><section class="slide srcs" aria-label="slide 8 of 8"><a class="next" href="#case-studies/runlayer"><span>next deck</span><strong>runlayer</strong></a></div></section></div></div></article>
+<article class="view " id="off-the-clock" data-title="off the clock, saahil kapoor"><header class="open"><h1>off the clock</h1><p>longtime seattle seahawks and seattle mariners fan. solid titles are joy. outlined ones still hurt.</p></header>
+<section class="season" data-turn style="--n:6"><div class="hold"><h2 class="team">seahawks</h2><div class="track"><ol><li><div class="top"><p class="when">september 24, 2012</p><h3>the fail mary</h3></div><p class="tell">my first full game, packers at seattle. my mom took me. it was russell wilson's rookie year, i was 8, and i was hooked.</p></li><li><div class="top"><p class="when">super bowl xlviii, february 2014</p><h3>malcolm smith's interception return</h3></div><p class="tell">my favorite memory of all time.</p></li><li class=hurt><div class="top"><p class="when">super bowl xlix, february 2015</p><h3>we didn't run the ball</h3></div><p class="tell">against tom brady's patriots, with marshawn lynch in the backfield. the worst heartbreak.</p></li><li class=hurt><div class="top"><p class="when">march 2022</p><h3>russell wilson, traded</h3></div><p class="tell">i was 17. i argued for the trade on the hawk alert, and it was still sad watching the guy i grew up with leave.</p></li><li class=hurt><div class="top"><p class="when">wild card, january 2023</p><h3>41-23, niners</h3></div><p class="tell">it ended geno smith's first season as seattle's starter.</p></li><li><div class="top"><p class="when">super bowl lx, february 2026</p><h3>29-13, seattle</h3></div><p class="tell">i was studying in london, up until 4:30am with a friend who is a patriots fan, watching seattle win it and mike macdonald lift the lombardi.</p></li></ol><div class="yard" aria-hidden="true"><i></i><svg class="ball" viewBox="-22 -14 44 28"><path d="M-20 0Q0-22 20 0Q0 22-20 0Z"/><path class="lace" d="M-8 0H8M-5-3V3M0-3V3M5-3V3"/></svg></div></div></div></section>
+<section data-turn><h2 class="h2" data-rise>my guys</h2><dl class="guys">
+<div data-rise><dt>all time</dt><dd class="xl">russell wilson</dd></div>
+<div data-rise><dt>also loved</dt><dd>chris carson, doug baldwin, golden tate</dd></div>
+<div data-rise><dt>right now</dt><dd>jsn and ernest jones<p>ernest is the green dot captain of the defense. heads down, loves his team, and embodies a tough, under-the-radar seattle.</p></dd></div>
+<div data-rise><dt>still obsessed</dt><dd class="sm">my roommates and i break down plays and watch film.</dd></div></dl></section>
+<section data-turn><h2 class="teamline" data-rise>mariners</h2><div class="chapters pinned ball9"><div class="steps"><div class="step"><p class="when">where it started</p><h3>my first trip to safeco field</h3><p>i fell in love with the mariners there.</p></div><div class="step"><p class="when">july 2021</p><h3>dylan moore's grand slam</h3><p>it finished a comeback from 7-0 down against the astros.</p></div><div class="step"><p class="when">september 30, 2022</p><h3>cal raleigh's walk-off</h3><p>against the a's, tied in the ninth. it ended the playoff drought.</p></div><div class="step"><p class="when">october 2025</p><h3>jorge polanco in the 15th</h3><p>a walk-off single against the tigers that sent us to the alcs. my favorite.</p></div><div class="step hurt"><p class="when">alcs game 7, october 2025</p><h3>george springer</h3><p>a three-run homer off bazardo. my worst heartbreak. i still think we should have left the previous pitcher in.</p></div></div><div class="pin"><div class="diamond" data-legs="0,0.25,0.5,0.75,0.93" aria-hidden="true"><svg viewBox="0 0 200 200"><path class="u" d="M100 186L186 100L100 14L14 100Z"/><path class="d" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0.07" d="M100 186L186 100L100 14L14 100Z"/><rect class="hit" x="95" y="181" width="10" height="10" transform="rotate(45 100 186)"/><rect class="hit" x="181" y="95" width="10" height="10" transform="rotate(45 186 100)"/><rect class="hit" x="95" y="9" width="10" height="10" transform="rotate(45 100 14)"/><rect class="hit" x="9" y="95" width="10" height="10" transform="rotate(45 14 100)"/></svg><div class="call on"><strong class=w>safeco field</strong><span></span></div><div class="call"><strong>11-8</strong><span>from 7-0 down</span></div><div class="call"><strong>1-1</strong><span>in the ninth</span></div><div class="call"><strong>15th</strong><span>inning</span></div><div class="call"><strong>game 7</strong><span></span></div></div></div></div></section>
+<section data-turn><h2 class="sr">also</h2><div class="also"><ul class="facts"><li data-lit>golf</li><li data-lit>padel</li><li data-lit>lifting</li></ul><div data-rise><figure class="ph "><img src="photos/warm-trip.jpg" alt="somewhere warm, 2026" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>somewhere warm, 2026</figcaption></figure></div></div></section>
+<section data-turn><h2 class="h2" data-rise>2026, on a map</h2><div class="places"><ul class="steps"><li class="step">new york</li><li class="step">london</li><li class="step">edinburgh</li><li class="step">dublin</li><li class="step">amsterdam</li><li class="step">brussels</li><li class="step">prague</li><li class="step">copenhagen</li><li class="step">milan</li><li class="step">rome</li><li class="step">sicily</li><li class="step">malta</li><li class="step">barcelona</li><li class="step">lisbon</li><li class="step">morocco</li><li class="step">japan</li><li class="step">mexico</li></ul><div class="pin"><div class="album"><figure class="ph on" data-from="0"><img src="photos/new-york.jpg" alt="new york" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>new york</figcaption></figure><figure class="ph " data-from="2"><img src="photos/edinburgh.jpg" alt="arthur's seat, edinburgh, 6am" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>arthur's seat, edinburgh, 6am</figcaption></figure><figure class="ph " data-from="6"><img src="photos/prague.jpg" alt="prague" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>prague</figcaption></figure><figure class="ph " data-from="8"><img src="photos/milano-cortina.jpg" alt="milano cortina 2026" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>milano cortina 2026</figcaption></figure><figure class="ph " data-from="10"><img src="photos/sicily.jpg" alt="sicily" width="1600" height="1200" loading="lazy" decoding="async"><figcaption>sicily</figcaption></figure><figure class="ph " data-from="14"><img src="photos/morocco.jpg" alt="morocco" width="1200" height="1600" loading="lazy" decoding="async"><figcaption>morocco</figcaption></figure></div></div></div></section><footer data-turn><a class="next" href="#home"><span>next</span><strong>home</strong></a></footer></article>
+</main>
+<div class="scrim" aria-hidden="true"></div>
+<div class="dock">
+<nav class="pill" aria-label="views"><span class="puck" aria-hidden="true"></span><a href="#home">home</a><a href="#about">about</a><a href="#work">work</a><a href="#projects">projects</a><a href="#case-studies" class=two-line>case studies</a><a href="#off-the-clock" class=two-line>off&nbsp;the clock</a></nav>
+<div class="else"><span class="soon"></span><a href="https://www.linkedin.com/in/saahilkapoor">linkedin</a><a href="mailto:sakapoor@syr.edu">email</a><a href="https://github.com/saahilkapoor-gtm">github</a><button class="theme" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 1.4a8.6 8.6 0 0 1 0 17.2z" fill="currentColor"/></svg></button></div>
+</div>
+<script>
+(function(){
+'use strict';
+var root=document.documentElement,$=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+var clamp=function(v,a,b){return Math.min(b,Math.max(a,v))};
 
-  <header class="field">
-    <div class="wrap">
-      <nav class="masthead" aria-label="Main">
-        <a class="name" href="index.html">Saahil Kapoor</a>
-        <ul>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
+/* theme */
+var tb=$('.theme');
+function isDark(){return root.dataset.theme==='dark'}
+function setTheme(t,save){root.dataset.theme=t;tb.setAttribute('aria-label','switch to '+(t==='dark'?'light':'dark')+' theme');if(save){try{localStorage.setItem('theme',t)}catch(e){}}}
+setTheme(root.dataset.theme||'light');
+tb.addEventListener('click',function(){setTheme(isDark()?'light':'dark',true)});
 
-      <div class="hero">
-        <h1>Part seller, part engineer. I build go-to-market.</h1>
-        <div class="story">
-          <p class="lead">I make it a point to understand product and GTM first, then build AI tools to drive sales. I never hesitate to make cold calls or dig deep for leads to make warm intros.</p>
-          <p>I'm Saahil, an Information Management and Technology senior at Syracuse University, graduating in May 2027.</p>
-          <p>From June to December 2026 I was an SDR intern at <a class="text-link" href="https://redrob.ai">Redrob</a>, where I made more than 4,000 cold calls. Seven projects I built are on this page.</p>
-          <p>I'm looking for SDR roles. If you're hiring, <a class="text-link" href="mailto:sakapoor@syr.edu">I would value a chat</a>.</p>
-        </div>
-      </div>
-    </div>
-  </header>
+/* views, switched by hash. one failure below never hides content: see stopMotion */
+var views=$$('.view'),pills=$$('.pill a'),puck=$('.puck'),cur=null,spots={},viaLink=false;
+var still=matchMedia('(prefers-reduced-motion: reduce)');
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function placePuck(go){
+  var a=$('.pill a[aria-current]');if(!a)return;
+  puck.classList.toggle('go',!!go);puck.style.width=a.offsetWidth+'px';puck.style.transform='translateX('+a.offsetLeft+'px)';
+}
+function show(){
+  var id=decodeURIComponent(location.hash.slice(1))||'home';
+  if(id==='main'){return}
+  var v=views.filter(function(x){return x.id===id})[0]||views[0],first=!cur;
+  if(v===cur&&!viaLink)return;
+  views.forEach(function(x){x.classList.toggle('on',x===v)});
+  cur=v;document.title=v.dataset.title;
+  var top=v.id.split('/')[0];
+  pills.forEach(function(a){a.hash==='#'+top?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  placePuck(!first);
+  var y=viaLink||first?0:(spots[v.id]||0);
+  deck(v);
+  safely(function(){start(v)});
+  window.scrollTo(0,y);
+  safely(function(){jump()});
+  if(!first){var h=$('h1',v);h.tabIndex=-1;h.focus({preventScroll:true})}
+  viaLink=false;
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  if(a.hash==='#main'){e.preventDefault();var h=$('h1',cur);h.tabIndex=-1;h.focus();return}
+  viaLink=true;
+  if(a.hash===(location.hash||'#home')){e.preventDefault();show()}
+});
+addEventListener('hashchange',show);
 
-  <main id="main">
-    <section class="section wrap" aria-labelledby="redrob-title">
-      <div class="section-head">
-        <h2 id="redrob-title">What I did at Redrob</h2>
-        <p>SDR intern, June to December 2026. Ranked the #1 intern, and a return offer was extended. I also served a GTM engineer function, automating the entire cold email outbound motion. <a class="text-link" href="https://redrob.ai">See what Redrob does</a></p>
-      </div>
-      <dl class="numbers">
-        <div>
-          <dt>cold calls</dt>
-          <dd>4,000+</dd>
-        </div>
-        <div>
-          <dt>SQLs</dt>
-          <dd>68</dd>
-        </div>
-        <div>
-          <dt>partnership meetings</dt>
-          <dd>20</dd>
-        </div>
-      </dl>
-      <div class="stack">
-        <h3>Products used at Redrob</h3>
-        <ul>
-          <li data-tool="clay"><img src="images/logos/clay.png" alt="" width="20" height="20">Clay</li>
-          <li data-tool="apollo"><img src="images/logos/apollo.png" alt="" width="20" height="20">Apollo + Dialer</li>
-          <li data-tool="lemlist"><img src="images/logos/lemlist.png" alt="" width="20" height="20">lemlist</li>
-          <li data-tool="salesforce"><img src="images/logos/salesforce.png" alt="" width="20" height="20">Salesforce</li>
-          <li data-tool="neverbounce"><img src="images/logos/neverbounce.png" alt="" width="20" height="20">NeverBounce</li>
-          <li data-tool="claude"><img src="images/logos/claude.png" alt="" width="20" height="20">Claude</li>
-        </ul>
-      </div>
-    </section>
+/* case decks: one slide at a time on wide screens, stacked on phones */
+var D=null,wide=matchMedia('(min-width:761px)');
+function deck(v){
+  var e=$('.deck',v);root.classList.toggle('decking',!!e);D=null;if(!e)return;
+  D={e:e,box:$('.slides',e),s:$$('.slide',e),i:0,n:0,prev:$('.prev',e),fwd:$('.fwd',e),count:$('.count b',e),bar:$('.prog i',e)};D.n=D.s.length;
+  layout();go(0,true);
+}
+function layout(){D.live=wide.matches;D.e.classList.toggle('live',D.live);if(!D.live){D.box.style.transform='';D.s.forEach(function(x){x.inert=false;x.classList.remove('before','after')})}}
+function mark(i){
+  D.i=i;D.count.textContent=i+1;D.bar.style.setProperty('--p',(i+1)/D.n);D.prev.disabled=i===0;D.fwd.disabled=i===D.n-1;
+  D.e.classList.toggle('dark',D.live&&D.s[i].classList.contains('inv'));
+}
+function go(i,quiet){
+  i=clamp(i,0,D.n-1);
+  if(D.live){D.box.style.transform='translateX('+(-100*i)+'%)';
+    D.s.forEach(function(x,j){x.inert=j!==i;x.classList.toggle('before',j<i);x.classList.toggle('after',j>i)});D.s[i].scrollTop=0;mark(i)}
+  else{mark(i);if(!quiet)scrollTo({top:D.s[i].getBoundingClientRect().top+scrollY-50,behavior:still.matches?'auto':'smooth'})}
+}
+document.addEventListener('click',function(e){var b=D&&e.target.closest&&e.target.closest('.bar button');if(b)go(D.i+(b===D.fwd?1:-1))});
+document.addEventListener('keydown',function(e){
+  if(!D||e.metaKey||e.ctrlKey||e.altKey)return;
+  var k=e.key,t=k==='ArrowRight'||k==='PageDown'?D.i+1:k==='ArrowLeft'||k==='PageUp'?D.i-1:k==='Home'?0:k==='End'?D.n-1:null;
+  if(t===null||(!D.live&&k.indexOf('Arrow')))return;e.preventDefault();go(t);
+});
+var tx=0,ty=0,wheelAt=0;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+document.addEventListener('touchend',function(e){
+  if(!D||!cur.contains(e.target))return;var t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.6)go(D.i+(dx<0?1:-1));
+},{passive:true});
+addEventListener('wheel',function(e){
+  if(!D||!D.live||e.ctrlKey)return;
+  var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,s=D.s[D.i],now=performance.now();
+  if(Math.abs(d)<18)return;
+  if(d===e.deltaY&&(d>0?s.scrollTop+s.clientHeight<s.scrollHeight-2:s.scrollTop>1))return;
+  if(now-wheelAt<180){wheelAt=now;return}                       /* same flick */
+  wheelAt=now;go(D.i+(d>0?1:-1));
+},{passive:true});
+addEventListener('scroll',function(){
+  if(!D||D.live)return;var y=innerHeight*.45,k=0;D.s.forEach(function(x,j){if(x.getBoundingClientRect().top<=y)k=j});
+  if(scrollY+innerHeight>=root.scrollHeight-3)k=D.n-1;if(k!==D.i)mark(k);
+},{passive:true});
+function redeck(){if(D){layout();go(D.live?D.i:0,true)}}
+if(wide.addEventListener)wide.addEventListener('change',redeck);
 
-    <section class="section wrap" id="projects" aria-labelledby="projects-title">
-      <div class="section-head">
-        <h2 id="projects-title">Projects</h2>
-        <p>Things I've built around sales, go-to-market and security.</p>
-      </div>
-      <ul class="cards">
-        <li>
-          <a class="card" href="projects/vex.html">
-            <div class="card-media">
-              <img src="images/vex-pitch.png" alt="" loading="lazy">
-            </div>
-            <h3>VEX</h3>
-            <p>Turns an actively exploited CVE into a personal pitch for someone on a security team. Try it with an example company.</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="projects/gtm-funnel.html">
-            <div class="card-media">
-              <img src="images/gtm-funnel.png" alt="" loading="lazy">
-            </div>
-            <h3>GTM Funnel</h3>
-            <p>Tracks leads from first touch to closed, with outreach, content, campaigns and partners.</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="projects/gtm-agent-console.html">
-            <div class="card-media">
-              <img src="images/gtm-agent-console.png" alt="" loading="lazy">
-            </div>
-            <h3>GTM Agent Console</h3>
-            <p>Describe what you sell and who buys it, and five steps rank your accounts and draft the emails.</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="projects/relay.html">
-            <div class="card-media">
-              <img src="images/relay.png" alt="" loading="lazy">
-            </div>
-            <h3>Relay</h3>
-            <p>Playbooks that turn a product and ideal customer profile into a prospecting plan and draft outreach.</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="projects/cadence.html">
-            <div class="card-media">
-              <img src="images/cadence.png" alt="" loading="lazy">
-            </div>
-            <h3>Cadence</h3>
-            <p>Rehearse a cold call, then see what you did well and what to fix before dialing a real lead.</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="projects/deal-desk.html">
-            <div class="card-media">
-              <img src="images/deal-desk.png" alt="" loading="lazy">
-            </div>
-            <h3>Deal Desk</h3>
-            <p>Battle cards, live call prompts and follow-up summaries for sales calls.</p>
-          </a>
-        </li>
-        <li>
-          <a class="card" href="projects/stackyard.html">
-            <div class="card-media">
-              <img src="images/stackyard.png" alt="" loading="lazy">
-            </div>
-            <h3>Stackyard</h3>
-            <p>A prototype that shows a startup which AI tools earn their price.</p>
-          </a>
-        </li>
-      </ul>
-    </section>
+/* pictures: project screenshots fall back to the live site, photos to a quiet frame */
+function lost(i){
+  if(i.dataset.live){var u=i.dataset.live;delete i.dataset.live;i.loading='eager';i.src=u;return}
+  var f=i.closest('.ph');if(f){f.classList.add('none');f.dataset.src=i.getAttribute('src')}
+}
+$$('img').forEach(function(i){i.addEventListener('error',function(){lost(i)});if(i.complete&&!i.naturalWidth&&i.currentSrc)lost(i)});
 
-  </main>
-
-  <footer class="field contact" id="contact">
-    <div class="wrap">
-      <h2>If you're hiring SDRs, I would value a chat.</h2>
-      <ul class="listing">
-        <li>
-          <a href="mailto:sakapoor@syr.edu">
-            <span class="entry">Email</span>
-            <span class="leader" aria-hidden="true"></span>
-            <span class="value">sakapoor@syr.edu</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://www.linkedin.com/in/saahilkapoor">
-            <span class="entry">LinkedIn</span>
-            <span class="leader" aria-hidden="true"></span>
-            <span class="value">linkedin.com/in/saahilkapoor</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://github.com/saahilkapoor-gtm">
-            <span class="entry">GitHub</span>
-            <span class="leader" aria-hidden="true"></span>
-            <span class="value">github.com/saahilkapoor-gtm</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </footer>
+/* motion engine: one loop, eased scroll position, everything derived from it */
+var on=false,ys=0,line=0,vh=0,max=0,raf=0,last=0,m=null,ro=null;
+function safely(f){try{f()}catch(e){stopMotion();if(window.console)console.error(e)}}
+function clearStyles(){
+  $$('[data-rise],[data-drift],[data-lit],[data-grow],.frame,.season .track').forEach(function(e){e.style.transform=e.style.opacity=e.style.color=''});
+}
+function stopMotion(){
+  on=false;cancelAnimationFrame(raf);raf=0;root.classList.remove('motion');clearStyles();
+  $$('.live:not(.deck)').forEach(function(e){e.classList.remove('live')});
+  $$('.rounds').forEach(function(e){e.classList.remove('pinned')});
+  $$('.route').forEach(function(e){var d=$('.drawn',e);if(d)d.style.strokeDashoffset=0;var c=$('circle',e);if(c)c.style.display='none'});
+  $$('.diamond').forEach(function(d){var p=$('.d',d);p.style.strokeDashoffset=1-(+d.dataset.legs.split(',').pop());$$('rect',d).forEach(function(r){r.classList.add('hit')})});
+}
+function start(v){
+  if(!on){return measure(v)}
+  $$('.rounds,.season',v).forEach(function(e){e.classList.add('live')});
+  measure(v);
+  if(ro)ro.disconnect();
+  if('ResizeObserver' in window){ro=new ResizeObserver(function(){safely(function(){measure(cur);wake()})});ro.observe(v)}
+}
+function measure(v){
+  clearStyles();
+  vh=innerHeight;var sy=scrollY;max=Math.max(1,root.scrollHeight-vh);
+  var top=function(e){return e.getBoundingClientRect().top+sy};
+  var settle=function(e,span){var a=top(e)-vh,b=Math.min(a+vh*span,max);return {e:e,a:a,b:b,still:a<0||b<=a}};
+  m={h:v.offsetHeight,
+    rise:$$('[data-rise]',v).map(function(e){return settle(e,.3)}),
+    grow:$$('[data-grow]',v).map(function(e){return settle(e,.62)}),
+    lit:$$('[data-lit]',v).map(function(e){return settle(e,.5)}),
+    drift:$$('[data-drift]',v).map(function(e){return {e:e,k:+e.dataset.drift,c:top(e)+e.offsetHeight/2,h:e.closest('.hero')}}),
+    pin:$$('.pinned,.places',v).map(function(e){var g=$('.diamond',e);return {e:e,items:$$('.places .step',v),album:$$('.album .ph',e),legs:g?g.dataset.legs.split(',').map(Number):null,calls:$$('.call',e),mid:$$('.step',e).map(function(s){return top(s)+s.offsetHeight/2}),frame:$('.frame',e),slots:$$('.slot',e),d:$('.diamond .d',e),bases:$$('.diamond rect',e)}}),
+    season:$$('.season.live',v).map(function(e){var li=$$('li',e);return {o:$('.track',e),top:top(e),run:e.offsetHeight-vh,n:li.length-1,li:li[0].offsetWidth,g:li[0].offsetLeft,bar:$('.yard i',e),dot:$('.ball',e),w:$('.track',e).offsetWidth}})
+  };
+  if(!on){m.rise=m.grow=m.lit=m.drift=[]}
+  if($('[data-turn]',v))drawRoute(v,top);else m.route=null;
+}
+/* the route: down one gutter, across the open space between sections, down the other */
+var NS='http://www.w3.org/2000/svg';
+function drawRoute(v,top){
+  var s=$('.route',v),w=v.clientWidth,g=parseFloat(getComputedStyle($('.open,.hero',v)).paddingLeft);
+  if(!s){s=document.createElementNS(NS,'svg');s.setAttribute('class','route');s.setAttribute('aria-hidden','true');
+    s.innerHTML='<path class="under"/><path class="drawn"/><circle r="5"/>';v.insertBefore(s,v.firstChild)}
+  var inset=g<50?12:Math.max(24,g*.5),L=inset,R=w-inset,r=g<50?16:34,x=R,y=0,len=0,seg=[[0,0]],d='M'+x+' 0';
+  var turns=$$('[data-turn]',v).map(top);
+  turns.forEach(function(t,i){
+    var to=x===R?L:R,dir=to>x?1:-1,end=i===turns.length-1;
+    d+='V'+(t-r);len+=t-r-y;seg.push([t-r,len]);
+    d+='a'+r+' '+r+' 0 0 '+(dir>0?0:1)+' '+dir*r+' '+r;len+=Math.PI*r/2;
+    if(end){d+='H'+to;len+=Math.abs(to-x)-r;seg.push([t,len]);y=t}
+    else{d+='H'+(to-dir*r)+'a'+r+' '+r+' 0 0 '+(dir>0?1:0)+' '+dir*r+' '+r;len+=Math.abs(to-x)-2*r+Math.PI*r/2;y=t+r;seg.push([y,len])}
+    x=to;
+  });
+  s.setAttribute('height',m.h);s.style.height=m.h+'px';
+  var p=$('.drawn',s),real;$('.under',s).setAttribute('d',d);p.setAttribute('d',d);
+  real=p.getTotalLength();p.style.strokeDasharray=real;p.style.strokeDashoffset=on?real-line:0;
+  m.route={p:p,seg:seg,len:len,real:real,tip:$('circle',s)};
+  m.route.tip.style.display=on?'':'none';
+}
+function lenAt(y){
+  var s=m.route.seg;
+  for(var i=1;i<s.length;i++){if(y<s[i][0]){
+    var a=s[i-1],b=s[i],turn=i%2===0;            /* odd entries are vertical runs, even ones are turns */
+    return turn?b[1]:a[1]+(y-a[0])/(b[0]-a[0])*(b[1]-a[1])}}
+  return s[s.length-1][1];
+}
+function paint(){
+  var y=ys,i,o,p,q;
+  m.rise.forEach(function(o){p=o.still?1:clamp((y-o.a)/(o.b-o.a),0,1);q=1-Math.pow(1-p,3);o.e.style.transform=q===1?'':'translateY('+((1-q)*72).toFixed(2)+'px)';o.e.style.opacity=q===1?'':(.15+.85*q).toFixed(3)});
+  m.grow.forEach(function(o){p=o.still?1:clamp((y-o.a)/(o.b-o.a),0,1);o.e.style.transform=p===1?'':'scale('+(.55+.45*(1-Math.pow(1-p,2))).toFixed(4)+')'});
+  m.lit.forEach(function(o){p=o.still?1:clamp(((y-o.a)/(o.b-o.a)-.45)/.55,0,1);o.e.style.color='color-mix(in srgb,var(--ink) '+Math.round(p*100)+'%,var(--soft))';o.e.style.transform='translateX('+((1-p)*4).toFixed(2)+'vw)'});
+  m.drift.forEach(function(o){o.e.style.transform=o.h?'translateX('+(clamp(y,0,vh)*o.k).toFixed(2)+'px)':'translateY('+((o.c-y-vh/2)*o.k).toFixed(2)+'px)'});
+  m.pin.forEach(function(o){
+    var c=y+vh*.55,n=o.mid.length,t=0;
+    for(i=0;i<n-1;i++)t+=clamp((c-o.mid[i])/(o.mid[i+1]-o.mid[i]),0,1);
+    var k=Math.round(t);
+    if(o.frame){q=.62+.38*t/(n-1);o.frame.style.transform='scale('+q.toFixed(4)+')';o.frame.style.setProperty('--k',q.toFixed(3));o.slots.forEach(function(s,j){s.classList.toggle('on',j===k)})}
+    if(o.album.length){o.items.forEach(function(s,j){s.classList.toggle('now',j===k)});var a=0;o.album.forEach(function(f,j){if(k>=+f.dataset.from)a=j});o.album.forEach(function(f,j){f.classList.toggle('on',j===a)})}
+    if(o.calls.length)o.calls.forEach(function(s,j){s.classList.toggle('on',j===k)});
+    if(o.d){i=Math.min(n-2,Math.floor(t));q=on?o.legs[i]+(o.legs[i+1]-o.legs[i])*(t-i):o.legs[n-1];
+      o.d.style.strokeDashoffset=(1-q).toFixed(4);o.bases.forEach(function(b,j){b.classList.toggle('hit',q*4>=j-.03)})}
+  });
+  m.season.forEach(function(o){
+    p=clamp((y-o.top)/o.run*1.12-.06,0,1)*o.n;i=Math.min(o.n-1,Math.floor(p));q=p-i;q=clamp((q-.2)/.6,0,1);
+    var x=(i+q*q*(3-2*q))*o.li,arc=Math.sin(q*Math.PI);   /* the ball is thrown to the next stop */                  /* each stop dwells, then the field slides on */
+    o.o.style.transform='translateX('+(-x).toFixed(2)+'px)';
+    o.bar.style.transform='scaleX('+((o.g+x)/o.w).toFixed(5)+')';o.dot.style.transform='translate('+(o.g+x+arc*vh*.12).toFixed(2)+'px,'+(-arc*vh*.2).toFixed(2)+'px) rotate('+(q*360-arc*18).toFixed(1)+'deg)'});
+  if(on&&m.route){var f=m.route;f.p.style.strokeDashoffset=Math.max(0,f.real-line);var pt=f.p.getPointAtLength(Math.min(line,f.real));f.tip.setAttribute('cx',pt.x);f.tip.setAttribute('cy',pt.y)}
+}
+function goal(){return !m.route?0:ys>=max-2?m.route.real:lenAt(ys+vh*(.5+.3*ys/max))}
+function frame(t){
+  raf=0;if(!on||!m)return;
+  var dt=Math.min(.05,(t-last)/1000||.016);last=t;
+  var y=clamp(scrollY,0,max),g;
+  ys+=(y-ys)*(1-Math.exp(-dt*11));if(Math.abs(y-ys)<.4)ys=y;
+  g=goal();line+=(g-line)*(1-Math.exp(-dt*5));if(Math.abs(g-line)<.6)line=g;
+  try{paint()}catch(e){stopMotion();return}
+  if(ys!==y||line!==g)raf=requestAnimationFrame(frame);
+}
+var dog=0;
+function wake(){if(!on||raf)return;last=performance.now();raf=requestAnimationFrame(frame)||-1;
+  /* if frames never arrive, drop the motion and show everything */
+  var mine=raf;clearTimeout(dog);dog=setTimeout(function(){if(on&&raf===mine&&!document.hidden)stopMotion()},900)}
+function jump(){ys=clamp(scrollY,0,max);line=on?(ys<4?0:goal()):0;paint();wake()}
+addEventListener('scroll',function(){
+  if(cur)spots[cur.id]=scrollY;
+  if(on)wake();else if(m){ys=scrollY;try{paint()}catch(e){}}
+},{passive:true});
+addEventListener('resize',function(){placePuck();if(cur)safely(function(){measure(cur);jump()})});
+function mode(){
+  if(still.matches){stopMotion()}else{on=true;root.classList.add('motion');$$('.rounds').forEach(function(e){e.classList.add('pinned')})}
+  if(cur)safely(function(){start(cur);jump()});
+}
+if(still.addEventListener)still.addEventListener('change',mode);
+addEventListener('beforeprint',stopMotion);
+mode();show();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){placePuck();safely(function(){measure(cur);wake()})});
+})();
+</script>
 </body>
 </html>
