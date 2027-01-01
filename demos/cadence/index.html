@@ -228,7 +228,7 @@ dialog p{margin:10px 0 24px;color:var(--soft)}
 'use strict';
 /* ---------- 1. Content ---------- */
 
-const HONEST='This is a browser demo. Scores come from simple word rules. When AI is on, an AI model run on Cloudflare receives your setup and lines to voice the prospect and give a second opinion. Use made-up details, not real customer data. Your setup and attempts are saved in this browser.';
+const HONEST='This is a browser demo. Scores come from simple word rules. When AI is on, or you ask for AI feedback, an AI model run on Cloudflare receives your setup and lines to voice the prospect and give a second opinion. Use made-up details, not real customer data. Your setup and attempts are saved in this browser.';
 const DEFAULT_OBJECTIONS=['We already have something for this.',"We don't have the budget for it.",'Just send me an email.',"Now isn't a good time.","I'm not interested."];
 
 // Invented companies with invented results.
@@ -593,9 +593,11 @@ function ask(title,body,yes){
 
 const AI_URL='https://demos-ai.saahilkapoor.workers.dev/';
 const DISCLOSE='Sends your setup and lines to an AI model run on Cloudflare. Use made-up details.';
-const aiOn=who=>(who||S.current)==='own'?S.aiOwn===true:S.aiSample!==false;
-const aiNote=()=>aiOn()?'AI words the replies. '+DISCLOSE:'Replies follow a fixed script. Turn on AI prospect for natural replies. It '+DISCLOSE.charAt(0).toLowerCase()+DISCLOSE.slice(1);
-function setAI(v){if(S.current==='own')S.aiOwn=v;else S.aiSample=v;save()}
+// AI starts on only for untouched made-up samples. A visitor's own or edited setup needs their yes.
+const theirs=who=>{if(who==='own')return true;const e=S.edits[who],o=SAMPLES[who];return!!e&&['company','sell','role','industry','pain','proof','objections'].some(k=>JSON.stringify(e[k]||'')!==JSON.stringify(o[k]||''))};
+const aiOn=who=>theirs(who||S.current)?S.aiOwn===true:S.aiSample!==false;
+const aiNote=()=>aiOn()?'AI is on: your setup and the lines you type are sent to an AI model run on Cloudflare to word the replies, and again for a second opinion when the call ends. Use made-up details.':'AI is off: nothing you type here is sent. Tick AI prospect for natural replies. That sends your setup and lines to an AI model run on Cloudflare.';
+function setAI(v){if(!v)S.aiSample=S.aiOwn=false;else{S.aiSample=true;if(theirs(S.current))S.aiOwn=true}save()}
 const str=(v,n=500)=>typeof v==='string'?v.trim().slice(0,n):'';
 const strs=v=>(Array.isArray(v)?v:[]).map(x=>str(x,300)).filter(Boolean).slice(0,4);
 async function askAI(task,data){
@@ -633,7 +635,7 @@ function aiInner(a){
   if(r)return`${tag}${call&&r.score!=null?`<p>The AI would give this <strong>${r.score} of 100</strong>. The score at the top comes from fixed rules, so the two can differ.</p>`:''}
    ${r.did_well.length?`<h3>What worked</h3><ul>${r.did_well.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${r.fix.length?`<h3>What to change</h3><ul>${r.fix.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    ${r.try?`<h3>Try saying</h3>${r.said?`<p class="soft">Instead of “${esc(r.said)}”</p>`:''}<p class="said">${esc(r.try)}</p>`:''}<p class="small soft">Written by AI. It can get things wrong.</p>`;
-  return`${tag}<p class="soft">${st?esc(st):DISCLOSE}</p><p><button type="button" class="btn alt" data-act="aifb" data-id="${a.id}">${st?'Try again':'Get AI feedback'}</button></p>`;
+  return`${tag}${st?`<p class="soft">${esc(st)}</p>`:''}<p class="soft">${DISCLOSE}</p><p><button type="button" class="btn alt" data-act="aifb" data-id="${a.id}">${st?'Try again':'Get AI feedback'}</button></p>`;
 }
 function paintAI(a){const e=$('#aifb');if(e&&e.dataset.id===a.id)e.innerHTML=aiInner(a)}
 async function aiFeedback(a){
@@ -701,7 +703,7 @@ function setup(id){
     <fieldset><legend>Your company</legend>${f('company')}${f('sell')}</fieldset>
     <fieldset><legend>Who you call</legend><div class="two">${f('role')}${f('industry')}</div>${f('pain')}${f('proof')}</fieldset>
     <fieldset><legend>Objections your team hears</legend><p class="soft" style="margin:-10px 0 18px">${src?'Edit, remove or add your own.':'These are common ones. Replace them with what your prospects really say.'}</p><div id="objs"></div><p class="err" id="e-objections" hidden></p><button type="button" class="link" data-act="add-obj">Add an objection</button></fieldset>
-    <div class="acts"><button class="btn">Save and practice</button>${src?`<button type="button" class="link" data-act="reset">${sample?'Reset sample':'Reset setup'}</button>`:''}</div></form>
+    <p class="small soft">Typing here sends nothing. ${S.aiOwn===true?'You turned AI on, so calls':'AI stays off for your own or changed details until you tick AI prospect in a call or press Get AI feedback. Either one'} send${S.aiOwn===true?'':'s'} them to an AI model run on Cloudflare. Use made-up details.</p><div class="acts"><button class="btn">Save and practice</button>${src?`<button type="button" class="link" data-act="reset">${sample?'Reset sample':'Reset setup'}</button>`:''}</div></form>
    <section class="preview" aria-label="Preview"><h2>How your call will sound</h2><dl id="preview"></dl></section></div>`;
   drawObjs();preview();
 }
@@ -734,7 +736,7 @@ function drill(p,kind,i){
   app.innerHTML=`${crumb()}<div class="${o?'split':'drill'}"><div><h1 tabindex="-1">${o?'Handle an objection':'Rehearse your opener'}</h1>
    <div class="scene"><p class="soft">${esc(p.person)}, ${esc(p.role)}${o?'':' picks up'}</p><p class="said big">${o?esc(o):`Hello, this is ${esc(p.first)}.`}</p></div>
    <form class="line" id="drill" data-kind="${kind}" data-i="${i||0}"><label for="line">${o?'Your answer':'Your opener'}</label><textarea id="line" rows="4" maxlength="900" placeholder="${o?'Type what you would say back':'Type what you would say'}" aria-describedby="line-err"></textarea><p class="err" id="line-err" role="alert" hidden></p>
-   <div class="under"><button class="btn">Get feedback</button><button type="button" class="link" data-act="example" aria-expanded="false">Show an example</button>${micButton()}</div>${micNote}
+   <div class="under"><button class="btn">Get feedback</button><button type="button" class="link" data-act="example" aria-expanded="false">Show an example</button>${micButton()}</div><p class="small soft">Get feedback scores your line in this browser. Nothing is sent unless you then press Get AI feedback.</p>${micNote}
    <div class="example" id="example" hidden><p class="said">${esc(example)}</p><button type="button" class="link small" data-act="use-example" data-line="${esc(example)}">Put it in the box to edit</button></div></form></div>
    ${o?`<section aria-label="Your objections"><h2 style="margin-bottom:16px">Your objections</h2><div class="pick" id="pick">${p.objections.map((x,j)=>`<a href="#/objections/${j}" ${j===i?'aria-current="true"':''}><span>${esc(x)}</span><span class="small">${best(x)}</span></a>`).join('')}</div></section>`:''}</div>
    <section id="result" style="margin-top:56px" aria-live="polite"></section>`;
