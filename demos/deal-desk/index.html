@@ -340,7 +340,11 @@ const go=u=>location.hash===u?render(true):location.hash=u;
 /* ---------- AI (a small Cloudflare Worker; every answer has a rule-based fallback) ---------- */
 const AI_URL='https://demos-ai.saahilkapoor.workers.dev/';
 const DISCLOSE='Sends your setup, call notes and the prospect’s name, role and company to an AI model run on Cloudflare. Use made-up details, not real customer data.';
-const aiOn=()=>DB.mode==='sample'?DB.aiSample!==false:DB.aiOwn===true;
+// AI starts on only for the untouched made-up sample. Anything a visitor entered or changed needs their yes.
+const madeUp=c=>{if(DB.mode!=='sample'||!W()||!W().ws.seed)return false;if(!c)return true;const p=get('prospects',c.pid);return!!(p&&p.seed&&!c.card.edited)};
+const aiOn=(c=live())=>madeUp(c)?DB.aiSample!==false:DB.aiOwn===true;
+const SENT='your setup, call notes and the prospect’s name, role and company';
+const formNote=()=>h`<p class="small soft" style="margin-top:18px">Typing here sends nothing. ${DB.aiOwn===true?'You turned AI on, so during and after calls':'AI stays off for anything you enter or change until you turn it on in a call. If you do,'} your company details, pains, proof points, call notes and the prospect’s name, role and company are sent to an AI model run on Cloudflare. Use made-up details.</p>`;
 const str=(v,n=600)=>typeof v==='string'?v.trim().slice(0,n):'';
 const strs=(v,n=6)=>(Array.isArray(v)?v:[]).map(x=>str(x,300)).filter(Boolean).slice(0,n);
 async function askAI(task,data,list){
@@ -379,6 +383,7 @@ async function coachLine(c,l){
 function paintAI(){
   const c=live(),e=$('#aibox');if(!c||!e)return;
   const first_=first(get('prospects',c.pid)),l=[...c.lines].reverse().find(x=>x.w==='them');
+  $('#sendnote').textContent=aiOn(c)?'AI is on: when you add a note or end the call, '+SENT+' are sent to an AI model run on Cloudflare.':'AI is off: nothing you type here is sent.';
   const tag=(t,btn)=>h`<p class="tag"><span>${t}</span>${btn||''}</p>`,off=h`<button type="button" class="link" data-act="ai-toggle">Turn off</button>`;
   let v;
   if(!aiOn())v=h`${tag('AI suggestions are off')}<p class="soft">${DISCLOSE}</p><p><button type="button" class="btn" data-act="ai-toggle">Turn on AI suggestions</button></p>`;
@@ -398,7 +403,7 @@ async function aiSummary(c){
     const a={summary:str(r.summary,900),next_steps:strs(r.next_steps),missed:strs(r.missed),email:str(r.email,2000)};
     if(!a.summary)throw new Error('empty');
     delete sumState[k];
-    if(c.summary!==s){if(c.status==='done'&&aiOn())aiSummary(c);return}
+    if(c.summary!==s){if(c.status==='done'&&aiOn(c))aiSummary(c);return}
     s.ai=a;save();
   }catch(e){sumState[k]=why(e)}
   paintSum(c);
@@ -410,6 +415,7 @@ function paintSum(c){
   if(st==='wait')v=h`${tag}<p class="soft">Writing it from your notes…</p>`;
   else if(a)v=h`${tag}<p>${a.summary}</p>${a.next_steps.length?h`<h3>Next steps</h3>${items(a.next_steps)}`:''}${a.missed.length?h`<h3>What you didn’t find out</h3>${items(a.missed)}`:''}${a.email?h`<h3>Follow-up email</h3><pre>${a.email}</pre><div class="btns noprint"><button type="button" class="btn" data-act="ai-use" data-id="${c.id}">Use as my draft</button><button type="button" class="link" data-act="ai-sum" data-id="${c.id}">Write again</button></div>`:''}<p class="small soft">Written by AI from your notes. It can get things wrong or add things you didn’t say, so read it before you use it.</p>`;
   else v=h`${tag}<p class="soft">${st||DISCLOSE}</p><p class="noprint"><button type="button" class="btn" data-act="ai-sum" data-id="${c.id}">${st?'Try again':'Write it with AI'}</button></p>`;
+  if(st==='wait'||a||st)v=h`${v}<p class="small soft noprint">${a?'Write again':st==='wait'?'This':'Trying again'} sends ${SENT} to an AI model run on Cloudflare.</p>`;
   e.innerHTML=v.s;
 }
 
@@ -632,7 +638,7 @@ function setup(n){
   return h`${head(on?'Set up for your company':'Company setup',on?'Four short steps. Everything can be changed later, and it saves as you type.':'Changes save as you type. Rebuild a battle card to pick them up.')}
   <nav class="steps" aria-label="Setup steps">${STEPS.map((s,i)=>h`<a href="#/setup/${i+1}" ${i+1===n?new Safe('aria-current="step"'):''}>${s}</a>`)}</nav>
   <form class="form" data-form="setup" data-step="${n}" novalidate>${F[n]()}
-  <div class="btns formend">${on?h`<button class="btn main">${n<4?'Continue':'Finish and add prospects'}</button>${n>1?h`<a class="btn" href="#/setup/${n-1}">Back</a>`:''}`:h`<button class="btn main">Done</button>`}</div></form>
+  ${formNote()}<div class="btns formend">${on?h`<button class="btn main">${n<4?'Continue':'Finish and add prospects'}</button>${n>1?h`<a class="btn" href="#/setup/${n-1}">Back</a>`:''}`:h`<button class="btn main">Done</button>`}</div></form>
   ${W().setupDone||DB.mode==='sample'?h`<section class="danger form"><h2>${DB.mode==='sample'?'Start the sample again':'Start over'}</h2><p class="soft" style="margin:6px 0 16px">${DB.mode==='sample'?'Puts the sample data back the way it was.':'Deletes your company setup, prospects, battle cards and calls from this browser.'}</p><button class="btn" data-act="ask-reset">${DB.mode==='sample'?'Reset sample data':'Delete everything'}</button></section>`:''}`;
 }
 
@@ -652,11 +658,11 @@ function prospects(){
 function prospectForm(p){
   p=p||{};return h`${head(p.id?'Edit '+p.name:'Add a prospect',p.id?'':'Only the name is required. Anything you leave out becomes a question to ask on the call.')}
   <form class="form" data-form="prospect" data-id="${p.id||''}" novalidate>${field('name','Name',p.name,{req:1})}<div class="pair">${field('role','Role',p.role)}${field('company','Company',p.company)}</div>${field('industry','Industry',p.industry)}${field('notes','Notes',p.notes,{area:1,rows:4,hint:'What you already know. Words here decide which of your pains come first on the card.'})}
-  <div class="btns formend"><button class="btn main">Save prospect</button><a class="btn" href="${p.id?'#/prospects/'+p.id:'#/prospects'}">Cancel</a></div></form>
+  ${formNote()}<div class="btns formend"><button class="btn main">Save prospect</button><a class="btn" href="${p.id?'#/prospects/'+p.id:'#/prospects'}">Cancel</a></div></form>
   ${p.id?h`<section class="danger form"><h2>Delete ${p.name}</h2><p class="soft" style="margin:6px 0 16px">Also deletes their battle cards and past calls.</p><button class="btn" data-act="ask-del-p" data-id="${p.id}">Delete prospect</button></section>`:''}`;
 }
 const importer=()=>h`${head('Paste prospects','Copy rows from a spreadsheet or a CSV file. The columns are name, role, company, industry and notes. A header row lets you use any order.')}
-  <form data-form="import"><div class="field form"><label>Rows<textarea name="csv" id="csv" rows="8" spellcheck="false" placeholder="name, role, company, industry, notes"></textarea></label></div><div id="preview"></div></form>`;
+  <form data-form="import"><div class="field form"><label>Rows<textarea name="csv" id="csv" rows="8" spellcheck="false" placeholder="name, role, company, industry, notes"></textarea></label></div>${formNote()}<div id="preview"></div></form>`;
 function paintPreview(){
   const s=$('#csv').value;if(!s.trim()){$('#preview').innerHTML='';return}
   const{list,ignored}=readProspects(s),ok=list.filter(x=>!x.skip),bad=list.length-ok.length;
@@ -695,7 +701,7 @@ function card(id,mode){
       sec('Open with',h`<textarea name="opener" aria-label="Open with" rows="3">${c.opener}</textarea>`),
       sec('Ask',h`<textarea name="questions" aria-label="Questions" rows="6">${c.questions.map(q=>q.q).join('\n')}</textarea>`,'One question per line'),
       sec('Pains you solve',rowsHTML('pains',c.pains)),sec('Proof points',rowsHTML('proofs',c.proofs)),sec('If they say',rowsHTML('objections',c.objections)),sec('Competitors',rowsHTML('competitors',c.competitors)),
-      sec('Close with',h`<textarea name="close" aria-label="Close with" rows="2">${c.close}</textarea>`)]}<div class="btns formend"><button class="btn main">Done</button></div></form>`;
+      sec('Close with',h`<textarea name="close" aria-label="Close with" rows="2">${c.close}</textarea>`)]}${formNote()}<div class="btns formend"><button class="btn main">Done</button></div></form>`;
   const stale=Math.max(w.updated||0,p.updated||0)>c.built;
   return h`${head(title,[p.role&&p.company?roleAt(p):p.role||p.company,k.when?when(k.when):''].filter(Boolean).join('. '),h`<button class="btn main" data-act="start" data-id="${k.id}">Start call</button><a class="btn" href="#/cards/${k.id}/edit">Edit</a><button class="btn" data-act="copy-card" data-id="${k.id}">Copy</button><button class="btn" data-act="print">Print</button>`)}
   ${stale?h`<div class="note noprint"><span>Your setup or this prospect changed after the card was built.</span><button class="link" data-act="ask-rebuild" data-id="${k.id}">Rebuild card</button></div>`:''}
@@ -724,7 +730,7 @@ function liveCall(c){
   return h`<div class="callhead"><div><h1 tabindex="-1">${p.name}</h1><p class="lede">${TYPES[c.type].label} call${p.company?', '+p.company:''}</p></div><div class="btns"><span class="clock" id="clock" aria-label="Call length"></span><button class="btn" data-act="end" data-id="${c.id}">End call</button></div></div>
   <div class="call"><div><div class="stage"><div class="cue" id="cue" aria-live="polite"></div>
     <form class="composer" data-form="note"><div class="bar"><div class="seg" role="radiogroup" aria-label="Who said it">${[['them',first(p)],['me','Me']].map(([v,t])=>h`<label><input type="radio" name="w" value="${v}" ${(c.draftW||'them')===v?'checked':''}><span>${t}</span></label>`)}</div>${DB.mode==='sample'&&SAMPLE_LINES[c.step||0]?h`<button type="button" class="link" id="play" data-act="play" style="padding:4px 0">Add a sample line</button>`:''}</div>
-    <div id="about"></div><div style="display:flex;gap:10px;align-items:flex-end;"><textarea name="t" id="note" rows="1" maxlength="600" enterkeyhint="done" aria-label="Note" placeholder="Type what you hear">${c.draft||''}</textarea><button class="btn main" id="addnote">Add</button></div></form></div>
+    <p class="small soft" id="sendnote" style="margin:8px 0"></p><div id="about"></div><div style="display:flex;gap:10px;align-items:flex-end;"><textarea name="t" id="note" rows="1" maxlength="600" enterkeyhint="done" aria-label="Note" placeholder="Type what you hear">${c.draft||''}</textarea><button class="btn main" id="addnote">Add</button></div></form></div>
     <div class="ai" id="aibox" aria-live="polite"></div>
     <ol class="log" id="log" aria-label="Notes, newest first"></ol></div>
   <aside class="side"><details open><summary>To ask</summary><div class="in" id="ask"></div></details>
@@ -798,7 +804,7 @@ function render(focus){
   st.hidden=!(ready()&&(smp||L&&!on));
   st.innerHTML=h`<div class="wrap">${L&&!on?h`<span>Call in progress with ${get('prospects',L.pid).name}. <a href="#/calls/${L.id}">Return to call</a></span>`:h`<span>Sample data. Every company and person here is made up.</span>`}${smp?h`<button class="link" style="padding:2px 0;font-size:14px" data-act="own">${DB.own&&DB.own.setupDone?'Back to '+(DB.own.ws.company||'your company'):'Set up for your company'}</button>`:''}</div>`.s;
   $$('textarea').forEach(grow);paintTry();paintSell();paintCall();tick();
-  const done=a==='calls'&&b&&!c&&ready()&&get('calls',b);if(done&&done.status==='done'&&done.lines.length){paintSum(done);if(aiOn()&&Date.now()-done.started-(done.secs||0)*1000<60000&&!done.summary.ai&&!sumState[DB.mode+done.id])aiSummary(done)}
+  const done=a==='calls'&&b&&!c&&ready()&&get('calls',b);if(done&&done.status==='done'&&done.lines.length){paintSum(done);if(aiOn(done)&&Date.now()-done.started-(done.secs||0)*1000<60000&&!done.summary.ai&&!sumState[DB.mode+done.id])aiSummary(done)}
   const t=$('h1');document.title=(t&&ready()?t.textContent+' | ':'')+'Deal Desk';
   if(focus){scrollTo(0,0);if(on&&matchMedia('(min-width:821px)').matches)$('#note').focus();else if(t)t.focus({preventScroll:true})}
 }
@@ -841,7 +847,7 @@ const ACT={
     const k=get('cards',d.id),c={id:nid(),pid:k.pid,cardId:k.id,type:k.type,status:'live',started:Date.now(),lines:[],draft:'',draftW:'them',step:0,card:JSON.parse(JSON.stringify(k.card))};
     k.used=true;W().calls.push(c);fresh();save();go('#/calls/'+c.id)},
   goto(d){shut();go(d.u)},
-  'ai-toggle'(){if(DB.mode==='sample')DB.aiSample=!aiOn();else DB.aiOwn=!aiOn();coachN++;coach={};save();paintAI()},
+  'ai-toggle'(){const c=live();if(aiOn(c))DB.aiSample=DB.aiOwn=false;else{DB.aiSample=true;if(!madeUp(c))DB.aiOwn=true}coachN++;coach={};save();paintAI()},
   'ai-coach'(){const c=live(),l=c&&[...c.lines].reverse().find(x=>x.w==='them');if(l)coachLine(c,l)},
   'ai-sum':d=>aiSummary(get('calls',d.id)),
   'ai-use'(d){const s=get('calls',d.id).summary;if(s.edited&&s.email.body!==s.ai.email)ask('Replace your draft?','You edited this email. The AI draft will replace your text.','Replace draft','ai-use-go',{id:d.id});else ACT['ai-use-go'](d)},
@@ -868,7 +874,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
 const data=f=>Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,String(v).trim()]));
 function autosave(f){
   const n=f.dataset.form,v=data(f);
-  if(n==='setup'){const w=W().ws,s=f.dataset.step,was=JSON.stringify(w);if(s==='1')Object.assign(w,v);if(s==='2'){w.pains=readRows(f,'pains');w.proofs=readRows(f,'proofs')}if(s==='3')w.objections=readRows(f,'objections');if(s==='4')w.competitors=readRows(f,'competitors');if(JSON.stringify(w)!==was)w.updated=Date.now()}
+  if(n==='setup'){const w=W().ws,s=f.dataset.step,was=JSON.stringify(w);if(s==='1')Object.assign(w,v);if(s==='2'){w.pains=readRows(f,'pains');w.proofs=readRows(f,'proofs')}if(s==='3')w.objections=readRows(f,'objections');if(s==='4')w.competitors=readRows(f,'competitors');if(JSON.stringify(w)!==was){w.updated=Date.now();w.seed=false}}
   else if(n==='card'){const c=get('cards',f.dataset.id).card,old=c.questions,op=c.pains,rv=c.competitors;Object.assign(c,{goals:lines(v.goals),opener:v.opener,close:v.close,questions:lines(v.questions).map(q=>old.find(o=>o.q===q)||{q}),pains:readRows(f,'pains').map(x=>({...x,why:(op.find(o=>o.pain===x.pain)||{}).why||''})),proofs:readRows(f,'proofs'),objections:readRows(f,'objections'),competitors:readRows(f,'competitors').map(x=>({...x,why:(rv.find(o=>o.name===x.name)||{}).why||''})),edited:true})}
   else if(n==='summary'){const s=get('calls',f.dataset.id).summary,o=s.steps;Object.assign(s,{overview:v.overview,heard:lines(v.heard).map(l=>{const m=l.match(/^([^:]{1,120}): (.+)$/);return m?{label:m[1],text:m[2]}:{label:'Note',text:l}}),steps:lines(v.steps).map(t=>o.find(x=>x.t===t)||{t,done:false}),gaps:lines(v.gaps),edited:true})}
   else if(n==='email'){const s=get('calls',f.dataset.id).summary;s.email={subject:v.subject,body:f.elements.body.value};s.edited=true}
@@ -888,7 +894,7 @@ const FORM={
     if(!ready()){go('#/setup/1');toast('Add your company and what you sell first.');return}
     w.setupDone=true;save();go(w.prospects.length?'#/prospects':'#/prospects/new')},
   prospect(f){if(invalid(f,{name:'Enter a name.'}))return;const v=data(f),id=f.dataset.id;let p=id&&get('prospects',id);
-    if(p)Object.assign(p,v,{updated:Date.now()});else{p={id:nid(),...v,updated:Date.now()};W().prospects.push(p)}save();go('#/prospects/'+p.id);toast('Prospect saved')},
+    if(p)Object.assign(p,v,{updated:Date.now(),seed:false});else{p={id:nid(),...v,updated:Date.now()};W().prospects.push(p)}save();go('#/prospects/'+p.id);toast('Prospect saved')},
   import(f){const l=readProspects($('#csv').value).list.filter(x=>!x.skip);if(!l.length)return;l.forEach(({skip,...x})=>W().prospects.push({id:nid(),...x,updated:Date.now()}));save();go('#/prospects');toast(plural(l.length,'prospect')+' added')},
   prepare(f){const v=data(f),p=get('prospects',f.dataset.id),t=v.when?new Date(v.when).getTime():null,k={id:nid(),pid:p.id,type:v.type,lead:v.lead||'',when:t||null,used:false,card:build(p,v.type,v.lead)};W().cards.push(k);save();go('#/cards/'+k.id)},
   card(f){autosave(f);go('#/cards/'+f.dataset.id)},
@@ -919,12 +925,12 @@ function makeSample(){
   Object.assign(w.ws,{company:'Lanternshift',seller:'Robin Vale',sells:'a shared handoff log for teams that work in shifts',buyers:'operations leads at plants and warehouses',
     pains:[{pain:'handoff notes getting lost between shifts',help:'keeping one running log that every shift writes to'},{pain:'tasks being forgotten when a shift ends',help:'carrying open tasks over until someone closes them'},{pain:'supervisors spending the morning piecing together what happened overnight',help:'putting the night’s changes on one page'}],
     proofs:['Corvane Foods went from nine lost handoff notes a week to two in their first month','Setup takes one shift, with no new hardware','Runs in a browser on any shared computer'],
-    competitors:[{name:'Quillmarsh',them:'Bigger product with rota planning built in',us:'Quicker to learn, and priced per site instead of per person'}],updated:at(-6,9)});
+    seed:true,competitors:[{name:'Quillmarsh',them:'Bigger product with rota planning built in',us:'Quicker to learn, and priced per site instead of per person'}],updated:at(-6,9)});
   w.prospects=[
     {name:'Marisol Quennevick',role:'Head of Operations',company:'Pellgrove Cold Storage',industry:'Cold storage',notes:'Runs two warehouses with three shifts each. Prefers short calls. Asked how open tasks move from one shift to the next.'},
     {name:'Dev Astrander',role:'Fulfillment Manager',company:'Bramblewick Parcel',industry:'Parcel delivery',notes:'Team changed tools recently and did not enjoy it. Has looked at Quillmarsh.'},
     {name:'Ingrid Thornquay',role:'Director of Plant Systems',company:'Ollerby Tinworks',industry:'Metal packaging',notes:'Said supervisors lose most of the morning catching up on the overnight shift.'},
-    {name:'Tobias Fennimore',role:'',company:'Harrowgate Bottling',industry:'',notes:''}].map(p=>({id:w.seq++,...p,updated:at(-6,9)}));
+    {name:'Tobias Fennimore',role:'',company:'Harrowgate Bottling',industry:'',notes:''}].map(p=>({id:w.seq++,...p,seed:true,updated:at(-6,9)}));
   const mk=(p,type,used,t)=>{const k={id:w.seq++,pid:p.id,type,lead:'',when:t,used,card:build(p,type,'')};w.cards.push(k);return k};
   const old=DB.mode;DB.mode='sample';
   const k=mk(w.prospects[0],'discovery',true,at(-2,11));
