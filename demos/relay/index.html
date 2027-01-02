@@ -229,7 +229,7 @@ dialog h2{margin-bottom:8px}dialog .actions{margin-top:24px;justify-content:flex
     <div class="who" id="who"></div>
   </div>
   <main id="main" tabindex="-1"></main>
-  <div class="note" role="contentinfo"><div>Relay is a browser demo by Saahil Kapoor. Everything it writes comes from templates and fixed rules, not an AI model. Nothing is sent, no outside app is connected, and your data stays in this browser. <a href="https://github.com/saahilkapoor-gtm/relay-gtm" target="_blank" rel="noopener">Code on GitHub</a></div></div>
+  <div class="note" role="contentinfo"><div>Relay is a browser demo by Saahil Kapoor. Drafts come from templates and fixed rules. Your data stays in this browser unless you ask for an optional AI rewrite, which sends that one message to an AI model. No outreach is sent and no outside app is connected. <a href="https://github.com/saahilkapoor-gtm/relay-gtm" target="_blank" rel="noopener">Code on GitHub</a></div></div>
 </div>
 <dialog id="dlg" aria-labelledby="dt"></dialog>
 <div id="toast" role="status"></div>
@@ -757,7 +757,7 @@ function blockMD(b, run) {
     case 'review': return reviewBlocks(run).map(x => blockMD(x, run)).join('\n\n');
   } return '';
 }
-const runMD = r => `# ${r.name}\n\n${pb(r.pb).name}, ${new Date(r.at).toLocaleDateString('en-US')}. Written from templates and fixed rules, not by an AI model.\n\n` + r.sections.map((s, k) => `## ${k + 1}. ${s.title}\n\n${s.blocks.map(b => blockMD(b, r)).join('\n\n')}`).join('\n\n') + '\n';
+const runMD = r => `# ${r.name}\n\n${pb(r.pb).name}, ${new Date(r.at).toLocaleDateString('en-US')}. Drafted from templates and fixed rules. Messages may include AI rewrites you accepted.\n\n` + r.sections.map((s, k) => `## ${k + 1}. ${s.title}\n\n${s.blocks.map(b => blockMD(b, r)).join('\n\n')}`).join('\n\n') + '\n';
 const runCSV = r => toCSV([['Company','Contact','Job title','Email','Sender','Touch','Date','Channel','Subject','Message','Reviewed','Open flags'], ...r.drafts.flatMap(d => { const n = sharedFlags(r, [d]).length + hard(flagsFor(r, d)).length; return d.touches.map((t, k) => [d.company, d.contact, d.title, d.email, d.sender, k + 1, t.date, CH[t.ch], t.subject, t.body, d.ok ? 'Yes' : 'No', n]); })]);
 
 /* ==================== Sample data: every company and person is made up ==================== */
@@ -804,6 +804,7 @@ let toastT;
 function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 4000); }
 const dlg = $('#dlg');
 function ask(title, text, body) { dlg.innerHTML = `<h2 id="dt">${title}</h2><p class="mid">${text}</p>${body}`; if (!dlg.open) dlg.showModal(); }
+const confirmBoxAI = v => ask('Send this message to an AI?', 'The subject and message text, including any names in it, go to an AI model hosted on Cloudflare through this demo\'s server. Nothing else is sent, and your message changes only if you accept the suggestion.', `<div class="actions"><button type="button" class="btn" data-a="close">Cancel</button><button type="button" class="btn pri" data-a="aiok" data-v="${esc(v)}">Send and suggest</button></div>`);
 const confirmBox = (title, text, action, value, label) => ask(title, text, `<div class="actions"><button type="button" class="btn" data-a="close">Cancel</button><button type="button" class="btn danger" data-a="${action}" data-v="${esc(value)}">${label}</button></div>`);
 const top_ = (title, text, right = '') => `<div class="top"><div><h1 tabindex="-1">${title}</h1>${text ? `<p>${text}</p>` : ''}</div>${right ? `<div class="row">${right}</div>` : ''}</div>`;
 const empty = (title, text, btn) => `<div class="empty"><h3>${title}</h3><p>${text}</p>${btn}</div>`;
@@ -925,13 +926,36 @@ function checkPage(id) {
     ${per.map(({d, f}) => `<section><div class="sec"><h2>${esc(d.company || 'Blank draft')}</h2><span class="sm mid" style="white-space:nowrap">${hard(f).length ? `${hard(f).length} to fix` : 'Nothing to fix here'}</span></div>${f.length ? list(f) : ''}</section>`).join('')}</div>
     ${Object.keys(r.checked || {}).length ? `<p style="margin-top:40px"><button type="button" class="link quiet" data-a="unok" data-v="${esc(id)}">Bring back what you marked as checked</button></p>` : ''}`;
 }
+/* AI rewrite: optional, asked for once per visit, never applied without a click. */
+const AI_URL = 'https://demos-ai.saahilkapoor.workers.dev/rewrite';
+const nums = t => (t.match(/\d[\d,.]*/g) || []).map(x => x.replace(/[.,]$/, ''));
+const blanks = t => (t.match(BLANKS) || []).sort().join('|');
+function aiBox(v) {
+  const x = ui.ai; if (!x || x.v !== v || x.busy) return '';
+  if (x.err) return `<p class="sm mid" role="status">${esc(x.err)}</p>`;
+  return `<div role="status" style="margin-top:12px"><p class="sm mid">AI suggestion. It can get facts wrong, so compare it with your version.</p><div class="letter">${x.subject ? `<header>Subject<b>${marked(x.subject)}</b></header>` : ''}<div class="body">${marked(x.body)}</div></div><div class="row"><button type="button" class="link" data-a="aiuse">Use this</button><button type="button" class="link quiet" data-a="aidrop">Keep mine</button></div></div>`;
+}
+async function aiRewrite(v) {
+  const t = touchAt(v), id = v.split(':')[0], before = {subject:t.subject, body:t.body};
+  ui.ai = {v, busy:true}; redrawRun(id, byV('airewrite', v));
+  let next;
+  try {
+    const res = await fetch(AI_URL, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(before), signal:AbortSignal.timeout(20000)});
+    if (!res.ok) throw new Error(res.status === 429 ? 'Too many requests. Try again in a minute.' : 'The AI is not available right now. Your message is unchanged.');
+    const r = (await res.json()).result || {}, body = String(r.body || '').trim(), subject = t.subject ? String(r.subject || t.subject).trim() : '';
+    const added = nums(subject + ' ' + body).filter(n => !nums(before.subject + ' ' + before.body).includes(n));
+    if (!body || added.length || blanks(body) !== blanks(before.body)) throw new Error('The suggestion changed a number or a blank, so it was thrown out. Your message is unchanged.');
+    next = {v, subject, body, from:before.body};
+  } catch (e) { next = {v, err:e.name === 'TimeoutError' || e.name === 'TypeError' ? 'The AI is not available right now. Your message is unchanged.' : e.message}; }
+  if (ui.ai && ui.ai.v === v) { ui.ai = next; if (path() === '/runs/' + id) redrawRun(id, byV('airewrite', v)); }
+}
 function seqHTML(r) {
   const n = Math.min(ui.who[r.id] || 0, r.drafts.length - 1), d = r.drafts[n]; if (!d) return '';
   return `${r.drafts.length > 1 ? `<div class="pickline"><div><label for="who-d">Account</label><select id="who-d" data-who="${esc(r.id)}">${r.drafts.map((x, k) => `<option value="${k}" ${k === n ? 'selected' : ''}>${esc(x.company)}${x.ok ? ', reviewed' : ''}</option>`).join('')}</select></div><button type="button" class="btn" data-a="who" data-v="${esc(r.id)}:${n - 1}" ${n ? '' : 'disabled'}>Previous</button><button type="button" class="btn" data-a="who" data-v="${esc(r.id)}:${n + 1}" ${n < r.drafts.length - 1 ? '' : 'disabled'}>Next</button></div>` : ''}
     <p>${d.company ? `To ${esc([d.contact || 'a contact you still need to find', d.title].filter(Boolean).join(', '))}${d.email ? `, ${esc(d.email)}` : ''}. ` : 'A blank draft. '}${d.sender ? `From ${esc(d.sender)}. ` : ''}Highlighted text is a blank to fill in.</p>
     ${d.touches.map((t, k) => { const v = `${r.id}:${n}:${k}`, open = ui.edit === v; return `<div class="touch"><div class="when"><b>${nice(t.date).replace(/, \d{4}$/, '')}</b>${CH[t.ch]}</div><div>${open
       ? `<form data-edit="${esc(v)}">${t.ch === 'email' ? `<div><label for="es">Subject</label><input id="es" name="subject" value="${esc(t.subject)}"></div>` : ''}<div><label for="eb">Message</label><textarea id="eb" name="body" rows="${t.body.split('\n').length + 3}">\n${esc(t.body)}</textarea></div><div class="row"><button class="btn pri">Save message</button><button type="button" class="link quiet" data-a="canceledit">Cancel</button></div></form>`
-      : `<div class="letter">${t.subject ? `<header>Subject<b>${marked(t.subject)}</b></header>` : ''}<div class="body">${marked(t.body)}</div></div><div class="row"><button type="button" class="link" data-a="editmsg" data-v="${esc(v)}" aria-label="Edit touch ${k + 1}">Edit</button><button type="button" class="link" data-a="copymsg" data-v="${esc(v)}" aria-label="Copy touch ${k + 1}">Copy</button></div>`}</div></div>`; }).join('')}
+      : `<div class="letter">${t.subject ? `<header>Subject<b>${marked(t.subject)}</b></header>` : ''}<div class="body">${marked(t.body)}</div></div><div class="row"><button type="button" class="link" data-a="editmsg" data-v="${esc(v)}" aria-label="Edit touch ${k + 1}">Edit</button><button type="button" class="link" data-a="copymsg" data-v="${esc(v)}" aria-label="Copy touch ${k + 1}">Copy</button>${t.ch === 'phone' ? '' : `<button type="button" class="link" data-a="airewrite" data-v="${esc(v)}" aria-label="Suggest an AI rewrite of touch ${k + 1}" ${ui.ai && ui.ai.busy ? 'disabled' : ''}>${ui.ai && ui.ai.v === v && ui.ai.busy ? 'Writing' : 'Suggest an AI rewrite'}</button>`}</div>${aiBox(v)}`}</div></div>`; }).join('')}
     <label class="check" style="margin-top:24px"><input type="checkbox" data-ok="${esc(r.id)}:${n}" ${d.ok ? 'checked' : ''}><span>I have reviewed all five messages for ${esc(d.company || 'this draft')}</span></label>
     <p class="sm" style="margin-top:12px"><a href="#/runs/${esc(r.id)}/check">Pre-send check</a>: ${(x => x ? `${x} to fix for ${esc(d.company || 'this draft')}.` : 'nothing to fix here.')(sharedFlags(r, [d]).length + hard(flagsFor(r, d)).length)}</p>`;
 }
@@ -1106,6 +1130,13 @@ const touchAt = v => { const [id, n, k] = v.split(':'); return findRun(id).draft
 function redrawRun(id, sel) { const r = findRun(id), s = $('#seq'), v = $('#review'); if (s) s.innerHTML = seqHTML(r); if (v) v.innerHTML = reviewHTML(r); const k = $('#runacts'); if (k) k.innerHTML = runActs(r); const f = sel && $(sel); if (f) f.focus({preventScroll:true}); }
 const byV = (a, v) => `[data-a="${a}"][data-v="${CSS.escape(v)}"]`;
 const A = {
+  airewrite(v) {
+    if (ui.aiOk) return aiRewrite(v);
+    confirmBoxAI(v);
+  },
+  aiok(v) { ui.aiOk = true; dlg.close(); aiRewrite(v); },
+  aiuse() { const x = ui.ai; if (!x || !x.body) return; const id = x.v.split(':')[0], r = findRun(id), d = r.drafts[+x.v.split(':')[1]], t = touchAt(x.v); if (t.body !== x.from) { ui.ai = null; redrawRun(id); return; } t.subject = x.subject; t.body = x.body; d.ok = false; ui.ai = null; save(); toast('Rewrite applied. Check it before you send.'); redrawRun(id, byV('editmsg', x.v)); },
+  aidrop() { const v = ui.ai.v; ui.ai = null; redrawRun(v.split(':')[0], byV('airewrite', v)); },
   skip(v, b, e) { e.preventDefault(); $('#main').focus(); },
   close() { dlg.close(); },
   begin() { if (!S.own) open('own', blank()); else open('own', S.own); go(W.done ? '#/' : '#/setup/company'); },
