@@ -1,3 +1,4 @@
+import { renderSlide, mountExplainer } from './story.js';
 // apps.js: every app, every icon. The shell (windows, Dock, menus) lives in os.js.
 // All personal text comes from content.json. Strings in this file are interface labels only.
 
@@ -137,7 +138,7 @@ export function buildModel(data) {
     return { ...p, id, demo: id === 'vex' ? 'https://saahilkapoor-gtm.github.io/vex/app.html' : `../demos/${id}/` };
   });
   const deckTints = ['#5b5bf6', '#e2562f', '#c99100', '#2f7d5b', '#b8467f', '#1f7fb8'];
-  m.decks = data.caseStudies.list.map((c, i) => ({ ...c, tint: deckTints[i % deckTints.length], slides: data.caseStudies.decks[c.id] || [] }));
+  m.decks = data.caseStudies.list.map((c, i) => ({ ...c, tint: c.co?.brand || deckTints[i % deckTints.length], slides: data.caseStudies.decks[c.id] || [] }));
   m.photos = data.photos;
   m.chapters = data.about.chapters.map(c => {
     const f = parse(c.html), ps = [...f.children];
@@ -450,26 +451,22 @@ const safari = {
  * ------------------------------------------------------------------ */
 const kindOf = f => { const h1 = f.querySelector('h1'), h = f.querySelector('h2'); if (h1) return 'title'; if (h?.classList.contains('sr')) return 'number'; return { 'what they do': 'what', backers: 'backers', 'the people': 'people', 'how they sell': 'sell' }[h?.textContent.trim()] || 'text'; };
 function slideEl(deck, i) {
-  const s = el(`<div class="slide" style="--ac:${deck.tint}">${deck.slides[i]}</div>`);
-  s.classList.add('t-' + kindOf(s));
-  $$('.soft', s).forEach(p => { if (!p.textContent.trim()) p.remove(); });
-  const n = $$('ul > li', s).length; if (n) s.dataset.n = n;
-  s.append(el(`<span class="pg" aria-hidden="true">${esc(deck.name)}<b>${i + 1}</b></span>`));
-  return extLinks(s);
+  return renderSlide({ ...deck.co, id: deck.id, name: deck.name }, deck.slides[i]);
 }
 const keynote = {
   id: 'keynote', name: 'Keynote', w: 1120, h: 690, minW: 600, minH: 400,
   mount(win, args) {
-    const { os } = win, { decks, data } = os.model; let deck = null, at = 0, io = null;
+    const { os } = win, { decks, data } = os.model; let deck = null, at = 0, io = null, stop = null, seen = null;
+    const play1 = s => { if (s === seen) return; stop?.(); seen = s; stop = s ? mountExplainer(s) : null; };
     const f = frame(win, { cls: 'keynote', title: 'Case Studies', lead: `<button class="tb" data-all aria-label="All decks" title="All decks">${sym('grid')}</button>`, tools: `<span class="count"></span><div class="seg"><button data-d="-1" aria-label="Previous slide" title="Previous slide">${sym('left')}</button><button data-d="1" aria-label="Next slide" title="Next slide">${sym('right')}</button></div><button class="tb play" data-play aria-label="Play full screen" title="Play full screen">${sym('play')}</button>` });
     f.content.classList.remove('scroll');
-    f.content.innerHTML = `<div class="gallery scroll"><h1>Case Studies</h1><p class="soft">${esc(data.caseStudies.intro)}</p><div class="decks"></div><div class="inv"><h3>Investors</h3><ul>${data.caseStudies.investors.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="editor" hidden><div class="thumbs scroll" role="listbox" aria-label="Slides" tabindex="0"></div><div class="stagebox"><div class="stage" aria-live="polite"></div></div></div><div class="mdeck" hidden></div>`;
+    f.content.innerHTML = `<div class="gallery scroll"><h1>Case Studies</h1><p class="soft">${esc(data.caseStudies.intro)}</p><div class="decks"></div><div class="inv"><h3>Investors I follow</h3><ul>${data.caseStudies.investors.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div></div><div class="editor" hidden><div class="thumbs scroll" role="listbox" aria-label="Slides" tabindex="0"></div><div class="stagebox"><div class="stage" aria-live="polite"></div></div></div><div class="mdeck" hidden></div>`;
     const gal = $('.gallery', f.content), ed = $('.editor', f.content), thumbs = $('.thumbs', ed), stage = $('.stage', ed), box = $('.stagebox', ed), md = $('.mdeck', f.content), count = $('.count', f.bar);
     decks.forEach(d => { const c = el(`<button class="dk" data-id="${d.id}"><span class="dk-s" inert></span><b>${esc(d.name)}</b><span>${esc(d.what)}</span><small>${esc(d.number)}</small></button>`); $('.dk-s', c).append(slideEl(d, 0)); $('.decks', gal).append(c); });
     const show = win.show = (i, dir = 0) => {
       if (!deck) return; i = Math.max(0, Math.min(deck.slides.length - 1, i));
       if (i === at && stage.firstChild && dir) return;
-      const old = stage.lastElementChild, s = slideEl(deck, i); at = i; stage.append(s);
+      const old = stage.lastElementChild, s = slideEl(deck, i); at = i; stage.append(s); play1(s);
       if (old) { if (dir && !os.calm()) { os.anim(old, [{ transform: 'none', opacity: 1 }, { transform: `translate3d(${-dir * 5}%,0,0)`, opacity: 0 }], 200).then(() => old.remove()); os.anim(s, [{ transform: `translate3d(${dir * 7}%,0,0)`, opacity: 0 }, { transform: 'none', opacity: 1 }], 420, 'spring'); } else old.remove(); }
       while (stage.children.length > 2) stage.firstChild.remove();
       $$('.tn', thumbs).forEach((t, k) => { t.classList.toggle('on', k === at); t.setAttribute('aria-selected', k === at); });
@@ -477,13 +474,13 @@ const keynote = {
     };
     const mark = () => { count.textContent = `${at + 1} of ${deck.slides.length}`; const [a, b] = $$('[data-d]', f.bar); a.disabled = at === 0; b.disabled = at === deck.slides.length - 1; };
     win.go = id => {
-      deck = decks.find(d => d.id === id) || null; at = 0; io?.disconnect(); stage.replaceChildren(); md.replaceChildren();
+      deck = decks.find(d => d.id === id) || null; at = 0; io?.disconnect(); play1(null); stage.replaceChildren(); md.replaceChildren();
       const mob = os.mobile(); f.root.classList.toggle('in-deck', !!deck); gal.hidden = !!deck; ed.hidden = !deck || mob; md.hidden = !deck || !mob;
       if (!deck) { f.title('Case Studies'); win.setHash('keynote'); win.setBack(null); if (mob) win.setTitle('Keynote'); return; }
       f.title(deck.name); win.setHash('keynote/' + deck.id); win.setBack(() => win.go(null), 'Keynote');
       if (mob) {
         deck.slides.forEach((_, i) => md.append(slideEl(deck, i)));
-        io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { at = [...md.children].indexOf(e.target); win.setTitle(`${deck.name}  ${at + 1}/${deck.slides.length}`); } }), { root: md, threshold: .6 });
+        io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { at = [...md.children].indexOf(e.target); play1(e.target); win.setTitle(`${deck.name}  ${at + 1}/${deck.slides.length}`); } }), { root: md, threshold: .6 });
         [...md.children].forEach(c => io.observe(c)); md.scrollLeft = 0;
       } else {
         thumbs.replaceChildren(...deck.slides.map((_, i) => { const t = el(`<button class="tn" role="option" tabindex="-1" aria-label="Slide ${i + 1}"><i>${i + 1}</i><span inert></span></button>`); $('span', t).append(slideEl(deck, i)); t.onclick = () => show(i, Math.sign(i - at)); return t; }));
@@ -501,7 +498,7 @@ const keynote = {
       if (d && !(e.key === ' ' && e.target.closest('button,a'))) { e.preventDefault(); show(at + d, d); }
       else if (e.key === 'Home') show(0, -1); else if (e.key === 'End') show(deck.slides.length - 1, 1); else if (e.key === 'Escape' && !document.fullscreenElement) win.go(null);
     };
-    win.onClose = () => io?.disconnect();
+    win.onClose = () => { io?.disconnect(); play1(null); };
     win.go(args.id || null);
   },
   reopen(win, a) { if (a.id) win.go(a.id); },

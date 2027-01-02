@@ -14,8 +14,10 @@
 try { document.documentElement.dataset.theme = localStorage.getItem('sk.theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch (e) {}
 </script>
 <link rel="stylesheet" href="./os.css">
+<link rel="stylesheet" href="./story.css">
 <link rel="stylesheet" href="./mobile.css" media="(max-width:759px)">
 <link rel="modulepreload" href="./apps.js">
+<link rel="modulepreload" href="./story.js">
 <link rel="preload" href="./content.json" as="fetch" crossorigin>
 <script type="module" src="./os.js"></script>
 </head>
