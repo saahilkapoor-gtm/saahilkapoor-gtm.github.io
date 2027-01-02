@@ -1,0 +1,273 @@
+{
+ "name": "saahil kapoor",
+ "tagline": "part seller, part engineer. i build go-to-market.",
+ "facts": [
+  "syracuse senior, graduating may 2027",
+  "gtm intern at redrob, june to december 2026"
+ ],
+ "links": {
+  "email": "sakapoor@syr.edu",
+  "linkedin": "https://www.linkedin.com/in/saahilkapoor",
+  "github": "https://github.com/saahilkapoor-gtm"
+ },
+ "photos": [
+  {
+   "src": "photos/headshot.jpg",
+   "caption": "that's me"
+  },
+  {
+   "src": "photos/warm-trip.jpg",
+   "caption": "mexico"
+  },
+  {
+   "src": "photos/dinner.jpg",
+   "caption": "my 21st birthday dinner"
+  },
+  {
+   "src": "photos/syracuse.jpg",
+   "caption": "syracuse"
+  },
+  {
+   "src": "photos/new-york.jpg",
+   "caption": "new york, when my dad visited"
+  },
+  {
+   "src": "photos/mothers-day.jpg",
+   "caption": "mother's day 2026"
+  },
+  {
+   "src": "photos/prague.jpg",
+   "caption": "prague"
+  },
+  {
+   "src": "photos/sicily.jpg",
+   "caption": "sicily"
+  },
+  {
+   "src": "photos/edinburgh.jpg",
+   "caption": "arthur's seat, edinburgh, 6am"
+  },
+  {
+   "src": "photos/morocco.jpg",
+   "caption": "morocco"
+  }
+ ],
+ "about": {
+  "intro": "my story so far, told as funding rounds.",
+  "chapters": [
+   {
+    "round": "pre-seed",
+    "html": "<p>growing up</p><p>i was born in california, moved to seattle for six years, then moved back to california. my love for the seahawks and mariners started in seattle.</p> <p>as a kid i wanted to do broadcast and digital journalism, so i made <a class=\"link\" href=\"https://www.youtube.com/@thehawkalert5602\">the hawk alert</a>, a seahawks podcast on youtube.</p> <p>one of my favorite things was rebuilding teams in madden, from the ground up and under the salary cap.</p>"
+   },
+   {
+    "round": "seed",
+    "html": "<p>finding sales and startups</p><p>my mom has been a vc for the last 10 years. my cousin worked in sales at hex, and talking with him introduced me to sales.</p> <p>you are always selling. even getting a job means answering one question: why should we choose you?</p> <p>i love a fast startup environment and watching something get built from the ground up. i knew i wanted to work in technology. when i asked where i would fit best, the answer was sales.</p> <p>i also cold called at a commercial real estate brokerage in dallas. real estate runs in the family on my dad's side.</p>"
+   },
+   {
+    "round": "series a",
+    "html": "<p>redrob, and a big 2026</p><p>i interned at redrob, with the summer in new york city.</p> <p>i also studied abroad in london for half the year and visited my dad in japan. four continents in one year.</p>"
+   },
+   {
+    "round": "what's next",
+    "html": "<p>the role i want</p><p>i want an sdr role at a series b or series c company with a lean sales team of about 20 to 30 people, booking meetings for account executives under a leader with a record of good exits.</p> <p>most of all, i want to learn from the salespeople: what they do, how and why they do it, and how they got into their roles.</p>"
+   }
+  ]
+ },
+ "work": [
+  {
+   "company": "redrob",
+   "role": "gtm intern",
+   "dates": "june to december 2026",
+   "html": "<div class=\"in\"><dl class=\"tally\"><div><dt>cold calls</dt><dd>4,000+</dd></div><div><dt>sqls</dt><dd>68</dd></div><div><dt>partnership meetings</dt><dd>20</dd></div></dl> <div class=\"did\"><div class=\"prose\"><p>i worked on university partnerships. redrob set out to bring micro-credentials to students in india, with a proctored portal and certifications in robotics, cybersecurity, data science, computer science, ai and machine learning. i reached out to universities and built relationships with them.</p> <p>in the summer the intern cohort booked 25 meetings. i booked 13, more than all the other interns combined.</p></div> <div><ul><li>ranked as the #1 intern</li><li>received a return offer</li><li>automated outbound cold email</li></ul><p><span class=\"soft\">tools i used</span><br>clay, apollo and its dialer, lemlist, salesforce, neverbounce, claude</p></div></div> <div class=\"race\"><p><span>me</span><i></i><b>13</b></p><p class=\"rest\"><span>all other interns combined</span><i></i><b>12</b></p></div></div>"
+  },
+  {
+   "company": "replit",
+   "role": "campus ambassador",
+   "dates": "2026 to 2027 school year",
+   "html": "<div class=\"in\"><div class=\"did\"><div class=\"prose\"><p class=\"soft\">what replit does</p><p>replit lets you describe an app or website in plain language, and its ai agent builds and publishes it.</p></div><div class=\"prose\"><p class=\"soft\">what i do</p><p>i'm expanding replit on campus. i show students how they can use it, and i set up events on campus and with my high school.</p></div></div></div>"
+  },
+  {
+   "company": "clay",
+   "role": "campus ambassador",
+   "dates": "2026 to 2027 school year",
+   "html": "<div class=\"in\"><div class=\"did\"><div class=\"prose\"><p class=\"soft\">what clay does</p><p>clay helps companies find the right customers and reach them, using their own data and outside signals.</p></div><div class=\"prose\"><p class=\"soft\">what i do</p><p>i show students how they can use clay, and i set up events on campus and with my high school.</p></div></div></div>"
+  },
+  {
+   "company": "chex.ai",
+   "role": "gtm intern",
+   "dates": "summer 2025",
+   "html": "<div class=\"in\"><div class=\"did\"><div class=\"prose\"><p class=\"soft\">what chex.ai does</p><p>chex.ai uses ai to inspect vehicles. you take photos with a phone, and it detects damage and writes the report.</p></div><div class=\"prose\"><p class=\"soft\">what i did</p><p>i was the only sdr, in charge of presenting the product to prospects.</p></div></div></div>"
+  },
+  {
+   "company": "venture",
+   "role": "intern, commercial real estate brokerage, dallas",
+   "dates": "summer 2025",
+   "html": "<div class=\"in\"><div class=\"did\"><div class=\"prose\"><p class=\"soft\">what venture does</p><p>venture commercial real estate is a dallas firm focused on retail and mixed-use projects. it represents landlords and tenants, manages property and handles investment sales.</p></div><div class=\"prose\"><p class=\"soft\">what i did</p><p>i made cold calls and learned commercial real estate.</p></div></div></div>"
+  },
+  {
+   "company": "deque systems",
+   "role": "gtm intern",
+   "dates": "summer 2024",
+   "html": "<div class=\"in\"><div class=\"did\"><div class=\"prose\"><p class=\"soft\">what deque does</p><p>deque makes tools, training and audits that help teams build accessible websites and apps. it also hosts axe-con, a digital accessibility conference.</p></div><div class=\"prose\"><p class=\"soft\">what i did</p><p>i worked on the marketing side: taking deque's product to market through social media, and promoting axe-con.</p></div></div></div>"
+  },
+  {
+   "company": "lefty sports cards",
+   "role": "card sales, local card shop",
+   "dates": "september 2022 to february 2023",
+   "html": "<div class=\"in\"><div class=\"did\"><div class=\"prose\"><p class=\"soft\">what i did</p><p>this is where i started selling: baseball cards, at a local card shop. i left when my high school baseball season started.</p></div></div></div>"
+  }
+ ],
+ "projects": {
+  "intro": "five things i've built around sales, go-to-market and security, and my first venture.",
+  "items": [
+   {
+    "name": "vex",
+    "blurb": "turns an actively exploited cve into a personal pitch for someone on a security team. try it with an example company.",
+    "page": "https://saahilkapoor-gtm.github.io/projects/vex.html",
+    "img": "images/vex-pitch.png"
+   },
+   {
+    "name": "relay",
+    "blurb": "playbooks that turn a product and ideal customer into a prospecting plan and draft outreach, with search strings for sales navigator, apollo and clay and a check on each message before you send it.",
+    "page": "https://saahilkapoor-gtm.github.io/projects/relay.html",
+    "img": "images/relay.png"
+   },
+   {
+    "name": "cadence",
+    "blurb": "rehearse a cold call, then see what you did well and what to fix before dialing a real lead.",
+    "page": "https://saahilkapoor-gtm.github.io/projects/cadence.html",
+    "img": "images/cadence.png"
+   },
+   {
+    "name": "deal desk",
+    "blurb": "battle cards, live call prompts and follow-up summaries for sales calls.",
+    "page": "https://saahilkapoor-gtm.github.io/projects/deal-desk.html",
+    "img": "images/deal-desk.png"
+   },
+   {
+    "name": "stackyard",
+    "blurb": "a prototype that shows a startup which ai tools earn their price.",
+    "page": "https://saahilkapoor-gtm.github.io/projects/stackyard.html",
+    "img": "images/stackyard.png"
+   }
+  ]
+ },
+ "chpr": "<h2>chpr</h2><p class=\"when\">my first venture · london, spring 2026</p> <p>it started in an entrepreneurship class. a friend and i had to write a 35-page business plan and pitch the idea. we took it further: we talked to our professor, incorporated as a delaware c corp and built it on the balcony of my room, looking out over london.</p> <p>the goal was to make college money simple: one hub for dues and other payments to the groups you're part of, plus splitting bills.</p> <p>venmo's moat was too high. but we really tried to build a company.</p>",
+ "caseStudies": {
+  "intro": "six companies i'm studying, each in a short deck built from public information.",
+  "list": [
+   {
+    "id": "runlayer",
+    "name": "runlayer",
+    "what": "the control layer for ai",
+    "number": "$132m raised in total, december 2026"
+   },
+   {
+    "id": "clay",
+    "name": "clay",
+    "what": "go-to-market data and automation",
+    "number": "$7.1b valuation, september 2026"
+   },
+   {
+    "id": "apollo",
+    "name": "apollo",
+    "what": "sales data and engagement platform",
+    "number": "$1.6b valuation, august 2023"
+   },
+   {
+    "id": "blacksmith",
+    "name": "blacksmith",
+    "what": "ci cloud for code validation",
+    "number": "$1b valuation, october 2026"
+   },
+   {
+    "id": "hex",
+    "name": "hex",
+    "what": "data analytics workspace",
+    "number": "$1.2b valuation, october 2026"
+   },
+   {
+    "id": "parallel",
+    "name": "parallel",
+    "what": "web infrastructure for ai agents",
+    "number": "$2b valuation, april 2026"
+   }
+  ],
+  "investors": [
+   "tomasz tunguz theory ventures",
+   "bogomil balkansky sequoia",
+   "khosla ventures",
+   "capitalg"
+  ],
+  "decks": {
+   "runlayer": [
+    "<div class=\"in\"><h1>runlayer</h1><p class=\"q\">when ai agents can act inside a company, who decides what they are allowed to do?</p><p class=\"label\">my take, from public information</p></div>",
+    "<div class=\"in\"><h2 class=\"sr\">one big number</h2><strong>$132m</strong><p>raised in total, december 2026</p><a class=\"src\" href=\"https://www.runlayer.com/blog/series-b\">runlayer, series b</a></div>",
+    "<div class=\"in\"><h2>what they do</h2><div><p class=\"lead\">runlayer calls itself the control layer for ai. it sits between a company and its ai agents.</p><ol><li>each agent gets an identity</li><li>actions are checked against company rules</li><li>threats are scanned for</li><li>everything is logged</li></ol><p>customers it names include gusto, lemonade, dbt labs, applovin and klaviyo.</p><a class=\"src\" href=\"https://www.runlayer.com/\">runlayer.com</a></div></div>",
+    "<div class=\"in\"><h2>backers</h2><ul><li><strong>$90m</strong><div><p><b>series b</b>, december 2026</p><p class=\"soft\">led by iconiq, with headline joining and khosla ventures and felicis investing again</p><a class=\"src\" href=\"https://www.runlayer.com/blog/series-b\">runlayer, series b</a></div></li><li><strong>$30m</strong><div><p><b>series a</b>, june 2026</p><p class=\"soft\">from felicis and khosla ventures</p><a class=\"src\" href=\"https://www.runlayer.com/blog/series-A-30m-fundraise-felicis-khosla\">runlayer, series a</a></div></li><li><strong>$11m</strong><div><p><b>seed</b>, november 2025</p><p class=\"soft\">from khosla ventures and felicis</p><a class=\"src\" href=\"https://techcrunch.com/2025/11/17/mcp-ai-agent-security-startup-runlayer-launches-with-8-unicorns-11m-from-khoslas-keith-rabois-and-felicis/\">techcrunch, november 2025</a></div></li></ul></div>",
+    "<div class=\"in\"><h2>the people</h2><ul><li><h3>andrew berman</h3><p class=\"role\">ceo</p><p>launched runlayer in november 2025. early customers included gusto, dbt labs, instacart and opendoor.</p><a class=\"src\" href=\"https://techcrunch.com/2025/11/17/mcp-ai-agent-security-startup-runlayer-launches-with-8-unicorns-11m-from-khoslas-keith-rabois-and-felicis/\">techcrunch, november 2025</a></li><li><h3>jeff settle</h3><p class=\"role\">vp of gtm</p><p>five years at databricks, and earlier cloudera and heptio.</p><a class=\"src\" href=\"https://www.withcrew.blog/p/how-to-pick-the-right-startup-before-everyone-else-w-jeff-settle-vp-of-gtm-runlayer\">the crew blog, jeff settle</a></li><li><h3>anne dorff</h3><p class=\"role\">east gtm</p><p>leads go-to-market in the east.</p><a class=\"src\" href=\"https://www.linkedin.com/posts/annedorff_update-im-excited-to-share-that-ive-activity-7534658985623322624-qeDO\">anne dorff on linkedin</a></li><li><h3>levi finch</h3><p class=\"role\">west and central gtm</p><p>building out the west and central teams.</p><a class=\"src\" href=\"https://www.linkedin.com/posts/levifinch_runlayer-ai-hiring-activity-7515477656818171905-XxxU\">levi finch on linkedin</a></li></ul></div>",
+    "<div class=\"in\"><h2>how they sell</h2><div><ul><li><strong>about 40 people</strong><p>the gtm team, up from just jeff settle in january 2026</p><a class=\"src\" href=\"https://www.withcrew.blog/p/how-to-pick-the-right-startup-before-everyone-else-w-jeff-settle-vp-of-gtm-runlayer\">the crew blog, jeff settle</a></li><li><strong>hard products</strong><p>he looks for reps who have sold something that was hard to sell</p><a class=\"src\" href=\"https://www.withcrew.blog/p/how-to-pick-the-right-startup-before-everyone-else-w-jeff-settle-vp-of-gtm-runlayer\">the crew blog, jeff settle</a></li></ul></div></div>",
+    "<div class=\"in\"><h2>my take</h2><div><p>as we move into mcp and ai agents, cybersecurity matters more than ever. i took a cybersecurity class this past semester, and we're entering an age where attackers have a leg up because of open-weight models, especially ones without guardrails.</p><p>every organization using mcp and agents is going to need something like what runlayer is building. it's clearly great product-market fit. then there's jeff settle.</p><p>i've studied jeff, runlayer's vp of gtm, and i think he's a great salesperson.</p></div></div>",
+    "<div class=\"in\"><h2>my first two weeks as an sdr</h2><div><p>i'd meet as many people as i can. good relationships inside a sales org matter: a team whose people want to help each other is how you win and get the product to market.</p><p>then i'd put my head down, work hard and produce for the team.</p></div></div>"
+   ],
+   "clay": [
+    "<div class=\"in\"><h1>clay</h1><p class=\"q\">how does a company that sells to salespeople build its own sales team?</p><p class=\"note\">full disclosure: i'm a clay campus ambassador.</p><p class=\"label\">my take, from public information</p></div>",
+    "<div class=\"in\"><h2 class=\"sr\">one big number</h2><strong>$7.1b</strong><p>valuation, september 2026</p><a class=\"src\" href=\"https://www.clay.com/blog/series-d\">clay, series d</a></div>",
+    "<div class=\"in\"><h2>what they do</h2><div><p class=\"lead\">clay helps companies find the right customers and reach them, using their own data and outside signals.</p><ol><li>find companies and people</li><li>research them automatically</li><li>turn it into outreach</li></ol><p>used by more than 17,000 companies.</p><a class=\"src\" href=\"https://www.morningstar.com/news/business-wire/20260909828345/clay-raises-115m-to-be-the-ai-growth-engine-for-every-company\">business wire, clay series d</a></div></div>",
+    "<div class=\"in\"><h2>backers</h2><ul><li><strong>$115m</strong><div><p><b>series d</b>, september 2026</p><p class=\"soft\">led by wellington, at a $7.1b valuation. capitalg and sequoia took part</p><a class=\"src\" href=\"https://www.morningstar.com/news/business-wire/20260909828345/clay-raises-115m-to-be-the-ai-growth-engine-for-every-company\">business wire, clay series d</a></div></li><li><strong>$100m</strong><div><p><b>series c</b>, august 2025</p><p class=\"soft\">led by capitalg, at a $3.1b valuation</p><a class=\"src\" href=\"https://techcrunch.com/2025/08/05/clay-confirms-it-closed-100m-round-at-3-1b-valuation/\">techcrunch, august 2025</a></div></li></ul></div>",
+    "<div class=\"in\"><h2>the people</h2><ul><li><h3>becca lindquist</h3><p class=\"role\">head of sales</p><p>previously at dbt labs and heap.</p><a class=\"src\" href=\"https://www.withcrew.blog/p/how-clay-built-the-gtm-team-behind-a-5b-valuation-w-becca-lindquist-head-of-sales-clay\">the crew blog, becca lindquist</a></li><li><h3>rob cook</h3><p class=\"role\">head of sales development</p><p>hosts clay's live session on what a modern sdr team looks like.</p><a class=\"src\" href=\"https://www.clay.com/livestreams/the-next-gen-sdr-live-ama-with-the-heads-of-sales-development-at-clay-notion\">clay livestream, rob cook</a></li><li><h3>varun anand</h3><p class=\"role\">co-founder, head of operations</p><p>announced $100m arr in december 2025.</p><a class=\"src\" href=\"https://www.linkedin.com/posts/vaanand_we-just-hit-100m-arr-at-clay-it-took-us-activity-7403793290204180480-KowH\">varun anand on linkedin</a></li></ul></div>",
+    "<div class=\"in\"><h2>how they sell</h2><div><blockquote><p>\"you can't automate calls, people still respect a cold call\"</p><cite>becca lindquist</cite> <a class=\"src\" href=\"https://www.withcrew.blog/p/how-clay-built-the-gtm-team-behind-a-5b-valuation-w-becca-lindquist-head-of-sales-clay\">the crew blog, becca lindquist</a></blockquote><ul><li><strong>0% to 20%</strong><p>about how much pipeline came from reps, january to summer 2026</p><a class=\"src\" href=\"https://www.withcrew.blog/p/how-clay-built-the-gtm-team-behind-a-5b-valuation-w-becca-lindquist-head-of-sales-clay\">the crew blog, becca lindquist</a></li><li><strong>land and expand</strong><p>usage-based pricing: customers start small, then grow</p><a class=\"src\" href=\"https://www.withcrew.blog/p/how-clay-built-the-gtm-team-behind-a-5b-valuation-w-becca-lindquist-head-of-sales-clay\">the crew blog, becca lindquist</a></li><li><strong>named bets</strong><p>reverse demos, brand, usage-based pricing, an agency motion and unconventional hiring</p><a class=\"src\" href=\"https://www.linkedin.com/posts/vaanand_we-just-hit-100m-arr-at-clay-it-took-us-activity-7403793290204180480-KowH\">varun anand on linkedin</a></li></ul></div></div>",
+    "<div class=\"in\"><h2>my take</h2><div><p>clay's go-to-market is product-led, and becca lindquist, head of sales, is a killer leader. i love clay. the founders are amazing, and varun anand strikes me as very smart and personable.</p><p>clay's product is the future: they created the gtm engineer role. finding people used to mean buying big sheets of names and emails, and that is completely changing.</p></div></div>",
+    "<div class=\"in\"><h2>my first two weeks as an sdr</h2><div><p>i'd meet as many people as i can. good relationships inside a sales org matter: a team whose people want to help each other is how you win and get the product to market.</p><p>then i'd put my head down, work hard and produce for the team.</p></div></div>"
+   ],
+   "apollo": [
+    "<div class=\"in\"><h1>apollo</h1><p class=\"q\">how does a sales tool that anyone can start for free sell to bigger companies?</p><p class=\"label\">from public information</p></div>",
+    "<div class=\"in\"><h2 class=\"sr\">one big number</h2><strong>$1.6b</strong><p>valuation, august 2023, its last priced round</p><a class=\"src\" href=\"https://techcrunch.com/2023/08/29/apollo-io-a-full-stack-sales-tech-platform-bags-100m-at-a-1-6b-valuation/\">techcrunch, august 2023</a></div>",
+    "<div class=\"in\"><h2>what they do</h2><div><p class=\"lead\">apollo puts a database of business contacts and the tools to reach them in one place.</p><ol><li>find contacts and companies</li><li>reach out by email and phone</li><li>run the whole sales workflow</li></ol><p>the company said it had nearly 100,000 paying customers in february 2026.</p><a class=\"src\" href=\"https://www.apollo.io/newsroom/announcements/apollo-appoints-matt-curl-as-chief-executive-officer-co-founder-tim-zheng-to-continue-as-chairman\">apollo, matt curl as ceo</a></div></div>",
+    "<div class=\"in\"><h2>backers</h2><ul><li><strong>$100m</strong><div><p><b>series d</b>, august 2023</p><p class=\"soft\">led by bain capital ventures, with sequoia participating, at a $1.6b valuation</p><a class=\"src\" href=\"https://techcrunch.com/2023/08/29/apollo-io-a-full-stack-sales-tech-platform-bags-100m-at-a-1-6b-valuation/\">techcrunch, august 2023</a></div></li></ul></div>",
+    "<div class=\"in\"><h2>the people</h2><ul><li><h3>matt curl</h3><p class=\"role\">ceo</p><p>ceo since february 2026. joined as an advisor in 2019, then coo.</p><a class=\"src\" href=\"https://www.apollo.io/newsroom/announcements/apollo-appoints-matt-curl-as-chief-executive-officer-co-founder-tim-zheng-to-continue-as-chairman\">apollo, matt curl as ceo</a></li><li><h3>adam carr</h3><p class=\"role\">cro</p><p>cro since 2025. previously at miro and box.</p><a class=\"src\" href=\"https://www.apollo.io/magazine/apollo-appoints-new-cmo-cro-ai-innovation\">apollo, new cro</a></li></ul></div>",
+    "<div class=\"in\"><h2>how they sell</h2><div><ul><li><strong>near $200m</strong><p>arr, as the company described it in february 2026</p><a class=\"src\" href=\"https://www.apollo.io/newsroom/announcements/apollo-appoints-matt-curl-as-chief-executive-officer-co-founder-tim-zheng-to-continue-as-chairman\">apollo, matt curl as ceo</a></li><li><strong>free to start</strong><p>there is a free plan with no time limit</p><a class=\"src\" href=\"https://www.apollo.io/pricing\">apollo, pricing</a></li><li><strong>one revenue team</strong><p>the cro runs inbound, outbound, partnerships and customer success</p><a class=\"src\" href=\"https://www.apollo.io/magazine/apollo-appoints-new-cmo-cro-ai-innovation\">apollo, new cro</a></li></ul></div></div>",
+    "<div class=\"in\"><h2>my first two weeks as an sdr</h2><div><p>i'd meet as many people as i can. good relationships inside a sales org matter: a team whose people want to help each other is how you win and get the product to market.</p><p>then i'd put my head down, work hard and produce for the team.</p></div></div>"
+   ],
+   "blacksmith": [
+    "<div class=\"in\"><h1>blacksmith</h1><p class=\"q\">when does a product that developers adopt on their own need a sales team?</p><p class=\"label\">my take, from public information</p></div>",
+    "<div class=\"in\"><h2 class=\"sr\">one big number</h2><strong>$1b</strong><p>valuation, october 2026</p><a class=\"src\" href=\"https://www.blacksmith.sh/blog/series-c\">blacksmith, series c</a></div>",
+    "<div class=\"in\"><h2>what they do</h2><div><p class=\"lead\">every code change gets built and tested before it ships. blacksmith runs those checks on its own cloud, faster.</p><ol><li>a developer changes code</li><li>blacksmith builds and tests it</li><li>the team merges sooner</li></ol><p>used by more than 10,000 companies.</p><a class=\"src\" href=\"https://www.blacksmith.sh/blog/series-c\">blacksmith, series c</a></div></div>",
+    "<div class=\"in\"><h2>backers</h2><ul><li><strong>$1b</strong><div><p><b>series c</b>, october 2026</p><p class=\"soft\">valuation in a round led by sequoia. $125m raised in total</p><a class=\"src\" href=\"https://www.blacksmith.sh/blog/series-c\">blacksmith, series c</a></div></li></ul></div>",
+    "<div class=\"in\"><h2>the people</h2><ul><li><h3>aditya jayaprakash</h3><p class=\"role\">co-founder and ceo</p><p>wrote the series c announcement.</p><a class=\"src\" href=\"https://www.blacksmith.sh/blog/series-c\">blacksmith, series c</a></li><li><h3>jon boyer</h3><p class=\"role\">vp of sales</p><p>joined in january 2026. previously at slack, postman and zapier.</p><a class=\"src\" href=\"https://www.withcrew.blog/p/how-to-bring-sales-into-a-product-led-company-w-jon-boyer-vp-of-sales-blacksmith\">the crew blog, jon boyer</a></li></ul></div>",
+    "<div class=\"in\"><h2>how they sell</h2><div><ul><li><strong>17x</strong><p>arr growth since january 2026</p><a class=\"src\" href=\"https://www.blacksmith.sh/blog/series-c\">blacksmith, series c</a></li><li><strong>5m to 90m+</strong><p>ci jobs a week over the same stretch</p><a class=\"src\" href=\"https://www.blacksmith.sh/blog/series-c\">blacksmith, series c</a></li><li><strong>founder-led first</strong><p>the founders did the selling until jon boyer joined</p><a class=\"src\" href=\"https://www.linkedin.com/posts/adijp_im-excited-to-share-that-jon-boyer-is-joining-activity-7417580827599106049-ZgLt\">aditya jayaprakash on linkedin</a></li><li><strong>straight to slack</strong><p>the team opens a slack channel with high-value signups</p><a class=\"src\" href=\"https://www.withcrew.blog/p/how-to-bring-sales-into-a-product-led-company-w-jon-boyer-vp-of-sales-blacksmith\">the crew blog, jon boyer</a></li></ul></div></div>",
+    "<div class=\"in\"><h2>my take</h2><div><p>the more time i spend coding in github, the more i see that github actions need to get faster.</p></div></div>",
+    "<div class=\"in\"><h2>my first two weeks as an sdr</h2><div><p>i'd meet as many people as i can. good relationships inside a sales org matter: a team whose people want to help each other is how you win and get the product to market.</p><p>then i'd put my head down, work hard and produce for the team.</p></div></div>"
+   ],
+   "hex": [
+    "<div class=\"in\"><h1>hex</h1><p class=\"q\">who inside a company should be able to ask its data a question?</p><p class=\"label\">my take, from public information</p></div>",
+    "<div class=\"in\"><h2 class=\"sr\">one big number</h2><strong>$1.2b</strong><p>valuation, october 2026</p><a class=\"src\" href=\"https://hex.tech/blog/hex-new-era/\">hex, a new era</a></div>",
+    "<div class=\"in\"><h2>what they do</h2><div><p class=\"lead\">hex is one place for a team to explore data, ask questions of it and share the answer.</p><ol><li>notebooks for analysts</li><li>plain-language questions for everyone else</li><li>data apps to share the result</li></ol><p>used by more than 2,500 customers.</p><a class=\"src\" href=\"https://hex.tech/blog/hex-new-era/\">hex, a new era</a></div></div>",
+    "<div class=\"in\"><h2>backers</h2><ul><li><strong>$100m</strong><div><p><b>new round</b>, october 2026</p><p class=\"soft\">led by peak xv and 137 ventures, announced with hex 4.0</p><a class=\"src\" href=\"https://hex.tech/blog/hex-new-era/\">hex, a new era</a></div></li><li><strong>$70m</strong><div><p><b>series c</b>, may 2025</p><p class=\"soft\"></p><a class=\"src\" href=\"https://hex.tech/blog/series-c/\">hex, series c</a></div></li></ul></div>",
+    "<div class=\"in\"><h2>the people</h2><ul><li><h3>barry mccardel</h3><p class=\"role\">ceo</p><p>announced the $100m raise and hex 4.0 in october 2026.</p><a class=\"src\" href=\"https://hex.tech/blog/hex-new-era/\">hex, a new era</a></li><li><h3>john messina</h3><p class=\"role\">cro</p><p>leads revenue.</p><a class=\"src\" href=\"https://linkedin.com/in/jomessina\">john messina on linkedin</a></li><li><h3>bob monagan</h3><p class=\"role\">head of enterprise sales</p><p>leads enterprise sales.</p><a class=\"src\" href=\"https://linkedin.com/in/bobmonagan\">bob monagan on linkedin</a></li></ul></div>",
+    "<div class=\"in\"><h2>how they sell</h2><div><ul><li><strong>consultative</strong><p>sales helps teams evaluate and adopt hex, then grows the account</p><a class=\"src\" href=\"https://hex.tech/careers/\">hex careers</a></li><li><strong>by company size</strong><p>separate commercial, mid-market and enterprise teams, plus sdrs</p><a class=\"src\" href=\"https://hex.tech/careers/\">hex careers</a></li></ul></div></div>",
+    "<div class=\"in\"><h2>my take</h2><div><p>my cousin worked in sales here, and he introduced me to sales.</p></div></div>",
+    "<div class=\"in\"><h2>my first two weeks as an sdr</h2><div><p>i'd meet as many people as i can. good relationships inside a sales org matter: a team whose people want to help each other is how you win and get the product to market.</p><p>then i'd put my head down, work hard and produce for the team.</p></div></div>"
+   ],
+   "parallel": [
+    "<div class=\"in\"><h1>parallel web systems</h1><p class=\"q\">how do you sell the web to software instead of people?</p><p class=\"label\">from public information</p></div>",
+    "<div class=\"in\"><h2 class=\"sr\">one big number</h2><strong>$2b</strong><p>valuation, april 2026</p><a class=\"src\" href=\"https://parallel.ai/blog/series-b\">parallel, series b</a></div>",
+    "<div class=\"in\"><h2>what they do</h2><div><p class=\"lead\">parallel gives ai agents a way to search and read the web.</p><ol><li>an agent asks a question</li><li>parallel searches the web</li><li>the agent gets an answer it can use</li></ol><p>more than 100,000 developers build on it. customers include harvey, notion and opendoor.</p><a class=\"src\" href=\"https://parallel.ai/blog/series-b\">parallel, series b</a></div></div>",
+    "<div class=\"in\"><h2>backers</h2><ul><li><strong>$100m</strong><div><p><b>series b</b>, april 2026</p><p class=\"soft\">led by sequoia, at a $2b valuation, with khosla ventures among existing investors</p><a class=\"src\" href=\"https://parallel.ai/blog/series-b\">parallel, series b</a></div></li><li><strong>$230m</strong><div><p><b>in total</b></p><p class=\"soft\">raised so far</p><a class=\"src\" href=\"https://parallel.ai/blog/series-b\">parallel, series b</a></div></li></ul></div>",
+    "<div class=\"in\"><h2>the people</h2><ul><li><h3>parag agrawal</h3><p class=\"role\">ceo</p><p>founded parallel.</p><a class=\"src\" href=\"https://en.wikipedia.org/wiki/Parag_Agrawal\">wikipedia, parag agrawal</a></li><li><h3>graham moreno</h3><p class=\"role\">head of gtm</p><p>took windsurf's gtm from three sellers to 75 in under a year. earlier at grafana labs and mongodb.</p><a class=\"src\" href=\"https://review.firstround.com/why-old-school-sales-work-still-wins-in-the-ai-era-graham-moreno-head-of-gtm-parallel/\">first round review, graham moreno</a></li><li><h3>liam mulcahy</h3><p class=\"role\">gtm leadership</p><p>joined in april 2026.</p><a class=\"src\" href=\"https://linkedin.com/in/liam-h-mulcahy-32329431\">liam mulcahy on linkedin</a></li></ul></div>",
+    "<div class=\"in\"><h2>how they sell</h2><div><ul><li><strong>days, not weeks</strong><p>ai-native buyers can move through a deal in about five to eight business days</p><a class=\"src\" href=\"https://review.firstround.com/why-old-school-sales-work-still-wins-in-the-ai-era-graham-moreno-head-of-gtm-parallel/\">first round review, graham moreno</a></li><li><strong>start small</strong><p>much of the work comes after the first deal, as customers expand</p><a class=\"src\" href=\"https://review.firstround.com/why-old-school-sales-work-still-wins-in-the-ai-era-graham-moreno-head-of-gtm-parallel/\">first round review, graham moreno</a></li></ul></div></div>",
+    "<div class=\"in\"><h2>my first two weeks as an sdr</h2><div><p>i'd meet as many people as i can. good relationships inside a sales org matter: a team whose people want to help each other is how you win and get the product to market.</p><p>then i'd put my head down, work hard and produce for the team.</p></div></div>"
+   ]
+  }
+ },
+ "offTheClock": {
+  "intro": "longtime seattle seahawks and seattle mariners fan. the solid titles are happy memories. the outlined ones still hurt.",
+  "sections": [
+   "<div class=\"hold\"><h2 class=\"team\">seahawks</h2><div class=\"track\"><ol><li><div class=\"top\"><p class=\"when\">september 24, 2012</p><h3>the fail mary</h3></div><p class=\"tell\">my first full game, packers at seattle. my mom took me. it was russell wilson's rookie year, i was 8, and i was hooked.</p></li><li><div class=\"top\"><p class=\"when\">super bowl xlviii, february 2014</p><h3>malcolm smith's interception return</h3></div><p class=\"tell\">my favorite memory of all time.</p></li><li class=\"hurt\"><div class=\"top\"><p class=\"when\">super bowl xlix, february 2015</p><h3>we didn't run the ball</h3></div><p class=\"tell\">we lost to tom brady's patriots with marshawn lynch still in the backfield. my worst seahawks heartbreak.</p></li><li class=\"hurt\"><div class=\"top\"><p class=\"when\">march 2022</p><h3>russell wilson, traded</h3></div><p class=\"tell\">i was 17. i argued for the trade on the hawk alert, and it was still sad to watch the player i grew up with leave.</p></li><li class=\"hurt\"><div class=\"top\"><p class=\"when\">wild card, january 2023</p><h3>41-23, niners</h3></div><p class=\"tell\">the loss ended geno smith's first season as seattle's starter.</p></li><li><div class=\"top\"><p class=\"when\">super bowl lx, february 2026</p><h3>29-13, seattle</h3></div><p class=\"tell\">i was studying in london and stayed up until 4:30am with a friend who's a patriots fan, watching seattle win and mike macdonald lift the lombardi.</p></li></ol><div class=\"yard\"><i></i></div></div></div>",
+   "<h2 class=\"h2\">my guys</h2><dl class=\"guys\"> <div><dt>all time</dt><dd class=\"xl\">russell wilson</dd></div> <div><dt>also loved</dt><dd>chris carson, doug baldwin, golden tate</dd></div> <div><dt>right now</dt><dd>jsn and ernest jones<p>ernest is the green dot captain of the defense. he keeps his head down, loves his team and embodies a tough, under-the-radar seattle.</p></dd></div> <div><dt>still obsessed</dt><dd class=\"sm\">my roommates and i break down plays and watch film.</dd></div></dl>",
+   "<h2 class=\"teamline\">mariners</h2><div class=\"chapters pinned ball9\"><div class=\"steps\"><div class=\"step\"><p class=\"when\">where it started</p><h3>my first trip to safeco field</h3><p>i fell in love with the mariners there.</p></div><div class=\"step\"><p class=\"when\">july 2021</p><h3>dylan moore's grand slam</h3><p>it completed a comeback from 7-0 down against the astros.</p></div><div class=\"step\"><p class=\"when\">september 30, 2022</p><h3>cal raleigh's walk-off</h3><p>with the game tied in the ninth against the a's, it ended the playoff drought.</p></div><div class=\"step\"><p class=\"when\">october 2025</p><h3>jorge polanco in the 15th</h3><p>his walk-off single against the tigers sent us to the alcs. my favorite.</p></div><div class=\"step hurt\"><p class=\"when\">alcs game 7, october 2025</p><h3>george springer</h3><p>springer's three-run homer off bazardo. my worst mariners heartbreak. i still think we should have left the previous pitcher in.</p></div></div><div class=\"pin\"><div class=\"diamond\"><div class=\"call on\"><strong class=\"w\">safeco field</strong><span></span></div><div class=\"call\"><strong>11-8</strong><span>from 7-0 down</span></div><div class=\"call\"><strong>1-1</strong><span>in the ninth</span></div><div class=\"call\"><strong>15th</strong><span>inning</span></div><div class=\"call\"><strong>game 7</strong><span></span></div></div></div></div>",
+   "<h2 class=\"h2\">current goals</h2><p>getting really good at golf and padel, and lifting a lot.</p>",
+   "<h2 class=\"h2\">2026, on a map</h2><div class=\"atlas\"><figure class=\"world\"><figcaption>world</figcaption></figure><figure class=\"europe\"><figcaption>europe and morocco, up close</figcaption></figure><ul class=\"sr\"><li>new york</li><li>london</li><li>edinburgh</li><li>dublin</li><li>amsterdam</li><li>brussels</li><li>prague</li><li>copenhagen</li><li>milan</li><li>rome</li><li>sicily</li><li>malta</li><li>barcelona</li><li>lisbon</li><li>morocco</li><li>japan</li><li>mexico</li></ul></div>"
+  ]
+ }
+}
