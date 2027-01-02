@@ -92,7 +92,10 @@ input,textarea{font-size:16px!important}
 /* Maps, Sports, Mail */
 .mviews{display:flex;left:12px;right:12px;bottom:calc(var(--bot) + 10px);border-radius:14px;overflow:hidden}.mviews button{flex:1;padding:11px 6px;text-align:center;font-size:13px;font-weight:600}.mviews button+button{box-shadow:inset .5px 0 0 var(--line);flex:2}
 .zoomer{bottom:calc(var(--bot) + 66px)}.place{left:12px;right:12px;width:auto;top:12px;display:flex}.pl-ph{width:118px;flex:none}.pl-ph img{height:100%;min-height:128px}.place>div{align-content:start;padding:14px 38px 14px 15px}.pl-x{background:var(--fill2);color:var(--text)}
-.sports{flex-direction:column}.sports .bar{display:flex;padding:0 16px!important;height:48px}.sports .bar-title{display:none}.sports .bar-tools,.seg.text{width:100%}.seg.text button{flex:1;height:30px;font-size:14px}
+.sports{flex-direction:column}.sports .pane{flex:1;min-height:0}
+.win:has(.sports) .mnav{--bar:#071a30;--line:transparent;color:#fff}.win:has(.sports[data-team=mariners]) .mnav{--bar:#06222c}
+.has-win:has(.win.focus .sports) #mstatus{color:#fff}
+.sports .bar{display:flex;padding:0 16px!important;height:48px}.sports .bar-title{display:none}.sports .bar-tools,.seg.text{width:100%}.seg.text button{flex:1;height:30px;font-size:14px}
 .sports .content{padding:0 20px}.sp-head{padding:26px 0 14px}.sp-head h1{font-size:46px}.line li{padding:16px 0 16px 28px;grid-template-columns:1fr}.line li::before{top:21px}.mo h2,.callout strong,.guys>h2{font-size:27px}.mo p{font-size:16px}.callout{text-align:left;margin-top:8px;display:flex;align-items:baseline;gap:9px}.guys dl>div{grid-template-columns:1fr;gap:1px}
 .mail .bar{display:flex;height:48px;padding:0 10px!important;justify-content:flex-end}.mail .bar-title{display:none}.mail .tb{height:36px;font-size:16px}.compose{padding-bottom:var(--bot)}.row{min-height:48px;font-size:16px}
 .term .content{font-size:13px}.win:has(.term) .mnav{--bar:#1b1e24;--line:rgba(255,255,255,.1);color:#fff}.term td{padding-right:12px;white-space:normal!important}
