@@ -345,7 +345,7 @@ const photos = {
   mount(win, args) {
     const { os } = win, list = os.model.photos;
     const f = frame(win, { cls: 'photos', title: 'Photos', tools: `<label class="size" title="Thumbnail size">${sym('minus')}<input type="range" min="130" max="340" value="${os.pref('photoSize') || 210}" aria-label="Thumbnail size">${sym('plus')}</label>` });
-    f.title('Photos', `${list.length} photos`); win.setHash('photos');
+    f.title('Photos', `${list.length} photo${list.length === 1 ? '' : 's'}`); win.setHash('photos');
     f.content.innerHTML = `<div class="wall">${list.map((p, i) => `<button class="ph" data-i="${i}" aria-label="${esc(p.caption)}"><img src="${esc(img(p.src))}" alt="${esc(p.caption)}" decoding="async" draggable="false"><span>${esc(p.caption)}</span></button>`).join('')}</div>`;
     const wall = $('.wall', f.content), range = $('input', f.bar);
     const size = () => wall.style.setProperty('--h', range.value); size();
