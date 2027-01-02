@@ -376,3 +376,5 @@ input[type=range]::-moz-range-thumb{width:22px;height:16px;border:0;border-radiu
 
 /* over a dark wallpaper the menu bar is clear with white text, as on a Mac */
 :root[data-wall=dark] #menubar{--glass:rgba(12,14,30,calc(.12 + var(--tint)*.4));--glass-t:#f5f5f7;--glass-hi:rgba(255,255,255,.14);--glass-lo:rgba(0,0,0,.4)}
+
+.win.genie{contain:none;pointer-events:none}.win.genie .win-in{will-change:transform,clip-path}

@@ -95,7 +95,7 @@ function open(id, args = {}, from) {
   if (app.mount(w, args) === false) { wins.delete(key); order = order.filter(o => o !== w); node.remove(); focusTop(); return null; }
   chrome(w); focus(w, true); dock.sync();
   if (mobile()) { const r = from || iconRect(w.icon); r ? morph(w, r, full(), false) : 0; }
-  else { dock.bounce(w.icon); anim(w.inn, [{ transform: 'translate3d(0,14px,0) scale(.94)', opacity: 0 }, { opacity: 1, offset: .35 }, { transform: 'none', opacity: 1 }], 460, 'spring'); }
+  else { dock.bounce(w.icon); const d = fromDelta(w, launchRect(w)); anim(w.inn, [{ transform: `translate3d(${d.x}px,${d.y}px,0) scale(${d.s},${d.sy})`, opacity: 0 }, { opacity: 1, offset: .3 }, { transform: 'none', opacity: 1 }], 500, 'cubic-bezier(.16,.9,.24,1)'); }
   return w;
 }
 const homeLabel = w => { const i = order.indexOf(w); return i > 0 ? order[i - 1].title : 'Home'; };
@@ -105,19 +105,38 @@ async function close(w) {
   wins.delete(w.key); order = order.filter(o => o !== w); focusTop(); dock.sync();
   w.el.style.pointerEvents = 'none';
   if (mobile()) { const r = order.length ? null : iconRect(w.icon); r ? await morph(w, w.pull || full(), r, true) : await anim(w.inn, [{ transform: w.inn.style.transform || 'none', opacity: 1 }, { transform: 'translate3d(100%,0,0)', opacity: 1 }], 300); }
-  else await anim(w.inn, [{ transform: 'none', opacity: 1 }, { transform: 'scale(.95)', opacity: 0 }], 170, 'cubic-bezier(.4,0,1,1)');
+  else if (w.min) { } else await anim(w.inn, [{ transform: 'none', opacity: 1 }, { opacity: .85, offset: .35 }, { transform: 'translate3d(0,18px,0) scale(.86)', opacity: 0 }], 260, 'cubic-bezier(.4,0,.7,.2)');
   w.onClose?.(); w.el.remove();
 }
-function dockDelta(w) { const r = dock.rect(w.icon); return { x: r.left + r.width / 2 - (w.x + w.w / 2), y: r.top + r.height / 2 - (w.y + w.h / 2), s: r.width / w.w, sy: r.height / w.h }; }
+/* the icon a window grows out of: a desktop icon that was just clicked, otherwise its Dock icon */
+let pressed = null;
+addEventListener('pointerdown', e => { const n = e.target.closest?.('.dicon'); pressed = n ? { r: n.getBoundingClientRect(), t: performance.now() } : null; }, true);
+const launchRect = w => pressed && performance.now() - pressed.t < 1500 ? pressed.r : dock.rect(w.icon);
+const fromDelta = (w, r) => ({ x: r.left + r.width / 2 - (w.x + w.w / 2), y: r.top + r.height / 2 - (w.y + w.h / 2), s: r.width / w.w, sy: r.height / w.h });
+/* genie: the window's sides bend into a funnel that ends at the Dock icon, then the window pours down it */
+function genie(w) {
+  const r = dock.rect(w.icon), tx = r.left + r.width / 2 - w.x, ty = Math.max(w.h + 1, r.top + r.height / 2 - w.y), tw = r.width * .8, W = w.w, H = w.h, N = 22, F = 34;
+  const ease = t => t * t * (3 - 2 * t), clamp = t => Math.max(0, Math.min(1, t)), frames = [];
+  for (let f = 0; f <= F; f++) {
+    const t = f / F, bend = ease(clamp(t / .45)), pour = clamp((t - .25) / .75) ** 1.7;
+    const top = ty * pour, bottom = H + (ty - H) * ease(clamp(t / .6)), span = Math.max(2, bottom - top), L = [], R = [];
+    for (let i = 0; i <= N; i++) {
+      const y = top + span * i / N, k = bend * ease(clamp(y / ty)), p = (i / N * 100).toFixed(2) + '%';
+      L.push(((tx - tw / 2) * k).toFixed(1) + 'px ' + p);
+      R.unshift((W + (tx + tw / 2 - W) * k).toFixed(1) + 'px ' + p);
+    }
+    frames.push({ transform: `translate3d(0,${top.toFixed(1)}px,0) scale(1,${(span / H).toFixed(4)})`, clipPath: `polygon(${L.join(',')},${R.join(',')})`, opacity: t > .92 ? (1 - t) / .08 : 1, transformOrigin: '0 0' });
+  }
+  return frames;
+}
 async function minimize(w) {
   if (w.min || mobile()) return; w.min = true; focusTop(); dock.sync();
-  const d = dockDelta(w);
-  await anim(w.inn, [{ transform: 'none', opacity: 1 }, { transform: `translate3d(${d.x * .35}px,${d.y * .35}px,0) scale(.62,.74)`, opacity: 1, offset: .4 }, { transform: `translate3d(${d.x}px,${d.y}px,0) scale(${d.s},${d.sy})`, opacity: 0 }], 380, 'cubic-bezier(.45,.05,.3,1)');
+  if (!calm()) { w.el.classList.add('genie'); await anim(w.inn, genie(w), 560, 'linear'); w.el.classList.remove('genie'); }
   if (w.min) w.el.hidden = true;
 }
-function restore(w) {
-  w.min = false; w.el.hidden = false; focus(w); dock.sync(); const d = dockDelta(w);
-  anim(w.inn, [{ transform: `translate3d(${d.x}px,${d.y}px,0) scale(${d.s},${d.sy})`, opacity: 0 }, { opacity: 1, offset: .25 }, { transform: 'none', opacity: 1 }], 480, 'spring');
+async function restore(w) {
+  w.min = false; w.el.hidden = false; focus(w); dock.sync();
+  if (!calm()) { w.el.classList.add('genie'); await anim(w.inn, genie(w).reverse(), 520, 'linear'); w.el.classList.remove('genie'); }
 }
 function setRect(w, r, animate = true) { // size lands once, then a transform carries the eye there
   const o = { x: w.x, y: w.y, w: w.w, h: w.h }; Object.assign(w, { x: r0(r.x), y: r0(r.y), w: r0(r.w), h: r0(r.h) }); place(w);
@@ -367,7 +386,7 @@ const dock = {
  * ------------------------------------------------------------------ */
 function desktop() {
   const n = $('#desk');
-  n.innerHTML = Object.entries(FOLDERS).map(([id, f]) => `<button class="dicon" data-folder="${id}">${folderThumb(f.glyph)}<span>${esc(f.name)}</span></button>`).join('') + `<button class="dicon" data-photo><span class="th shot port"><img src="../${esc(model.photos[0].src)}" alt="" draggable="false"></span><span>${esc(model.photos[0].caption)}</span></button>`;
+  n.innerHTML = Object.entries(FOLDERS).map(([id, f]) => `<button class="dicon" data-folder="${id}">${folderThumb(f.glyph)}<span>${esc(f.name)}</span></button>`).join('') ;
   const run = b => b.dataset.folder ? open('finder', { folder: b.dataset.folder }) : open('photos', { i: 0 }), pick = b => $$('.dicon', n).forEach(o => o.classList.toggle('on', o === b));
   $$('.dicon', n).forEach(b => {
     b.x = b.y = 0;
@@ -388,7 +407,7 @@ function desktop() {
  * ------------------------------------------------------------------ */
 function homeScreen() {
   const d = model.data, name = id => APPS[id]?.name || { linkedin: 'LinkedIn', github: 'GitHub' }[id], ic = id => `<button class="app-ic" data-app="${id}">${ICONS[id]()}<span>${esc(name(id))}</span></button>`, tray = ['finder', 'safari', 'mail', 'photos'];
-  $('#home').innerHTML = `<div class="h-main"><button class="widget" data-app="about"><img src="../${esc(d.photos[0].src)}" alt=""><span><b>${esc(d.name)}</b>${d.facts.map(f => `<i>${esc(f)}</i>`).join('')}</span></button><div class="h-grid">${[...DOCK, 'linkedin', 'github'].filter(i => !tray.includes(i)).map(ic).join('')}</div></div><button class="h-search">${sym('search')}Search</button><div class="h-dock glass">${tray.map(ic).join('')}</div>`;
+  $('#home').innerHTML = `<div class="h-main"><button class="widget" data-app="about"><span><b>${esc(d.name)}</b>${d.facts.map(f => `<i>${esc(f)}</i>`).join('')}</span></button><div class="h-grid">${[...DOCK, 'linkedin', 'github'].filter(i => !tray.includes(i)).map(ic).join('')}</div></div><button class="h-search">${sym('search')}Search</button><div class="h-dock glass">${tray.map(ic).join('')}</div>`;
   $('#home').addEventListener('click', e => { const b = e.target.closest('[data-app]'); if (b) { const id = b.dataset.app; if (!APPS[id]) return link(id); const r = b.classList.contains('widget') ? b.getBoundingClientRect() : null; open(id, {}, r && { x: r.left, y: r.top, w: r.width, h: r.height }); } else if (e.target.closest('.h-search')) spot.open(); });
   $('#mhome').onclick = goHome;
   let y = null; $('#mhome').addEventListener('touchstart', e => y = e.touches[0].clientY, { passive: true }); $('#mhome').addEventListener('touchmove', e => { if (y !== null && y - e.touches[0].clientY > 24) { y = null; goHome(); } }, { passive: true });

@@ -314,7 +314,7 @@ const about = {
       cls: 'about', title: 'About Me',
       side: sideItem('me', 'profile', sym('person'), '#0a84ff') + `<h3>Rounds</h3>` + chapters.map((c, i) => sideItem(c.id, c.round, sym(icons[i % 4][0]), icons[i % 4][1])).join('')
     });
-    f.content.innerHTML = `<section class="hero" id="ch-me" data-ch="me"><img src="${esc(img(data.photos[0].src))}" alt="${esc(data.name)}" width="132" height="165"><div><h1>${esc(data.name)}</h1><p class="tag">${esc(data.tagline)}</p><ul>${data.facts.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="acts"><button class="btn pri" data-mail>Email</button><button class="btn" data-l="linkedin">LinkedIn</button><button class="btn" data-l="github">GitHub</button></div></div></section>
+    f.content.innerHTML = `<section class="hero" id="ch-me" data-ch="me"><div><h1>${esc(data.name)}</h1><p class="tag">${esc(data.tagline)}</p><ul>${data.facts.map(x => `<li>${esc(x)}</li>`).join('')}</ul><div class="acts"><button class="btn pri" data-mail>Email</button><button class="btn" data-l="linkedin">LinkedIn</button><button class="btn" data-l="github">GitHub</button></div></div></section>
       <p class="intro">${esc(data.about.intro)}</p>
       <div class="rounds">${chapters.map((c, i) => `<section class="round" data-ch="${c.id}" style="--c:${icons[i % 4][1]}"><div class="rd"><span class="rd-ic">${sym(icons[i % 4][0])}</span><h2>${esc(c.round)}</h2></div><div class="rd-body"><h3>${esc(c.title)}</h3>${c.html}</div></section>`).join('')}</div>`;
     extLinks(f.content);
