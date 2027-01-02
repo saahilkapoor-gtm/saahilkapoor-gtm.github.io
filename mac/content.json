@@ -12,8 +12,44 @@
  },
  "photos": [
   {
+   "src": "photos/headshot.jpg",
+   "caption": "that's me"
+  },
+  {
+   "src": "photos/warm-trip.jpg",
+   "caption": "mexico"
+  },
+  {
+   "src": "photos/dinner.jpg",
+   "caption": "my 21st birthday dinner"
+  },
+  {
+   "src": "photos/syracuse.jpg",
+   "caption": "syracuse"
+  },
+  {
+   "src": "photos/new-york.jpg",
+   "caption": "new york, when my dad visited"
+  },
+  {
+   "src": "photos/mothers-day.jpg",
+   "caption": "mother's day 2026"
+  },
+  {
+   "src": "photos/prague.jpg",
+   "caption": "prague"
+  },
+  {
+   "src": "photos/sicily.jpg",
+   "caption": "sicily"
+  },
+  {
    "src": "photos/edinburgh.jpg",
    "caption": "arthur's seat, edinburgh, 6am"
+  },
+  {
+   "src": "photos/morocco.jpg",
+   "caption": "morocco"
   }
  ],
  "about": {
@@ -116,7 +152,7 @@
    }
   ]
  },
- "chpr": "<h2>chpr</h2><p class=\"when\">my first venture \u00b7 london, spring 2026</p> <p>it started in an entrepreneurship class. a friend and i had to write a 35-page business plan and pitch the idea. we took it further: we talked to our professor, incorporated as a delaware c corp and built it on the balcony of my room, looking out over london.</p> <p>the goal was to make college money simple: one hub for dues and other payments to the groups you're part of, plus splitting bills.</p> <p>venmo's moat was too high. but we really tried to build a company.</p>",
+ "chpr": "<h2>chpr</h2><p class=\"when\">my first venture · london, spring 2026</p> <p>it started in an entrepreneurship class. a friend and i had to write a 35-page business plan and pitch the idea. we took it further: we talked to our professor, incorporated as a delaware c corp and built it on the balcony of my room, looking out over london.</p> <p>the goal was to make college money simple: one hub for dues and other payments to the groups you're part of, plus splitting bills.</p> <p>venmo's moat was too high. but we really tried to build a company.</p>",
  "caseStudies": {
   "intro": "six companies i'm studying, each in a short deck built from public information.",
   "list": [
