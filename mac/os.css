@@ -34,7 +34,7 @@ body.dragging{cursor:grabbing}body.dragging iframe{pointer-events:none}
 
 /* ---------- wallpaper and name ---------- */
 #wall,#shade,#desktop,#windows,#layer{position:fixed;inset:0}
-#wall{background:linear-gradient(#7fa8c4 0,#bcd0d3 38%,#6f8f6d 58%,#35573f 100%)}
+#wall{background:linear-gradient(#06070e 0,#14163a 45%,#101a46 70%,#080a1a 100%)}
 #wall img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #shade{background:radial-gradient(60% 46% at 50% 40%,rgba(8,16,24,.38),rgba(8,16,24,.12) 60%,transparent),linear-gradient(rgba(8,16,24,.16),transparent 22%);pointer-events:none}
 [data-theme=dark] #shade{background-color:rgba(6,10,16,.34)}
@@ -95,7 +95,7 @@ body.dragging{cursor:grabbing}body.dragging iframe{pointer-events:none}
 .cc-tiles [aria-pressed=true] .sym{background:var(--blue);color:#fff}
 .cc-row{padding:11px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:8px 9px;align-items:center;font-size:12px}
 .cc-row>span{grid-column:1/-1;font-weight:600}.cc-row small{font-size:11px;opacity:.65}
-.walls>div{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.walls>div{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
 .walls button{font-size:11px;text-align:center;line-height:1.25}.walls em{font-style:normal;opacity:.75;display:block;padding-top:6px}
 .walls img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:linear-gradient(#8fb2c8,#4d7355)}
 .walls [aria-pressed=true] img{box-shadow:0 0 0 2px var(--glass),0 0 0 4.500px var(--blue)}.walls [aria-pressed=true] em{opacity:1}
@@ -373,3 +373,6 @@ input[type=range]::-moz-range-thumb{width:22px;height:16px;border:0;border-radiu
 .calm *,.calm *::before,.calm *::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important}}
 @media (max-width:900px){#clock{padding-left:4px}.spot{width:min(620px,92vw);margin-left:calc(min(620px,92vw)/-2)}}
+
+/* over a dark wallpaper the menu bar is clear with white text, as on a Mac */
+:root[data-wall=dark] #menubar{--glass:rgba(12,14,30,calc(.12 + var(--tint)*.4));--glass-t:#f5f5f7;--glass-hi:rgba(255,255,255,.14);--glass-lo:rgba(0,0,0,.4)}

@@ -83,6 +83,11 @@ export const ICONS = {
   github: squircle('#4a4f5a', '#15181d', `
 <g fill="none" stroke="#fff" stroke-width="5.200" stroke-linecap="round"><path d="M35 34v32"/><path d="M65 42q0 13-15 13-15 0-15 9" stroke="#8ea2ff"/></g><circle cx="35" cy="29" r="8" fill="#fff"/><circle cx="35" cy="71" r="8" fill="#fff"/><circle cx="65" cy="35" r="8" fill="#8ea2ff"/>`)
 };
+// the dock and home screen use the apps' own icon artwork (PNG) instead of the drawn versions
+for (const k of ['finder','about','photos','safari','keynote','maps','sports','mail','notes','terminal','linkedin','github']) {
+  if (ICONS[k]) ICONS[k] = () => `<img class="ic" src="./icons/${k}.png" alt="" width="256" height="256" decoding="async" draggable="false">`;
+}
+
 
 /* ---------- symbols: 20 x 20 line glyphs ---------- */
 const S = {

@@ -48,13 +48,13 @@ function gesture(node, { start, move, end, slop = 3 }) {
 }
 
 /* ---------- appearance ---------- */
-const WALLS = [{ id: '16', name: 'Mountain Course' }, { id: '22', name: 'Ocean Cliffs' }, { id: '18', name: 'Links at Sunset' }];
+const WALLS = [{ id: 'dark', name: 'Dark Waves' }, { id: '16', name: 'Mountain Course' }, { id: '22', name: 'Ocean Cliffs' }, { id: '18', name: 'Links at Sunset' }];
 const dark = () => root.dataset.theme === 'dark';
 function setTheme(t, save = true) { root.dataset.theme = t; if (save) pref('theme', t); $('meta[name=theme-color]').content = t === 'dark' ? '#101114' : '#f4f5f7'; ccSync(); }
 let wallId = null;
 function setWall(id, save = true) {
-  if (!WALLS.some(w => w.id === id)) id = '16';
-  if (id === wallId) return; wallId = id; if (save) pref('wall', id);
+  if (!WALLS.some(w => w.id === id)) id = 'dark';
+  if (id === wallId) return; wallId = id; if (save) pref('wall', id); root.dataset.wall = id;
   const im = new Image(); im.alt = ''; im.decoding = 'async'; im.draggable = false; im.src = `./wp/${id}.jpg`;
   im.onload = async () => { if (wallId !== id) return; const wall = $('#wall'), old = [...wall.children]; wall.append(im); await anim(im, [{ opacity: 0 }, { opacity: 1 }], old.length ? 700 : 450, 'ease'); old.forEach(o => o.remove()); };
   ccSync();
@@ -472,7 +472,7 @@ const skipClick = e => { e.stopPropagation(); e.preventDefault(); boot.skip(); }
 const os = { open, link, route, anim, pref, mobile, calm, dark, setTheme, apps: () => Object.values(APPS).filter(a => !a.parent), get model() { return model; } };
 async function start() {
   root.classList.toggle('calm', calm()); if (pref('glass')) root.style.setProperty('--tint', pref('glass') / 100);
-  setTheme(pref('theme') || (darkMQ.matches ? 'dark' : 'light'), false); setWall(pref('wall') || '16', false);
+  setTheme(pref('theme') || (darkMQ.matches ? 'dark' : 'light'), false); setWall(pref('wall') || 'dark', false);
   darkMQ.addEventListener('change', () => { if (!pref('theme')) setTheme(darkMQ.matches ? 'dark' : 'light', false); });
   calmMQ.addEventListener('change', () => root.classList.toggle('calm', calm()));
   try { const r = await fetch('./content.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); model = buildModel(await r.json()); }
