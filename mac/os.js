@@ -496,14 +496,15 @@ async function start() {
   calmMQ.addEventListener('change', () => root.classList.toggle('calm', calm()));
   try { const r = await fetch('./content.json', { cache: 'no-cache' }); if (!r.ok) throw new Error(r.status); model = buildModel(await r.json()); }
   catch (e) { console.error(e); boot.on = false; body.classList.remove('boot'); $('#sig').innerHTML = '<p class="fail">content.json could not be loaded. Check that it sits next to index.html and that the page is served over http.</p>'; return; }
-  document.title = model.data.name; $('#tagline').textContent = model.data.tagline; $('meta[name=description]').content = model.data.tagline;
+  document.title = model.data.name; $('meta[name=description]').content = model.data.tagline;
   $$('[data-sym]').forEach(n => n.innerHTML = sym(n.dataset.sym));
   $('#mb-search').onclick = () => spot.open(); $$('[data-cc]').forEach(b => b.onclick = () => cc.open());
   dock.build(); desktop(); homeScreen(); bar.sync(); clock();
   const first = !session('boot') && !calm(); if (first) addEventListener('pointerdown', skipClick, true);
   const svg = await signature();
   if (first) { $('#sig').classList.add('ink'); await boot.play(svg); } else body.classList.add('instant');
-  $('#sig').classList.add('ink', 'done'); session('boot', '1'); boot.on = false; removeEventListener('pointerdown', skipClick, true);
+  if (first) await $('#sig').animate([{ opacity: 1 }, { opacity: 0, transform: 'translateY(-50%) scale(1.04)' }], { duration: boot.skipped ? 160 : 420, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => { });
+  $('#sig').classList.remove('ink'); session('boot', '1'); boot.on = false; removeEventListener('pointerdown', skipClick, true);
   body.classList.remove('boot'); route(location.hash);
   setTimeout(() => body.classList.remove('instant'), 100);
 }

@@ -17,9 +17,9 @@ input,textarea{font-size:16px!important}
 
 /* ---------- home screen ---------- */
 #shade{background:linear-gradient(rgba(8,16,24,.42),rgba(8,16,24,.12) 42%,rgba(8,16,24,.3))}
-#sig{top:calc(var(--top) + 12px + 7.500vh);transition:transform .45s var(--ease),opacity .3s}#sig-art{width:min(76vw,340px)}#sig-art path{stroke-width:6}#tagline{font-size:14px;text-align:center;padding:0 24px}
+#sig{top:44%}#sig-art{width:min(76vw,340px)}#sig-art path{stroke-width:6}
 .has-win #sig{opacity:0}
-#home{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(var(--top) + 15vh + 50px) 0 calc(14px + env(safe-area-inset-bottom));transition:transform .5s var(--ease),opacity .4s;color:#fff;z-index:5;pointer-events:none}
+#home{position:fixed;inset:0;display:flex;flex-direction:column;padding:calc(var(--top) + 18px) 0 calc(14px + env(safe-area-inset-bottom));transition:transform .5s var(--ease),opacity .4s;color:#fff;z-index:5;pointer-events:none}
 #home>*{pointer-events:auto}
 .has-win #home{transform:scale(.9);opacity:.35}#home.flat{transform:none!important}
 .has-win:has(.win.pulling) #home{opacity:.8}
@@ -31,7 +31,7 @@ input,textarea{font-size:16px!important}
 .app-ic{width:78px;display:grid;justify-items:center;gap:5px;font-size:12px;font-weight:500;text-align:center;white-space:nowrap}.app-ic .ic{width:64px;height:64px;transition:opacity .15s}.app-ic:active .ic{opacity:.65}.app-ic span{text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .h-search{align-self:center;display:flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:15px;background:rgba(20,24,30,.42);font-size:13px;font-weight:500;margin:12px 0}.h-search .sym{width:13px;height:13px;stroke-width:2}
 .h-dock{margin:0 11px;padding:13px 8px;border-radius:34px;display:flex;justify-content:space-around;box-shadow:inset 0 0 0 .5px var(--glass-hi),inset 0 1px 0 var(--glass-hi)}.h-dock span{display:none}.h-dock .app-ic{width:66px}
-@media (max-height:700px){#home{padding-top:calc(var(--top) + 15vh + 36px)}.h-main{gap:12px}.widget{padding:9px 11px}.widget img{width:46px;height:56px;border-radius:11px}.h-grid{gap:10px 0}.app-ic .ic{width:56px;height:56px}.h-dock{padding:9px 8px}.h-search{margin:8px 0}#tagline{font-size:13px}}
+@media (max-height:700px){#home{padding-top:calc(var(--top) + 15vh + 36px)}.h-main{gap:12px}.widget{padding:9px 11px}.widget img{width:46px;height:56px;border-radius:11px}.h-grid{gap:10px 0}.app-ic .ic{width:56px;height:56px}.h-dock{padding:9px 8px}.h-search{margin:8px 0}}
 
 /* ---------- apps ---------- */
 #windows{z-index:10}
