@@ -1,0 +1,1994 @@
+{
+ "name": "saahil kapoor",
+ "tagline": "part seller, part engineer. i build go-to-market.",
+ "facts": [
+  "syracuse senior, graduating may 2027",
+  "gtm intern at redrob, june to december 2026"
+ ],
+ "links": {
+  "email": "sakapoor@syr.edu",
+  "linkedin": "https://www.linkedin.com/in/saahilkapoor",
+  "github": "https://github.com/saahilkapoor-gtm"
+ },
+ "photos": [
+  {
+   "src": "photos/headshot.jpg",
+   "caption": "that's me"
+  },
+  {
+   "src": "photos/warm-trip.jpg",
+   "caption": "mexico"
+  },
+  {
+   "src": "photos/dinner.jpg",
+   "caption": "my 21st birthday dinner"
+  },
+  {
+   "src": "photos/syracuse.jpg",
+   "caption": "syracuse"
+  },
+  {
+   "src": "photos/new-york.jpg",
+   "caption": "new york, when my dad visited"
+  },
+  {
+   "src": "photos/mothers-day.jpg",
+   "caption": "mother's day 2026"
+  },
+  {
+   "src": "photos/prague.jpg",
+   "caption": "prague"
+  },
+  {
+   "src": "photos/sicily.jpg",
+   "caption": "sicily"
+  },
+  {
+   "src": "photos/edinburgh.jpg",
+   "caption": "arthur's seat, edinburgh, 6am"
+  },
+  {
+   "src": "photos/morocco.jpg",
+   "caption": "morocco"
+  }
+ ],
+ "about": {
+  "intro": "my story so far, told as funding rounds.",
+  "chapters": [
+   {
+    "round": "pre-seed",
+    "html": "<p>growing up</p><p>i was born in california, moved to seattle for six years, then moved back to california. my love for the seahawks and mariners started in seattle.</p> <p>as a kid i wanted to do broadcast and digital journalism, so i made <a class=\"link\" href=\"https://www.youtube.com/@thehawkalert5602\">the hawk alert</a>, a seahawks podcast on youtube.</p> <p>one of my favorite things was rebuilding teams in madden, from the ground up and under the salary cap.</p>"
+   },
+   {
+    "round": "seed",
+    "html": "<p>finding sales and startups</p><p>my mom has been a vc for the last 10 years. my cousin worked in sales at hex, and talking with him introduced me to sales.</p> <p>you are always selling. even getting a job means answering one question: why should we choose you?</p> <p>i love a fast startup environment and watching something get built from the ground up. i knew i wanted to work in technology. when i asked where i would fit best, the answer was sales.</p> <p>i also cold called at a commercial real estate brokerage in dallas. real estate runs in the family on my dad's side.</p>"
+   },
+   {
+    "round": "series a",
+    "html": "<p>redrob, and a big 2026</p><p>i interned at redrob, with the summer in new york city.</p> <p>i also studied abroad in london for half the year and visited my dad in japan. four continents in one year.</p>"
+   },
+   {
+    "round": "what's next",
+    "html": "<p>the role i want</p><p>i want an sdr role at a series b or series c company with a lean sales team of about 20 to 30 people, booking meetings for account executives under a leader with a record of good exits.</p> <p>most of all, i want to learn from the salespeople: what they do, how and why they do it, and how they got into their roles.</p>"
+   }
+  ]
+ },
+ "work": [
+  {
+   "company": "redrob",
+   "role": "gtm intern",
+   "dates": "june to december 2026",
+   "html": "<div class=\"in\"><dl class=\"tally\"><div><dt>cold calls</dt><dd>4,000+</dd></div><div><dt>sqls</dt><dd>68</dd></div><div><dt>partnership meetings</dt><dd>20</dd></div></dl> <div class=\"did\"><div class=\"prose\"><p>i worked on university partnerships. redrob set out to bring micro-credentials to students in india, with a proctored portal and certifications in robotics, cybersecurity, data science, computer science, ai and machine learning. i reached out to universities and built relationships with them.</p> <p>in the summer the intern cohort booked 25 meetings. i booked 13, more than all the other interns combined.</p></div> <div><ul><li>ranked as the #1 intern</li><li>received a return offer</li><li>automated outbound cold email</li></ul><p><span class=\"soft\">tools i used</span><br>clay, apollo and its dialer, lemlist, salesforce, neverbounce, claude</p></div></div> <div class=\"race\"><p><span>me</span><i></i><b>13</b></p><p class=\"rest\"><span>all other interns combined</span><i></i><b>12</b></p></div></div>"
+  },
+  {
+   "company": "replit",
+   "role": "campus ambassador",
+   "dates": "2026 to 2027 school year",
+   "html": "<div class=\"in\"><div class=\"did\"><div class=\"prose\"><p class=\"soft\">what replit does</p><p>replit lets you describe an app or website in plain language, and its ai agent builds and publishes it.</p></div><div class=\"prose\"><p class=\"soft\">what i do</p><p>i'm expanding replit on campus. i show students how they can use it, and i set up events on campus and with my high school.</p></div></div></div>"
+  },
+  {
+   "company": "clay",
+   "role": "campus ambassador",
+   "dates": "2026 to 2027 school year",
+   "html": "<div class=\"in\"><div class=\"did\"><div class=\"prose\"><p class=\"soft\">what clay does</p><p>clay helps companies find the right customers and reach them, using their own data and outside signals.</p></div><div class=\"prose\"><p class=\"soft\">what i do</p><p>i show students how they can use clay, and i set up events on campus and with my high school.</p></div></div></div>"
+  },
+  {
+   "company": "chex.ai",
+   "role": "gtm intern",
+   "dates": "summer 2025",
+   "html": "<div class=\"in\"><div class=\"did\"><div class=\"prose\"><p class=\"soft\">what chex.ai does</p><p>chex.ai uses ai to inspect vehicles. you take photos with a phone, and it detects damage and writes the report.</p></div><div class=\"prose\"><p class=\"soft\">what i did</p><p>i was the only sdr, in charge of presenting the product to prospects.</p></div></div></div>"
+  },
+  {
+   "company": "venture",
+   "role": "intern, commercial real estate brokerage, dallas",
+   "dates": "summer 2025",
+   "html": "<div class=\"in\"><div class=\"did\"><div class=\"prose\"><p class=\"soft\">what venture does</p><p>venture commercial real estate is a dallas firm focused on retail and mixed-use projects. it represents landlords and tenants, manages property and handles investment sales.</p></div><div class=\"prose\"><p class=\"soft\">what i did</p><p>i made cold calls and learned commercial real estate.</p></div></div></div>"
+  },
+  {
+   "company": "deque systems",
+   "role": "gtm intern",
+   "dates": "summer 2024",
+   "html": "<div class=\"in\"><div class=\"did\"><div class=\"prose\"><p class=\"soft\">what deque does</p><p>deque makes tools, training and audits that help teams build accessible websites and apps. it also hosts axe-con, a digital accessibility conference.</p></div><div class=\"prose\"><p class=\"soft\">what i did</p><p>i worked on the marketing side: taking deque's product to market through social media, and promoting axe-con.</p></div></div></div>"
+  },
+  {
+   "company": "lefty sports cards",
+   "role": "card sales, local card shop",
+   "dates": "september 2022 to february 2023",
+   "html": "<div class=\"in\"><div class=\"did\"><div class=\"prose\"><p class=\"soft\">what i did</p><p>this is where i started selling: baseball cards, at a local card shop. i left when my high school baseball season started.</p></div></div></div>"
+  }
+ ],
+ "projects": {
+  "intro": "five things i've built around sales, go-to-market and security, and my first venture.",
+  "items": [
+   {
+    "name": "vex",
+    "blurb": "turns an actively exploited cve into a personal pitch for someone on a security team. try it with an example company.",
+    "page": "https://saahilkapoor-gtm.github.io/projects/vex.html",
+    "img": "images/vex-pitch.png"
+   },
+   {
+    "name": "relay",
+    "blurb": "playbooks that turn a product and ideal customer into a prospecting plan and draft outreach, with search strings for sales navigator, apollo and clay and a check on each message before you send it.",
+    "page": "https://saahilkapoor-gtm.github.io/projects/relay.html",
+    "img": "images/relay.png"
+   },
+   {
+    "name": "cadence",
+    "blurb": "rehearse a cold call, then see what you did well and what to fix before dialing a real lead.",
+    "page": "https://saahilkapoor-gtm.github.io/projects/cadence.html",
+    "img": "images/cadence.png"
+   },
+   {
+    "name": "deal desk",
+    "blurb": "battle cards, live call prompts and follow-up summaries for sales calls.",
+    "page": "https://saahilkapoor-gtm.github.io/projects/deal-desk.html",
+    "img": "images/deal-desk.png"
+   },
+   {
+    "name": "stackyard",
+    "blurb": "a prototype that shows a startup which ai tools earn their price.",
+    "page": "https://saahilkapoor-gtm.github.io/projects/stackyard.html",
+    "img": "images/stackyard.png"
+   },
+   {
+    "name": "chpr",
+    "blurb": "my first venture: one app for splitting bills and paying the groups you're in at college. london, spring 2026.",
+    "page": "https://saahilkapoor-gtm.github.io/projects/chpr.html",
+    "img": "images/chpr.png"
+   }
+  ]
+ },
+ "chpr": "<h2>chpr</h2><p class=\"when\">my first venture · london, spring 2026</p> <p>it started in an entrepreneurship class. a friend and i had to write a 35-page business plan and pitch the idea. we took it further: we talked to our professor, incorporated as a delaware c corp and built it on the balcony of my room, looking out over london.</p> <p>the goal was to make college money simple: one hub for dues and other payments to the groups you're part of, plus splitting bills.</p> <p>venmo's moat was too high. but we really tried to build a company.</p>",
+ "caseStudies": {
+  "intro": "seven companies i'm studying, each told as a short story built from public information.",
+  "list": [
+   {
+    "id": "cognition",
+    "name": "cognition",
+    "what": "makes devin, an ai software engineer",
+    "number": "$78b valuation, december 2026",
+    "co": {
+     "logo": "./logos/cognition.svg",
+     "brand": "#3969ca",
+     "bg": "#0e1016",
+     "ink": "#ffffff",
+     "paper": "#ffffff",
+     "text": "#14161c",
+     "logoOnCover": "chip"
+    }
+   },
+   {
+    "id": "replit",
+    "name": "replit",
+    "what": "build apps by describing them",
+    "number": "$9b valuation, march 2026",
+    "co": {
+     "logo": "./logos/replit.png",
+     "brand": "#ff3c00",
+     "bg": "#141414",
+     "ink": "#ffffff",
+     "paper": "#fbf8f5",
+     "text": "#191818",
+     "logoOnCover": "chip"
+    }
+   },
+   {
+    "id": "runlayer",
+    "name": "runlayer",
+    "what": "the control layer for ai",
+    "number": "$132m raised in total, december 2026",
+    "co": {
+     "logo": "./logos/runlayer.png",
+     "brand": "#a48977",
+     "bg": "#1a1614",
+     "ink": "#ffffff",
+     "paper": "#faf8f6",
+     "text": "#1a1614",
+     "logoOnCover": "plain"
+    }
+   },
+   {
+    "id": "clay",
+    "name": "clay",
+    "what": "go-to-market data and automation",
+    "number": "$7.1b valuation, september 2026",
+    "co": {
+     "logo": "./logos/clay.png",
+     "brand": "#0b5943",
+     "bg": "#f1efea",
+     "ink": "#0e1a16",
+     "paper": "#ffffff",
+     "text": "#0e1a16",
+     "logoOnCover": "plain"
+    }
+   },
+   {
+    "id": "apollo",
+    "name": "apollo",
+    "what": "sales data and engagement platform",
+    "number": "$1.6b valuation, august 2023",
+    "co": {
+     "logo": "./logos/apollo.svg",
+     "brand": "#d6dc00",
+     "bg": "#ebf212",
+     "ink": "#101010",
+     "paper": "#ffffff",
+     "text": "#101010",
+     "logoOnCover": "plain"
+    }
+   },
+   {
+    "id": "blacksmith",
+    "name": "blacksmith",
+    "what": "ci cloud for code validation",
+    "number": "$1b valuation, october 2026",
+    "co": {
+     "logo": "./logos/blacksmith.svg",
+     "brand": "#f0fb29",
+     "bg": "#202020",
+     "ink": "#ffffff",
+     "paper": "#ffffff",
+     "text": "#202020",
+     "logoOnCover": "chip"
+    }
+   },
+   {
+    "id": "parallel",
+    "name": "parallel",
+    "what": "web infrastructure for ai agents",
+    "number": "$2b valuation, april 2026",
+    "co": {
+     "logo": "./logos/parallel.svg",
+     "brand": "#ff590a",
+     "bg": "#f4f2ed",
+     "ink": "#1d1c1a",
+     "paper": "#ffffff",
+     "text": "#1d1c1a",
+     "logoOnCover": "plain"
+    }
+   }
+  ],
+  "investors": [
+   "tomasz tunguz theory ventures",
+   "bogomil balkansky sequoia",
+   "khosla ventures",
+   "capitalg"
+  ],
+  "decks": {
+   "cognition": [
+    {
+     "type": "cover",
+     "hook": "what if every engineer could hand the backlog to a teammate that writes the code?",
+     "sub": "cognition makes devin, an ai software engineer"
+    },
+    {
+     "type": "problem",
+     "title": "the problem",
+     "lead": "companies need far more software than their engineers have time to build.",
+     "points": [
+      {
+       "h": "products wait",
+       "p": "good ideas sit in the backlog."
+      },
+      {
+       "h": "upgrades slip",
+       "p": "the big, dull migrations keep getting pushed."
+      },
+      {
+       "h": "holes stay open",
+       "p": "security fixes wait for someone to be free."
+      }
+     ],
+     "src": {
+      "label": "cognition, series e",
+      "url": "https://cognition.com/blog/series-e"
+     }
+    },
+    {
+     "type": "what",
+     "title": "what they do",
+     "oneLiner": "you give devin a task, and it plans, writes, tests and ships the code.",
+     "points": [
+      {
+       "h": "works where you work",
+       "p": "you can ask it from slack, github or linear."
+      },
+      {
+       "h": "checks itself",
+       "p": "it runs on its own computer and tests in its own browser."
+      },
+      {
+       "h": "an editor too",
+       "p": "cognition bought windsurf, a code editor, in july 2025."
+      }
+     ],
+     "who": "bought by engineering teams, from startups to big banks.",
+     "src": {
+      "label": "cognition.ai",
+      "url": "https://cognition.ai/"
+     }
+    },
+    {
+     "type": "explainer",
+     "title": "how it works, by example",
+     "steps": [
+      {
+       "label": "ask",
+       "caption": "someone on the team describes a bug in plain words.",
+       "visual": {
+        "kind": "chat",
+        "from": "a teammate, in slack",
+        "text": "checkout crashes on mobile. can you fix it?",
+        "reply": "on it. reproducing the crash first."
+       }
+      },
+      {
+       "label": "plan",
+       "caption": "devin breaks the job into steps before it touches anything.",
+       "visual": {
+        "kind": "flow",
+        "nodes": [
+         "reproduce",
+         "find cause",
+         "fix",
+         "test",
+         "pull request"
+        ],
+        "active": 1
+       }
+      },
+      {
+       "label": "build",
+       "caption": "it writes the fix and runs the tests itself.",
+       "visual": {
+        "kind": "terminal",
+        "lines": [
+         "$ reproduce checkout on a phone",
+         "crash found in the payment form",
+         "$ edit payment form",
+         "$ run tests",
+         "all tests pass"
+        ]
+       }
+      },
+      {
+       "label": "review",
+       "caption": "a person checks the work and decides whether it ships.",
+       "visual": {
+        "kind": "list",
+        "title": "pull request: fix mobile checkout",
+        "rows": [
+         {
+          "t": "bug reproduced",
+          "s": "done",
+          "tone": "ok"
+         },
+         {
+          "t": "fix written",
+          "s": "done",
+          "tone": "ok"
+         },
+         {
+          "t": "tests",
+          "s": "passing",
+          "tone": "ok"
+         },
+         {
+          "t": "human review",
+          "s": "waiting on you",
+          "tone": "warn"
+         }
+        ]
+       }
+      },
+      {
+       "label": "scale",
+       "caption": "now picture many of these running at once.",
+       "visual": {
+        "kind": "stat",
+        "value": "14,000",
+        "label": "engineers at citi have devin, says cognition"
+       }
+      }
+     ],
+     "src": {
+      "label": "cognition, december 2026",
+      "url": "https://cognition.com/blog/cognition-at-78b"
+     }
+    },
+    {
+     "type": "numbers",
+     "title": "how fast it is moving",
+     "stats": [
+      {
+       "v": "$1.4b+",
+       "l": "revenue run-rate, december 2026, up from nearly $900m in september"
+      },
+      {
+       "v": "95%",
+       "l": "more devin pull requests merged per day than in september"
+      },
+      {
+       "v": "~20%",
+       "l": "of devin sessions now involve security work"
+      }
+     ],
+     "note": "company figures",
+     "src": {
+      "label": "cognition, december 2026",
+      "url": "https://cognition.com/blog/cognition-at-78b"
+     }
+    },
+    {
+     "type": "customers",
+     "title": "who uses it",
+     "names": [
+      "nvidia",
+      "citi",
+      "goldman sachs",
+      "mercedes-benz",
+      "ge aerospace",
+      "nasa",
+      "us navy",
+      "mercor"
+     ],
+     "story": {
+      "h": "citi",
+      "p": "put devin in front of 14,000 engineers. cognition reports 30% savings in tech vendor spend, more than a 20x return."
+     },
+     "src": {
+      "label": "cognition, december 2026",
+      "url": "https://cognition.com/blog/cognition-at-78b"
+     }
+    },
+    {
+     "type": "money",
+     "title": "who backs it",
+     "rounds": [
+      {
+       "amt": "$3b+",
+       "name": "at $78b",
+       "date": "december 2026",
+       "who": "founders fund, general catalyst, lightspeed, khosla ventures and avenir led"
+      },
+      {
+       "amt": "$2b+",
+       "name": "at $48b",
+       "date": "september 2026",
+       "who": "andreessen horowitz and accel led"
+      },
+      {
+       "amt": "$1b+",
+       "name": "at $26b",
+       "date": "may 2026",
+       "who": "lux capital, general catalyst and 8vc led"
+      }
+     ],
+     "src": {
+      "label": "cognition, december 2026",
+      "url": "https://cognition.com/blog/cognition-at-78b"
+     }
+    },
+    {
+     "type": "people",
+     "title": "the people",
+     "people": [
+      {
+       "name": "scott wu",
+       "role": "co-founder and ceo",
+       "p": "leads cognition, which started in 2024."
+      },
+      {
+       "name": "chris degnan",
+       "role": "chief revenue officer",
+       "p": "joined in september 2026. he was snowflake's first sales hire and grew into its revenue chief."
+      }
+     ],
+     "src": {
+      "label": "cognition on linkedin",
+      "url": "https://www.linkedin.com/posts/cognition-ai-labs_were-thrilled-to-welcome-chris-degnan-as-activity-7511114674369908736-EJQD"
+     }
+    },
+    {
+     "type": "sell",
+     "title": "how they sell",
+     "points": [
+      {
+       "h": "go where the engineers are",
+       "p": "the windsurf deal brought at least 350 enterprise customers to sell devin to."
+      },
+      {
+       "h": "prove it in dollars",
+       "p": "the customer stories lead with money saved and money recovered."
+      },
+      {
+       "h": "hire for enterprise",
+       "p": "a revenue chief who built a sales org from the first seller up."
+      }
+     ],
+     "src": {
+      "label": "techcrunch, windsurf deal",
+      "url": "https://techcrunch.com/2025/07/14/cognition-maker-of-the-ai-coding-agent-devin-acquires-windsurf/"
+     }
+    }
+   ],
+   "replit": [
+    {
+     "type": "cover",
+     "hook": "what if you could describe an app and have it built?",
+     "sub": "replit turns plain language into working software",
+     "note": "full disclosure: i'm a replit campus ambassador."
+    },
+    {
+     "type": "problem",
+     "title": "the problem",
+     "lead": "most people with an idea for an app cannot build it.",
+     "points": [
+      {
+       "h": "code is a wall",
+       "p": "building software took special training."
+      },
+      {
+       "h": "setup is worse",
+       "p": "servers, databases and hosting come before the first screen."
+      },
+      {
+       "h": "ideas die",
+       "p": "students, teachers and small business owners wait on someone technical."
+      }
+     ],
+     "src": {
+      "label": "replit, series d",
+      "url": "https://replit.com/blog/replit-raises-400-million-dollars"
+     }
+    },
+    {
+     "type": "what",
+     "title": "what they do",
+     "oneLiner": "say what you want in everyday words, and replit builds it and puts it online.",
+     "points": [
+      {
+       "h": "it acts",
+       "p": "the agent sets up the project and writes the app."
+      },
+      {
+       "h": "it checks its work",
+       "p": "it tests what it built and fixes problems along the way."
+      },
+      {
+       "h": "one place",
+       "p": "build, database and publishing all sit in the same tool."
+      }
+     ],
+     "who": "students, founders, teams and large companies.",
+     "src": {
+      "label": "replit docs",
+      "url": "https://docs.replit.com/features/agent/overview"
+     }
+    },
+    {
+     "type": "explainer",
+     "title": "how it works, by example",
+     "steps": [
+      {
+       "label": "describe",
+       "caption": "you type what you want, like a text message.",
+       "visual": {
+        "kind": "chat",
+        "from": "you",
+        "text": "make a sign-up page for our campus event",
+        "reply": "here is the plan: a form, a guest list and a confirmation."
+       }
+      },
+      {
+       "label": "plan",
+       "caption": "the work is split into tasks you can look over first.",
+       "visual": {
+        "kind": "list",
+        "title": "plan",
+        "rows": [
+         {
+          "t": "sign-up form",
+          "s": "ready",
+          "tone": "ok"
+         },
+         {
+          "t": "guest list database",
+          "s": "building",
+          "tone": "run"
+         },
+         {
+          "t": "confirmation message",
+          "s": "queued",
+          "tone": "warn"
+         }
+        ]
+       }
+      },
+      {
+       "label": "test",
+       "caption": "it tries the app and fixes what breaks.",
+       "visual": {
+        "kind": "terminal",
+        "lines": [
+         "> open the sign-up page",
+         "> submit a test name",
+         "button did nothing",
+         "> fix the button",
+         "> test again: saved"
+        ]
+       }
+      },
+      {
+       "label": "publish",
+       "caption": "one more click puts it online with a link to share.",
+       "visual": {
+        "kind": "flow",
+        "nodes": [
+         "describe",
+         "plan",
+         "build",
+         "test",
+         "publish"
+        ],
+        "active": -1
+       }
+      },
+      {
+       "label": "scale",
+       "caption": "this is why the audience is so much bigger than developers.",
+       "visual": {
+        "kind": "stat",
+        "value": "50m+",
+        "label": "users building in plain language"
+       }
+      }
+     ],
+     "src": {
+      "label": "replit docs",
+      "url": "https://docs.replit.com/features/agent/overview"
+     }
+    },
+    {
+     "type": "numbers",
+     "title": "how fast it is moving",
+     "stats": [
+      {
+       "v": "$9b",
+       "l": "valuation, march 2026"
+      },
+      {
+       "v": "3x",
+       "l": "the valuation from six months earlier"
+      },
+      {
+       "v": "180",
+       "l": "new enterprise customers in q2 2026"
+      }
+     ],
+     "src": {
+      "label": "ghazi masood on linkedin",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7480663332186947584"
+     }
+    },
+    {
+     "type": "money",
+     "title": "who backs it",
+     "rounds": [
+      {
+       "amt": "$400m",
+       "name": "series d, at $9b",
+       "date": "march 2026",
+       "who": "led by georgian, with andreessen horowitz, coatue, y combinator and databricks ventures"
+      },
+      {
+       "amt": "$250m",
+       "name": "at $3b",
+       "date": "september 2025",
+       "who": "the round six months earlier"
+      }
+     ],
+     "src": {
+      "label": "replit, series d",
+      "url": "https://replit.com/blog/replit-raises-400-million-dollars"
+     }
+    },
+    {
+     "type": "people",
+     "title": "the people",
+     "people": [
+      {
+       "name": "amjad masad",
+       "role": "co-founder and ceo",
+       "p": "wrote that the goal is for anyone to build an app without learning to code."
+      },
+      {
+       "name": "ghazi masood",
+       "role": "chief revenue officer",
+       "p": "runs enterprise sales."
+      },
+      {
+       "name": "nate robbins",
+       "role": "vp of gtm, sales development",
+       "p": "leads the sdr side of the house."
+      }
+     ],
+     "src": {
+      "label": "nate robbins on linkedin",
+      "url": "https://linkedin.com/in/nate-robbins-7ba617123"
+     }
+    },
+    {
+     "type": "sell",
+     "title": "how they sell",
+     "points": [
+      {
+       "h": "product first",
+       "p": "people try it on their own, then their company buys."
+      },
+      {
+       "h": "then enterprise",
+       "p": "the revenue chief reported the sales team at 178% of goal in q2 2026."
+      },
+      {
+       "h": "sellers who use it",
+       "p": "in march 2026 he wrote that candidates must be replit users."
+      }
+     ],
+     "src": {
+      "label": "ghazi masood, hiring post",
+      "url": "https://www.linkedin.com/posts/ghazi-masood-09195a2_were-currently-hiring-for-30-gtm-roles-activity-7442575570619584512-xuCW"
+     }
+    },
+    {
+     "type": "take",
+     "title": "what i do for replit",
+     "paras": [
+      "i'm expanding replit on campus. i show students how they can use it, and i set up events on campus and with my high school."
+     ]
+    }
+   ],
+   "runlayer": [
+    {
+     "type": "cover",
+     "hook": "when ai agents can act inside a company, who decides what they are allowed to do?",
+     "sub": "runlayer is the control layer for ai"
+    },
+    {
+     "type": "problem",
+     "title": "the problem",
+     "lead": "ai agents can now send email, merge code and query data. most companies cannot see or control that.",
+     "points": [
+      {
+       "h": "invisible use",
+       "p": "people run ai tools that it never approved."
+      },
+      {
+       "h": "real actions",
+       "p": "one wrong step by an agent touches real systems."
+      },
+      {
+       "h": "slow reviews",
+       "p": "so security says no, and teams wait."
+      }
+     ],
+     "src": {
+      "label": "runlayer.com",
+      "url": "https://www.runlayer.com/"
+     }
+    },
+    {
+     "type": "what",
+     "title": "what they do",
+     "oneLiner": "runlayer sits between a company's ai agents and its tools, and checks every action.",
+     "points": [
+      {
+       "h": "see it",
+       "p": "every ai client and agent in use, approved or not."
+      },
+      {
+       "h": "control it",
+       "p": "rules and approvals apply before an action runs."
+      },
+      {
+       "h": "share it",
+       "p": "a catalog of approved tools and agents for the whole team."
+      }
+     ],
+     "who": "bought by it and security teams rolling ai out to everyone.",
+     "src": {
+      "label": "runlayer.com",
+      "url": "https://www.runlayer.com/"
+     }
+    },
+    {
+     "type": "explainer",
+     "title": "how it works, by example",
+     "steps": [
+      {
+       "label": "ask",
+       "caption": "an employee asks their agent to do something.",
+       "visual": {
+        "kind": "chat",
+        "from": "an engineer",
+        "text": "merge my pull request into main",
+        "reply": "checking with runlayer first."
+       }
+      },
+      {
+       "label": "check",
+       "caption": "the request passes through runlayer on its way to the tool.",
+       "visual": {
+        "kind": "flow",
+        "nodes": [
+         "agent",
+         "runlayer",
+         "github"
+        ],
+        "active": 1
+       }
+      },
+      {
+       "label": "decide",
+       "caption": "rules decide what runs, what waits and what stops.",
+       "visual": {
+        "kind": "list",
+        "title": "agent actions",
+        "rows": [
+         {
+          "t": "read a pull request",
+          "s": "allowed",
+          "tone": "ok"
+         },
+         {
+          "t": "merge into main",
+          "s": "needs approval",
+          "tone": "warn"
+         },
+         {
+          "t": "email a customer list",
+          "s": "blocked",
+          "tone": "stop"
+         }
+        ]
+       }
+      },
+      {
+       "label": "log",
+       "caption": "every action is written down for later.",
+       "visual": {
+        "kind": "terminal",
+        "lines": [
+         "agent: coding assistant",
+         "tool: github merge",
+         "rule: main needs a human",
+         "result: held for approval"
+        ]
+       }
+      },
+      {
+       "label": "result",
+       "caption": "with guardrails in place, companies let far more people build.",
+       "visual": {
+        "kind": "stat",
+        "value": "750",
+        "label": "agents built by klaviyo employees in two months"
+       }
+      }
+     ],
+     "src": {
+      "label": "runlayer, series b",
+      "url": "https://www.runlayer.com/blog/series-b"
+     }
+    },
+    {
+     "type": "customers",
+     "title": "who uses it",
+     "names": [
+      "klaviyo",
+      "gusto",
+      "dbt labs",
+      "applovin",
+      "lemonade",
+      "pagerduty",
+      "benchling",
+      "decagon"
+     ],
+     "story": {
+      "h": "klaviyo",
+      "p": "employees built 750 agents in two months without long security reviews for each one."
+     },
+     "src": {
+      "label": "runlayer, series b",
+      "url": "https://www.runlayer.com/blog/series-b"
+     }
+    },
+    {
+     "type": "money",
+     "title": "who backs it",
+     "rounds": [
+      {
+       "amt": "$90m",
+       "name": "series b",
+       "date": "december 2026",
+       "who": "led by iconiq, with headline joining and khosla ventures and felicis investing again"
+      },
+      {
+       "amt": "$30m",
+       "name": "series a",
+       "date": "june 2026",
+       "who": "felicis and khosla ventures"
+      },
+      {
+       "amt": "$11m",
+       "name": "seed",
+       "date": "november 2025",
+       "who": "khosla ventures and felicis"
+      }
+     ],
+     "note": "$132m raised in total",
+     "src": {
+      "label": "runlayer, series b",
+      "url": "https://www.runlayer.com/blog/series-b"
+     }
+    },
+    {
+     "type": "people",
+     "title": "the people",
+     "people": [
+      {
+       "name": "andrew berman",
+       "role": "ceo",
+       "p": "launched runlayer in november 2025. early customers included gusto, dbt labs, instacart and opendoor."
+      },
+      {
+       "name": "jeff settle",
+       "role": "vp of gtm",
+       "p": "five years at databricks, and earlier cloudera and heptio."
+      },
+      {
+       "name": "anne dorff",
+       "role": "east gtm",
+       "p": "leads go-to-market in the east."
+      },
+      {
+       "name": "levi finch",
+       "role": "west and central gtm",
+       "p": "building out the west and central teams."
+      }
+     ],
+     "src": {
+      "label": "techcrunch, november 2025",
+      "url": "https://techcrunch.com/2025/11/17/mcp-ai-agent-security-startup-runlayer-launches-with-8-unicorns-11m-from-khoslas-keith-rabois-and-felicis/"
+     }
+    },
+    {
+     "type": "sell",
+     "title": "how they sell",
+     "points": [
+      {
+       "h": "about 40 people",
+       "p": "the gtm team, up from just jeff settle in january 2026."
+      },
+      {
+       "h": "hard products",
+       "p": "he looks for reps who have sold something that was hard to sell."
+      }
+     ],
+     "src": {
+      "label": "the crew blog, jeff settle",
+      "url": "https://www.withcrew.blog/p/how-to-pick-the-right-startup-before-everyone-else-w-jeff-settle-vp-of-gtm-runlayer"
+     }
+    },
+    {
+     "type": "take",
+     "title": "my take",
+     "paras": [
+      "as we move into mcp and ai agents, cybersecurity matters more than ever. i took a cybersecurity class this past semester, and we're entering an age where attackers have a leg up because of open-weight models, especially ones without guardrails.",
+      "every organization using mcp and agents is going to need something like what runlayer is building. it's clearly great product-market fit. then there's jeff settle.",
+      "i've studied jeff, runlayer's vp of gtm, and i think he's a great salesperson."
+     ]
+    },
+    {
+     "type": "take",
+     "title": "my first two weeks as an sdr",
+     "paras": [
+      "i'd meet as many people as i can. good relationships inside a sales org matter: a team whose people want to help each other is how you win and get the product to market.",
+      "then i'd put my head down, work hard and produce for the team."
+     ]
+    }
+   ],
+   "clay": [
+    {
+     "type": "cover",
+     "hook": "how does a company that sells to salespeople build its own sales team?",
+     "sub": "clay is go-to-market data and automation",
+     "note": "full disclosure: i'm a clay campus ambassador."
+    },
+    {
+     "type": "problem",
+     "title": "the problem",
+     "lead": "finding the right buyer takes hours of research, and the data is scattered.",
+     "points": [
+      {
+       "h": "many sources",
+       "p": "no single database has everyone."
+      },
+      {
+       "h": "manual work",
+       "p": "reps copy facts between tabs."
+      },
+      {
+       "h": "generic outreach",
+       "p": "without context, every email sounds the same."
+      }
+     ],
+     "src": {
+      "label": "clay.com",
+      "url": "https://www.clay.com/"
+     }
+    },
+    {
+     "type": "what",
+     "title": "what they do",
+     "oneLiner": "clay finds the right companies and people, researches them, and turns that into outreach.",
+     "points": [
+      {
+       "h": "find",
+       "p": "build a list of accounts that fit."
+      },
+      {
+       "h": "research",
+       "p": "fill in the details automatically from many data sources."
+      },
+      {
+       "h": "act",
+       "p": "run emails, ads and workflows from the same table."
+      }
+     ],
+     "who": "bought by sales, marketing and gtm engineering teams.",
+     "src": {
+      "label": "clay, series d",
+      "url": "https://www.clay.com/blog/series-d"
+     }
+    },
+    {
+     "type": "explainer",
+     "title": "how it works, by example",
+     "steps": [
+      {
+       "label": "target",
+       "caption": "you describe who you want to reach.",
+       "visual": {
+        "kind": "chat",
+        "from": "you",
+        "text": "software companies hiring their first sdrs",
+        "reply": "building the list now."
+       }
+      },
+      {
+       "label": "enrich",
+       "caption": "clay checks one data source after another until the gap is filled.",
+       "visual": {
+        "kind": "list",
+        "title": "one account",
+        "rows": [
+         {
+          "t": "work email, source 1",
+          "s": "not found",
+          "tone": "warn"
+         },
+         {
+          "t": "work email, source 2",
+          "s": "found",
+          "tone": "ok"
+         },
+         {
+          "t": "hiring sdrs",
+          "s": "yes",
+          "tone": "ok"
+         },
+         {
+          "t": "recent funding",
+          "s": "found",
+          "tone": "ok"
+         }
+        ]
+       }
+      },
+      {
+       "label": "signal",
+       "caption": "it watches for the moment a company is worth contacting.",
+       "visual": {
+        "kind": "flow",
+        "nodes": [
+         "find",
+         "enrich",
+         "signal",
+         "write",
+         "send"
+        ],
+        "active": 2
+       }
+      },
+      {
+       "label": "write",
+       "caption": "the research becomes a message that fits that account.",
+       "visual": {
+        "kind": "terminal",
+        "lines": [
+         "to: head of sales",
+         "saw you are hiring your first sdrs.",
+         "here is how teams your size",
+         "build that pipeline."
+        ]
+       }
+      },
+      {
+       "label": "result",
+       "caption": "the same table runs for every account on the list.",
+       "visual": {
+        "kind": "stat",
+        "value": "17k+",
+        "label": "customers, as of september 2026"
+       }
+      }
+     ],
+     "src": {
+      "label": "clay, series d",
+      "url": "https://www.clay.com/blog/series-d"
+     }
+    },
+    {
+     "type": "numbers",
+     "title": "how fast it is moving",
+     "stats": [
+      {
+       "v": "$7.1b",
+       "l": "valuation, september 2026"
+      },
+      {
+       "v": "4x",
+       "l": "revenue growth in 2025"
+      },
+      {
+       "v": "80%",
+       "l": "of the forbes ai 50 are customers"
+      }
+     ],
+     "src": {
+      "label": "clay, series d",
+      "url": "https://www.clay.com/blog/series-d"
+     }
+    },
+    {
+     "type": "customers",
+     "title": "who uses it",
+     "names": [
+      "anthropic",
+      "openai",
+      "google",
+      "stripe",
+      "visa",
+      "siemens",
+      "ups",
+      "elevenlabs"
+     ],
+     "src": {
+      "label": "clay, series d",
+      "url": "https://www.clay.com/blog/series-d"
+     }
+    },
+    {
+     "type": "money",
+     "title": "who backs it",
+     "rounds": [
+      {
+       "amt": "$115m",
+       "name": "series d, at $7.1b",
+       "date": "september 2026",
+       "who": "led by wellington. capitalg and sequoia took part"
+      },
+      {
+       "amt": "$100m",
+       "name": "series c, at $3.1b",
+       "date": "august 2025",
+       "who": "led by capitalg"
+      }
+     ],
+     "src": {
+      "label": "clay, series d",
+      "url": "https://www.clay.com/blog/series-d"
+     }
+    },
+    {
+     "type": "people",
+     "title": "the people",
+     "people": [
+      {
+       "name": "becca lindquist",
+       "role": "head of sales",
+       "p": "previously at dbt labs and heap."
+      },
+      {
+       "name": "rob cook",
+       "role": "head of sales development",
+       "p": "hosts clay's live session on what a modern sdr team looks like."
+      },
+      {
+       "name": "varun anand",
+       "role": "co-founder, head of operations",
+       "p": "announced $100m arr in december 2025."
+      }
+     ],
+     "src": {
+      "label": "the crew blog, becca lindquist",
+      "url": "https://www.withcrew.blog/p/how-clay-built-the-gtm-team-behind-a-5b-valuation-w-becca-lindquist-head-of-sales-clay"
+     }
+    },
+    {
+     "type": "sell",
+     "title": "how they sell",
+     "quote": {
+      "q": "you can't automate calls, people still respect a cold call",
+      "by": "becca lindquist"
+     },
+     "points": [
+      {
+       "h": "0% to 20%",
+       "p": "about how much pipeline came from reps, january to summer 2026."
+      },
+      {
+       "h": "land and expand",
+       "p": "usage-based pricing: customers start small, then grow."
+      }
+     ],
+     "src": {
+      "label": "the crew blog, becca lindquist",
+      "url": "https://www.withcrew.blog/p/how-clay-built-the-gtm-team-behind-a-5b-valuation-w-becca-lindquist-head-of-sales-clay"
+     }
+    },
+    {
+     "type": "take",
+     "title": "my take",
+     "paras": [
+      "clay's go-to-market is product-led, and becca lindquist, head of sales, is a killer leader. i love clay. the founders are amazing, and varun anand strikes me as very smart and personable.",
+      "clay's product is the future: they created the gtm engineer role. finding people used to mean buying big sheets of names and emails, and that is completely changing."
+     ]
+    },
+    {
+     "type": "take",
+     "title": "my first two weeks as an sdr",
+     "paras": [
+      "i'd meet as many people as i can. good relationships inside a sales org matter: a team whose people want to help each other is how you win and get the product to market.",
+      "then i'd put my head down, work hard and produce for the team."
+     ]
+    }
+   ],
+   "apollo": [
+    {
+     "type": "cover",
+     "hook": "how does a sales tool that anyone can start for free sell to bigger companies?",
+     "sub": "apollo is a sales data and engagement platform"
+    },
+    {
+     "type": "problem",
+     "title": "the problem",
+     "lead": "sellers stitch together one tool for contacts, another for email and another for calls.",
+     "points": [
+      {
+       "h": "stale data",
+       "p": "people change jobs and records rot."
+      },
+      {
+       "h": "tool sprawl",
+       "p": "each step lives somewhere else."
+      },
+      {
+       "h": "busywork",
+       "p": "research and follow-up eat the selling day."
+      }
+     ],
+     "src": {
+      "label": "apollo.io",
+      "url": "https://www.apollo.io/"
+     }
+    },
+    {
+     "type": "what",
+     "title": "what they do",
+     "oneLiner": "apollo puts the contact database and the tools to reach people in one place.",
+     "points": [
+      {
+       "h": "240m+ contacts",
+       "p": "across 30m+ accounts, by the company's count."
+      },
+      {
+       "h": "reach out",
+       "p": "email, phone and sequences in the same workspace."
+      },
+      {
+       "h": "ai help",
+       "p": "agents research, build lists, write and book meetings."
+      }
+     ],
+     "who": "bought by sales teams, from one rep to a whole revenue org.",
+     "src": {
+      "label": "apollo.io",
+      "url": "https://www.apollo.io/"
+     }
+    },
+    {
+     "type": "explainer",
+     "title": "how it works, by example",
+     "steps": [
+      {
+       "label": "search",
+       "caption": "you filter a huge database down to your buyers.",
+       "visual": {
+        "kind": "chat",
+        "from": "you",
+        "text": "heads of sales at fintech startups in new york",
+        "reply": "here is your list, with work emails and phone numbers."
+       }
+      },
+      {
+       "label": "signal",
+       "caption": "it flags who is worth calling first.",
+       "visual": {
+        "kind": "list",
+        "title": "this week",
+        "rows": [
+         {
+          "t": "new head of sales",
+          "s": "job change",
+          "tone": "run"
+         },
+         {
+          "t": "visited your pricing page",
+          "s": "intent",
+          "tone": "ok"
+         },
+         {
+          "t": "hiring reps",
+          "s": "signal",
+          "tone": "ok"
+         }
+        ]
+       }
+      },
+      {
+       "label": "reach",
+       "caption": "one sequence covers email and calls.",
+       "visual": {
+        "kind": "flow",
+        "nodes": [
+         "email",
+         "call",
+         "follow up",
+         "meeting"
+        ],
+        "active": -1
+       }
+      },
+      {
+       "label": "learn",
+       "caption": "results go back into the data and sharpen the next list.",
+       "visual": {
+        "kind": "flow",
+        "nodes": [
+         "data",
+         "intelligence",
+         "execution"
+        ],
+        "active": 1
+       }
+      },
+      {
+       "label": "scale",
+       "caption": "the free plan gets people in the door.",
+       "visual": {
+        "kind": "stat",
+        "value": "600k+",
+        "label": "companies use apollo, by its count"
+       }
+      }
+     ],
+     "src": {
+      "label": "apollo.io",
+      "url": "https://www.apollo.io/"
+     }
+    },
+    {
+     "type": "numbers",
+     "title": "the business",
+     "stats": [
+      {
+       "v": "~$200m",
+       "l": "annual recurring revenue, february 2026"
+      },
+      {
+       "v": "~100k",
+       "l": "paying customers, february 2026"
+      },
+      {
+       "v": "$1.6b",
+       "l": "valuation at the last priced round, august 2023"
+      }
+     ],
+     "src": {
+      "label": "apollo, february 2026",
+      "url": "https://www.apollo.io/newsroom/announcements/apollo-appoints-matt-curl-as-chief-executive-officer-co-founder-tim-zheng-to-continue-as-chairman"
+     }
+    },
+    {
+     "type": "money",
+     "title": "who backs it",
+     "rounds": [
+      {
+       "amt": "$100m",
+       "name": "series d, at $1.6b",
+       "date": "august 2023",
+       "who": "led by bain capital ventures, with sequoia participating"
+      }
+     ],
+     "src": {
+      "label": "techcrunch, august 2023",
+      "url": "https://techcrunch.com/2023/08/29/apollo-io-a-full-stack-sales-tech-platform-bags-100m-at-a-1-6b-valuation/"
+     }
+    },
+    {
+     "type": "people",
+     "title": "the people",
+     "people": [
+      {
+       "name": "matt curl",
+       "role": "ceo",
+       "p": "ceo since february 2026. joined as an advisor in 2019, then coo."
+      },
+      {
+       "name": "adam carr",
+       "role": "cro",
+       "p": "cro since 2025. previously at miro and box."
+      }
+     ],
+     "src": {
+      "label": "apollo, matt curl as ceo",
+      "url": "https://www.apollo.io/newsroom/announcements/apollo-appoints-matt-curl-as-chief-executive-officer-co-founder-tim-zheng-to-continue-as-chairman"
+     }
+    },
+    {
+     "type": "sell",
+     "title": "how they sell",
+     "points": [
+      {
+       "h": "free to start",
+       "p": "there is a free plan with no time limit."
+      },
+      {
+       "h": "one revenue team",
+       "p": "the cro runs inbound, outbound, partnerships and customer success."
+      }
+     ],
+     "src": {
+      "label": "apollo, february 2026",
+      "url": "https://www.apollo.io/newsroom/announcements/apollo-appoints-matt-curl-as-chief-executive-officer-co-founder-tim-zheng-to-continue-as-chairman"
+     }
+    },
+    {
+     "type": "take",
+     "title": "my first two weeks as an sdr",
+     "paras": [
+      "i'd meet as many people as i can. good relationships inside a sales org matter: a team whose people want to help each other is how you win and get the product to market.",
+      "then i'd put my head down, work hard and produce for the team."
+     ]
+    }
+   ],
+   "blacksmith": [
+    {
+     "type": "cover",
+     "hook": "when does a product that developers adopt on their own need a sales team?",
+     "sub": "blacksmith runs code tests and builds, faster"
+    },
+    {
+     "type": "problem",
+     "title": "the problem",
+     "lead": "every code change has to be built and tested before it ships, and engineers sit waiting.",
+     "points": [
+      {
+       "h": "slow checks",
+       "p": "a pull request is not reviewed while its tests still run."
+      },
+      {
+       "h": "rising bills",
+       "p": "more code means more machine time."
+      },
+      {
+       "h": "hard to debug",
+       "p": "when a run fails, it is hard to see why."
+      }
+     ],
+     "src": {
+      "label": "blacksmith.sh",
+      "url": "https://www.blacksmith.sh/"
+     }
+    },
+    {
+     "type": "what",
+     "title": "what they do",
+     "oneLiner": "blacksmith is a drop-in replacement for github's test machines that runs faster and costs less.",
+     "points": [
+      {
+       "h": "faster hardware",
+       "p": "bare metal gaming processors."
+      },
+      {
+       "h": "closer cache",
+       "p": "saved files sit in the same data center as the job."
+      },
+      {
+       "h": "one line to switch",
+       "p": "change where the job runs and keep the rest."
+      }
+     ],
+     "who": "bought by engineering teams that already use github actions.",
+     "src": {
+      "label": "blacksmith.sh",
+      "url": "https://www.blacksmith.sh/"
+     }
+    },
+    {
+     "type": "explainer",
+     "title": "how it works, by example",
+     "steps": [
+      {
+       "label": "push",
+       "caption": "a developer pushes a change and the checks start.",
+       "visual": {
+        "kind": "flow",
+        "nodes": [
+         "code change",
+         "build",
+         "test",
+         "merge"
+        ],
+        "active": 1
+       }
+      },
+      {
+       "label": "switch",
+       "caption": "moving over is a one line edit.",
+       "visual": {
+        "kind": "terminal",
+        "lines": [
+         "  jobs:",
+         "    test:",
+         "-     runs-on: ubuntu-latest",
+         "+     runs-on: blacksmith-4vcpu-ubuntu-2404"
+        ]
+       }
+      },
+      {
+       "label": "run",
+       "caption": "builds and tests finish sooner.",
+       "visual": {
+        "kind": "list",
+        "title": "checks on this change",
+        "rows": [
+         {
+          "t": "build",
+          "s": "passed",
+          "tone": "ok"
+         },
+         {
+          "t": "unit tests",
+          "s": "passed",
+          "tone": "ok"
+         },
+         {
+          "t": "docker image",
+          "s": "cached",
+          "tone": "run"
+         },
+         {
+          "t": "deploy preview",
+          "s": "running",
+          "tone": "run"
+         }
+        ]
+       }
+      },
+      {
+       "label": "debug",
+       "caption": "failed runs are searchable, with logs on the pull request.",
+       "visual": {
+        "kind": "chat",
+        "from": "you",
+        "text": "why did the last run fail?",
+        "reply": "one test timed out. here is the log line."
+       }
+      },
+      {
+       "label": "result",
+       "caption": "the company says merge time gets cut in half.",
+       "visual": {
+        "kind": "stat",
+        "value": "150m+",
+        "label": "jobs run each week, by its count"
+       }
+      }
+     ],
+     "src": {
+      "label": "blacksmith.sh",
+      "url": "https://www.blacksmith.sh/"
+     }
+    },
+    {
+     "type": "numbers",
+     "title": "the claims",
+     "stats": [
+      {
+       "v": "2x",
+       "l": "faster hardware"
+      },
+      {
+       "v": "40x",
+       "l": "faster docker builds"
+      },
+      {
+       "v": "60%",
+       "l": "cheaper than github runners"
+      },
+      {
+       "v": "17x",
+       "l": "arr growth from january to october 2026"
+      }
+     ],
+     "note": "company figures",
+     "src": {
+      "label": "blacksmith.sh",
+      "url": "https://www.blacksmith.sh/"
+     }
+    },
+    {
+     "type": "customers",
+     "title": "who uses it",
+     "names": [
+      "clerk"
+     ],
+     "story": {
+      "h": "13,000+ organizations",
+      "p": "clerk, one of them, reports less test flakiness and 70% lower github actions costs."
+     },
+     "src": {
+      "label": "blacksmith.sh",
+      "url": "https://www.blacksmith.sh/"
+     }
+    },
+    {
+     "type": "money",
+     "title": "who backs it",
+     "rounds": [
+      {
+       "amt": "$1b",
+       "name": "series c valuation",
+       "date": "october 2026",
+       "who": "sequoia led. $125m raised in total"
+      }
+     ],
+     "src": {
+      "label": "blacksmith, series c",
+      "url": "https://www.blacksmith.sh/blog/series-c"
+     }
+    },
+    {
+     "type": "people",
+     "title": "the people",
+     "people": [
+      {
+       "name": "aditya jayaprakash",
+       "role": "co-founder and ceo",
+       "p": "wrote the series c announcement."
+      },
+      {
+       "name": "jon boyer",
+       "role": "vp of sales",
+       "p": "joined in january 2026. previously at slack, postman and zapier."
+      }
+     ],
+     "src": {
+      "label": "blacksmith, series c",
+      "url": "https://www.blacksmith.sh/blog/series-c"
+     }
+    },
+    {
+     "type": "sell",
+     "title": "how they sell",
+     "points": [
+      {
+       "h": "founder-led first",
+       "p": "the founders did the selling until jon boyer joined."
+      },
+      {
+       "h": "straight to slack",
+       "p": "the team opens a slack channel with high-value signups."
+      },
+      {
+       "h": "5m to 90m+",
+       "p": "ci jobs a week from january to october 2026."
+      }
+     ],
+     "src": {
+      "label": "blacksmith, series c",
+      "url": "https://www.blacksmith.sh/blog/series-c"
+     }
+    },
+    {
+     "type": "take",
+     "title": "my take",
+     "paras": [
+      "the more time i spend coding in github, the more i see that github actions need to get faster."
+     ]
+    },
+    {
+     "type": "take",
+     "title": "my first two weeks as an sdr",
+     "paras": [
+      "i'd meet as many people as i can. good relationships inside a sales org matter: a team whose people want to help each other is how you win and get the product to market.",
+      "then i'd put my head down, work hard and produce for the team."
+     ]
+    }
+   ],
+   "parallel": [
+    {
+     "type": "cover",
+     "hook": "how do you sell the web to software instead of people?",
+     "sub": "parallel is web search built for ai agents"
+    },
+    {
+     "type": "problem",
+     "title": "the problem",
+     "lead": "the web was built for people clicking around. ai agents use it very differently.",
+     "points": [
+      {
+       "h": "out of date",
+       "p": "a model only knows what it was trained on."
+      },
+      {
+       "h": "built for eyes",
+       "p": "search results are pages of links meant for humans."
+      },
+      {
+       "h": "no proof",
+       "p": "an answer without a source is hard to trust."
+      }
+     ],
+     "src": {
+      "label": "parallel, about",
+      "url": "https://parallel.ai/about"
+     }
+    },
+    {
+     "type": "what",
+     "title": "what they do",
+     "oneLiner": "parallel lets an ai agent search and read the live web and get back answers with sources.",
+     "points": [
+      {
+       "h": "search",
+       "p": "fresh, cited results fast enough for a chat."
+      },
+      {
+       "h": "research",
+       "p": "finished reports from a single goal."
+      },
+      {
+       "h": "monitor",
+       "p": "an alert when something that matters changes."
+      }
+     ],
+     "who": "bought by developers building ai products.",
+     "src": {
+      "label": "parallel.ai",
+      "url": "https://parallel.ai/"
+     }
+    },
+    {
+     "type": "explainer",
+     "title": "how it works, by example",
+     "steps": [
+      {
+       "label": "ask",
+       "caption": "an agent needs a fact it does not have.",
+       "visual": {
+        "kind": "chat",
+        "from": "an ai agent",
+        "text": "what did this company announce this week?",
+        "reply": "searching the live web."
+       }
+      },
+      {
+       "label": "search",
+       "caption": "parallel searches and reads the pages.",
+       "visual": {
+        "kind": "flow",
+        "nodes": [
+         "agent",
+         "parallel",
+         "the web"
+        ],
+        "active": 1
+       }
+      },
+      {
+       "label": "cite",
+       "caption": "the answer comes back with where each fact came from.",
+       "visual": {
+        "kind": "list",
+        "title": "answer",
+        "rows": [
+         {
+          "t": "funding announcement",
+          "s": "cited",
+          "tone": "ok"
+         },
+         {
+          "t": "new product",
+          "s": "cited",
+          "tone": "ok"
+         },
+         {
+          "t": "rumor with no source",
+          "s": "left out",
+          "tone": "stop"
+         }
+        ]
+       }
+      },
+      {
+       "label": "watch",
+       "caption": "it can keep watching and tell the agent when things change.",
+       "visual": {
+        "kind": "terminal",
+        "lines": [
+         "monitor: competitor pricing",
+         "checking...",
+         "change found",
+         "alert sent to your agent"
+        ]
+       }
+      },
+      {
+       "label": "scale",
+       "caption": "developers plug it into their own products.",
+       "visual": {
+        "kind": "stat",
+        "value": "100k+",
+        "label": "developers build on parallel"
+       }
+      }
+     ],
+     "src": {
+      "label": "parallel.ai",
+      "url": "https://parallel.ai/"
+     }
+    },
+    {
+     "type": "customers",
+     "title": "who uses it",
+     "names": [
+      "notion",
+      "harvey",
+      "opendoor",
+      "vercel",
+      "lovable",
+      "granola",
+      "pfizer",
+      "langchain"
+     ],
+     "src": {
+      "label": "parallel.ai",
+      "url": "https://parallel.ai/"
+     }
+    },
+    {
+     "type": "money",
+     "title": "who backs it",
+     "rounds": [
+      {
+       "amt": "$100m",
+       "name": "series b, at $2b",
+       "date": "april 2026",
+       "who": "led by sequoia, with khosla ventures among existing investors"
+      }
+     ],
+     "note": "$230m raised in total",
+     "src": {
+      "label": "parallel, series b",
+      "url": "https://parallel.ai/blog/series-b"
+     }
+    },
+    {
+     "type": "people",
+     "title": "the people",
+     "people": [
+      {
+       "name": "parag agrawal",
+       "role": "ceo",
+       "p": "founded parallel."
+      },
+      {
+       "name": "graham moreno",
+       "role": "head of gtm",
+       "p": "took windsurf's gtm from three sellers to 75 in under a year. earlier at grafana labs and mongodb."
+      },
+      {
+       "name": "liam mulcahy",
+       "role": "gtm leadership",
+       "p": "joined in april 2026."
+      }
+     ],
+     "src": {
+      "label": "wikipedia, parag agrawal",
+      "url": "https://en.wikipedia.org/wiki/Parag_Agrawal"
+     }
+    },
+    {
+     "type": "sell",
+     "title": "how they sell",
+     "points": [
+      {
+       "h": "days, not weeks",
+       "p": "ai-native buyers can move through a deal in about five to eight business days."
+      },
+      {
+       "h": "start small",
+       "p": "much of the work comes after the first deal, as customers expand."
+      }
+     ],
+     "src": {
+      "label": "first round review, graham moreno",
+      "url": "https://review.firstround.com/why-old-school-sales-work-still-wins-in-the-ai-era-graham-moreno-head-of-gtm-parallel/"
+     }
+    },
+    {
+     "type": "take",
+     "title": "my first two weeks as an sdr",
+     "paras": [
+      "i'd meet as many people as i can. good relationships inside a sales org matter: a team whose people want to help each other is how you win and get the product to market.",
+      "then i'd put my head down, work hard and produce for the team."
+     ]
+    }
+   ]
+  }
+ },
+ "offTheClock": {
+  "intro": "longtime seattle seahawks and seattle mariners fan. the solid titles are happy memories. the outlined ones still hurt.",
+  "sections": [
+   "<div class=\"hold\"><h2 class=\"team\">seahawks</h2><div class=\"track\"><ol><li><div class=\"top\"><p class=\"when\">september 24, 2012</p><h3>the fail mary</h3></div><p class=\"tell\">my first full game, packers at seattle. my mom took me. it was russell wilson's rookie year, i was 8, and i was hooked.</p></li><li><div class=\"top\"><p class=\"when\">super bowl xlviii, february 2014</p><h3>malcolm smith's interception return</h3></div><p class=\"tell\">my favorite memory of all time.</p></li><li class=\"hurt\"><div class=\"top\"><p class=\"when\">super bowl xlix, february 2015</p><h3>we didn't run the ball</h3></div><p class=\"tell\">we lost to tom brady's patriots with marshawn lynch still in the backfield. my worst seahawks heartbreak.</p></li><li class=\"hurt\"><div class=\"top\"><p class=\"when\">march 2022</p><h3>russell wilson, traded</h3></div><p class=\"tell\">i was 17. i argued for the trade on the hawk alert, and it was still sad to watch the player i grew up with leave.</p></li><li class=\"hurt\"><div class=\"top\"><p class=\"when\">wild card, january 2023</p><h3>41-23, niners</h3></div><p class=\"tell\">the loss ended geno smith's first season as seattle's starter.</p></li><li><div class=\"top\"><p class=\"when\">super bowl lx, february 2026</p><h3>29-13, seattle</h3></div><p class=\"tell\">i was studying in london and stayed up until 4:30am with a friend who's a patriots fan, watching seattle win and mike macdonald lift the lombardi.</p></li></ol><div class=\"yard\"><i></i></div></div></div>",
+   "<h2 class=\"h2\">my guys</h2><dl class=\"guys\"> <div><dt>all time</dt><dd class=\"xl\">russell wilson</dd></div> <div><dt>also loved</dt><dd>chris carson, doug baldwin, golden tate</dd></div> <div><dt>right now</dt><dd>jsn and ernest jones<p>ernest is the green dot captain of the defense. he keeps his head down, loves his team and embodies a tough, under-the-radar seattle.</p></dd></div> <div><dt>still obsessed</dt><dd class=\"sm\">my roommates and i break down plays and watch film.</dd></div></dl>",
+   "<h2 class=\"teamline\">mariners</h2><div class=\"chapters pinned ball9\"><div class=\"steps\"><div class=\"step\"><p class=\"when\">where it started</p><h3>my first trip to safeco field</h3><p>i fell in love with the mariners there.</p></div><div class=\"step\"><p class=\"when\">july 2021</p><h3>dylan moore's grand slam</h3><p>it completed a comeback from 7-0 down against the astros.</p></div><div class=\"step\"><p class=\"when\">september 30, 2022</p><h3>cal raleigh's walk-off</h3><p>with the game tied in the ninth against the a's, it ended the playoff drought.</p></div><div class=\"step\"><p class=\"when\">october 2025</p><h3>jorge polanco in the 15th</h3><p>his walk-off single against the tigers sent us to the alcs. my favorite.</p></div><div class=\"step hurt\"><p class=\"when\">alcs game 7, october 2025</p><h3>george springer</h3><p>springer's three-run homer off bazardo. my worst mariners heartbreak. i still think we should have left the previous pitcher in.</p></div></div><div class=\"pin\"><div class=\"diamond\"><div class=\"call on\"><strong class=\"w\">safeco field</strong><span></span></div><div class=\"call\"><strong>11-8</strong><span>from 7-0 down</span></div><div class=\"call\"><strong>1-1</strong><span>in the ninth</span></div><div class=\"call\"><strong>15th</strong><span>inning</span></div><div class=\"call\"><strong>game 7</strong><span></span></div></div></div></div>",
+   "<h2 class=\"h2\">current goals</h2><p>getting really good at golf and padel, and lifting a lot.</p>",
+   "<h2 class=\"h2\">2026, on a map</h2><div class=\"atlas\"><figure class=\"world\"><figcaption>world</figcaption></figure><figure class=\"europe\"><figcaption>europe and morocco, up close</figcaption></figure><ul class=\"sr\"><li>new york</li><li>london</li><li>edinburgh</li><li>dublin</li><li>amsterdam</li><li>brussels</li><li>prague</li><li>copenhagen</li><li>milan</li><li>rome</li><li>sicily</li><li>malta</li><li>barcelona</li><li>lisbon</li><li>morocco</li><li>japan</li><li>mexico</li></ul></div>"
+  ]
+ }
+}
